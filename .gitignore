@@ -9,3 +9,5 @@ review/**/*.srt
 *.log
 review/pending/*/
 review/needs_fix/*/
+tools/bin/
+.pytest_cache/

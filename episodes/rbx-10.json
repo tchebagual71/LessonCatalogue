@@ -1,0 +1,116 @@
+{
+  "id": "rbx-10",
+  "track": "roblox",
+  "title": "Rain Everywhere: Random Numbers with math.random (Roblox + AI)",
+  "description": "Turn plain rain into rainbow rain in Roblox Studio: balls of random colors falling in random places all over the map. A kid and a grown-up learn how math.random picks a random number between two numbers, and fix a backwards mistake from Sprocket the robot helper. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "beginner scripting",
+    "math.random",
+    "random numbers"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Rain Everywhere",
+      "narration": "Our rain has a problem. Every drop lands in the same boring spot. Let's roll some dice and let the computer surprise us."
+    },
+    {
+      "type": "explain",
+      "heading": "Random numbers",
+      "bullets": [
+        "math.random picks a random number",
+        "You choose the two numbers it picks between",
+        "We will make rainbow rain all over the map"
+      ],
+      "narration": "Today's idea is math dot random. It picks a random number between two numbers you choose. We will use it to make rainbow rain: balls of random colors falling in random places."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up",
+      "bullets": [
+        "New Baseplate place, or reuse your Make It Rain place",
+        "Add a Script to ServerScriptService",
+        "Rename it RainScript",
+        "If you reuse your place, replace the code in RainScript"
+      ],
+      "narration": "Start a new Baseplate place, add a Script to Server Script Service, and rename it RainScript. Or reuse your place from the last lesson, and replace the code in RainScript."
+    },
+    {
+      "type": "code",
+      "heading": "The code",
+      "language": "luau",
+      "where": "Script RainScript in ServerScriptService",
+      "code": "local Debris = game:GetService(\"Debris\")\n\nwhile true do\n\tlocal drop = Instance.new(\"Part\")\n\tdrop.Shape = Enum.PartType.Ball\n\tdrop.Size = Vector3.new(2, 2, 2)\n\n\t-- Roll the dice for a place.\n\tlocal x = math.random(-40, 40)\n\tlocal z = math.random(-40, 40)\n\tdrop.Position = Vector3.new(x, 50, z)\n\n\t-- Roll the dice three times for a color.\n\tlocal red = math.random(0, 255)\n\tlocal green = math.random(0, 255)\n\tlocal blue = math.random(0, 255)\n\tdrop.Color = Color3.fromRGB(red, green, blue)\n\n\tdrop.Parent = workspace\n\tDebris:AddItem(drop, 5)\n\ttask.wait(0.2)\nend",
+      "narration": "Here is the script. We roll the dice twice for a place, and three times for a color. Then we put the drop in the world, set the clean up, and wait a short moment before the next one."
+    },
+    {
+      "type": "explain",
+      "heading": "How it works",
+      "bullets": [
+        "math.random(-40, 40): a whole number from -40 to 40",
+        "The small number goes first, the big number second",
+        "x and z are new every time the loop goes around",
+        "Three numbers from 0 to 255 make a random color"
+      ],
+      "narration": "The first roll gives a whole number from minus forty to forty. The small number goes first and the big number second. The rolls are new every time the loop goes around, so each drop gets its own spot. The height stays at fifty."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have a Script in ServerScriptService that makes ball parts in a while loop and uses math.random to give each one a random position and color. I want each ball to also be a random size between 1 and 4. I will test it by pressing Play and looking at the balls. Please show the code and explain what math.random gives back.",
+      "narration": "With your grown-up, on their account, ask Sprocket to give each ball a random size between one and four. Say what you have and how you will test it. Ask it to explain what math dot random gives back."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "luau",
+      "where": "Sprocket's line for RainScript (do not use this one)",
+      "code": "local x = math.random(40, -40)",
+      "narration": "Sprocket writes this line to pick a place. Look at the two numbers. Remember the rule about which one goes first. Can you spot the mistake?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: small number first",
+      "language": "luau",
+      "where": "In RainScript in ServerScriptService",
+      "code": "local x = math.random(-40, 40)",
+      "narration": "The numbers are backwards. Math dot random needs the smaller number first. There are no numbers that start at forty and go up to minus forty. So put the small number first."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "With the slip: no rain, and a red error on that line",
+        "Press Play: many colors, falling all around the spawn",
+        "Press Stop, then Play again: expect a different pattern",
+        "Keep the math.random lines inside the loop"
+      ],
+      "narration": "Here is how you notice the slip. There is no rain, and the Output window shows a red error on that line. With the fix, press Play. Expect balls of many colors falling all around the spawn, about five per second. Press Stop, then Play again, and expect a different pattern."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "Random is fair to everyone",
+        "Nobody, not even you, knows where the next drop lands",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Random is fair to everyone. Nobody, not even you, knows where the next drop lands. And use AI helpers together with a grown-up, on their account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "math.random picks a number between two numbers",
+        "Smaller number first, bigger number second",
+        "Roll the dice inside the loop, not above it",
+        "Challenge: Dodge the Meteors, drops that hurt on touch"
+      ],
+      "narration": "You learned to roll dice with math dot random. Your challenge is Dodge the Meteors: make the drops hurt when they touch a player. Hint: each drop is a part, so it has a Touched event. Reuse your lava function and connect it before the wait."
+    }
+  ]
+}

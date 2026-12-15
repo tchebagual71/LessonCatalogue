@@ -77,7 +77,7 @@
       "heading": "Check the fix yourself",
       "bullets": [
         "Command 1: a normal message says a new objective was created",
-        "Command 2: a message about the display slot. Nothing on screen yet",
+        "Command 2: a display slot message. Nothing on screen yet",
         "Command 3: the scoreboard shows your name and the number 1",
         "Type command 3 again: the number goes up to 2"
       ],

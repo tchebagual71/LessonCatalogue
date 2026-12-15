@@ -1,0 +1,120 @@
+{
+  "id": "rbx-04",
+  "track": "roblox",
+  "title": "The Ghost Wall: Your First Functions in Roblox Studio",
+  "description": "A wall turns into a ghost you can walk through, then slams shut again. A kid and a grown-up learn how to write a function once and call it whenever they want, ask an AI helper for a new one, and catch the mistake it makes. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "functions",
+    "cancollide",
+    "learn to code with ai",
+    "beginner scripting"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Ghost Wall",
+      "narration": "There is a wall in your way. In five seconds it turns into a ghost, and you can walk right through it. Then it slams shut. Grab a grown-up and let's build it."
+    },
+    {
+      "type": "explain",
+      "heading": "What is a function?",
+      "bullets": [
+        "A function is a set of instructions with a name",
+        "You write it once",
+        "You call it whenever you want",
+        "Today: a wall that goes ghostly, then solid again"
+      ],
+      "narration": "A function is a set of instructions with a name. You write it once and call it whenever you want. Today we build a wall that goes ghostly, which means see-through and walk-through, and then solid again."
+    },
+    {
+      "type": "explain",
+      "heading": "Before you start",
+      "bullets": [
+        "New Baseplate place",
+        "Insert a Part, rename it GhostWall, tick Anchored",
+        "Make it wide, tall and thin. Stand it near the spawn",
+        "Add a Script to ServerScriptService, rename it WallScript"
+      ],
+      "narration": "Open a new Baseplate place and insert a part. Rename it GhostWall and tick Anchored. Make it wall shaped, wide and tall and thin, and stand it on the ground near the spawn. Then add a Script to ServerScriptService and rename it WallScript."
+    },
+    {
+      "type": "code",
+      "heading": "The code",
+      "language": "luau",
+      "where": "Script WallScript in ServerScriptService",
+      "code": "local wall = workspace.GhostWall\n\n-- Teach the computer a new trick called goGhost.\nlocal function goGhost()\n    wall.Transparency = 0.7\n    wall.CanCollide = false -- things pass through\n    print(\"Wall is a ghost!\")\nend\n\n-- Teach it another trick called goSolid.\nlocal function goSolid()\n    wall.Transparency = 0\n    wall.CanCollide = true -- things bump into it\n    print(\"Wall is solid!\")\nend\n\n-- Now use the tricks.\ntask.wait(5)\ngoGhost()\ntask.wait(5)\ngoSolid()",
+      "narration": "We teach the computer two tricks. One is called goGhost and one is called goSolid. Each one sets the wall's transparency and CanCollide, and prints a message. At the bottom we use the tricks: wait five seconds, go ghost, wait five more, go solid."
+    },
+    {
+      "type": "explain",
+      "heading": "How it works",
+      "bullets": [
+        "local function goGhost() starts a function. end finishes it",
+        "The inside lines do not run when they are read. They wait",
+        "goGhost() with brackets calls it. Then the inside runs",
+        "CanCollide = false: players and parts pass through"
+      ],
+      "narration": "The words local function start a function, and end finishes it. The lines inside do not run when the computer reads them. They wait. Writing the name with brackets calls the function, and that is when the inside lines run. The functions are written above the place where we call them."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have an anchored Part named GhostWall in Workspace and a Script in ServerScriptService with two functions, goGhost and goSolid. I want a third function called goGold that turns the wall yellow and glowing. I will test it by pressing Play and watching the wall. Please show the function, show where to call it, and explain it.",
+      "narration": "Now let's ask Sprocket, our robot AI sidekick. With your grown-up, on their account, type this. It says what we have, what we want, and how we will test it. It asks where to call the new function, too."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "luau",
+      "where": "Script WallScript in ServerScriptService (Sprocket's slip, do not use)",
+      "code": "local wall = workspace.GhostWall\n\ntask.wait(5)\ngoGhost()\n\nlocal function goGhost()\n    wall.Transparency = 0.7\n    wall.CanCollide = false\nend",
+      "narration": "Sprocket is not always right. Here, Sprocket tidied up the script and moved the calls to the top. Read it from the top line to the bottom, the way the computer does. Can you spot the problem?"
+    },
+    {
+      "type": "explain",
+      "heading": "The fix: teach the trick first",
+      "bullets": [
+        "The script runs top to bottom",
+        "On the goGhost() line, the function is not made yet",
+        "So the name holds nothing (\"nil\") and you get a red error",
+        "Correct: local function first, the call after it"
+      ],
+      "narration": "The script runs top to bottom. On the line that calls goGhost, the function has not been made yet, so the name holds nothing. After five seconds nothing happens to the wall, and the Output window shows a red error. The fix: put the function first and the call after it."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test it",
+      "bullets": [
+        "Press Play. Walk into the wall. Expect to bump into it",
+        "After 5 seconds: see-through, and Wall is a ghost! prints",
+        "Walk through the wall. Expect it to work",
+        "After 5 more seconds: solid, and Wall is solid! prints"
+      ],
+      "narration": "Always test what an AI helper gives you. Press Play and walk into the wall. Expect to bump into it. After five seconds it goes see-through, the Output window says wall is a ghost, and you can walk through. Five seconds later it is solid again."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "Standing inside the wall when it turns solid may push you out",
+        "Fine in your own test. Do not use it to trap other players",
+        "Ask an AI helper only with a grown-up, on their account"
+      ],
+      "narration": "If you stand inside the wall when it turns solid, you may get pushed out. That is fine in your own test, but do not use it to trap other players. And asking an AI helper is something you do with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned, and your challenge",
+      "bullets": [
+        "local function makes a function",
+        "The name with brackets calls it",
+        "Make the function first, call it after",
+        "Challenge: ghost, solid, ghost, solid"
+      ],
+      "narration": "You wrote two functions and called them. Remember, a function you never call does nothing. Your challenge: make the wall go ghost, solid, ghost, solid. Hint: you already have the functions. You only need more calls and more waits."
+    }
+  ]
+}

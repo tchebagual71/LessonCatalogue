@@ -1,0 +1,118 @@
+{
+  "id": "safe-09",
+  "track": "roblox-safety",
+  "title": "The Referee Counts the Damage: Fair Lava in Roblox (with AI)",
+  "description": "Who decides how much the lava hurts? In this lesson a kid and a grown-up build a lava pad where the server counts the damage, and catch a mistake made by Sprocket the robot helper. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "server and client",
+    "health and damage"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Referee Counts the Damage",
+      "narration": "Sprocket the robot steps on the lava and says, that did zero damage to me! Nice try, Sprocket. In a fair game, the player does not get to decide how much it hurts. Grab a grown-up and open Roblox Studio."
+    },
+    {
+      "type": "explain",
+      "heading": "The server decides health and damage",
+      "bullets": [
+        "The server is the referee of the game",
+        "The server sees the touch on the lava",
+        "The server takes the health away",
+        "We build: a lava pad, 20 health, once per second"
+      ],
+      "narration": "Health and damage are decided by the server. The server sees the touch, and the server takes the health away. Today we build a glowing lava pad that takes twenty health, once per second, from any player standing on it."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the lava",
+      "bullets": [
+        "Workspace: insert a Part, name it LavaPart",
+        "Anchored on, size about 12, 1, 12",
+        "Material Neon, red color, on the ground near spawn",
+        "ServerScriptService: insert a Script, name it LavaServer"
+      ],
+      "narration": "First the setup. In Workspace, add a part and name it Lava Part, with a capital L and a capital P. Anchor it, make it wide and flat, and make it red neon. Then add a Script in Server Script Service and name it Lava Server."
+    },
+    {
+      "type": "code",
+      "heading": "The lava script (part 1 of 2)",
+      "language": "luau",
+      "where": "Script in ServerScriptService, named LavaServer",
+      "code": "-- Script: ServerScriptService > LavaServer\nlocal Players = game:GetService(\"Players\")\nlocal lava = workspace:WaitForChild(\"LavaPart\")\nlocal DAMAGE = 20\nlocal COOLDOWN = 1\nlocal lastHit = {}\n\nlava.Touched:Connect(function(hit)\n\tlocal character = hit.Parent\n\tif not character then return end\n\tlocal player = Players:GetPlayerFromCharacter(character)\n\tif not player then return end\n\tlocal humanoid = character:FindFirstChildOfClass(\"Humanoid\")\n\tif not humanoid or humanoid.Health <= 0 then return end\n\tlocal now = os.clock()\n\tif lastHit[player] and now - lastHit[player] < COOLDOWN then return end\n\tlastHit[player] = now\n\thumanoid:TakeDamage(DAMAGE)\n\tprint(player.Name .. \" health is now \" .. humanoid.Health)\nend)",
+      "narration": "Here is the server script. When something touches the lava, we find the player and their humanoid. Damage is a server number, so players cannot pick their own. The cooldown gives each player one hit per second, because a foot touches many times in one step."
+    },
+    {
+      "type": "code",
+      "heading": "The lava script (part 2 of 2)",
+      "language": "luau",
+      "where": "Script in ServerScriptService, named LavaServer (same script, at the bottom)",
+      "code": "Players.PlayerRemoving:Connect(function(player)\n\tlastHit[player] = nil\nend)",
+      "narration": "These last lines go at the bottom of the same script. When a player leaves the game, we forget their cooldown time. That keeps the table tidy."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "In Roblox Studio I have an anchored part called LavaPart in Workspace. I want a server Script in ServerScriptService that takes 20 health from a player who touches it, at most once per second per player, using Humanoid:TakeDamage. The server must decide the damage. I will test by walking on the lava and watching my health bar. Please write the Script and explain why damage should not be decided by a LocalScript.",
+      "narration": "With your grown-up, on the grown-up's account, you can ask an AI helper. Say what you have, what you want, and how you will test it. Ask it to explain why damage should not be decided on the player's device."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "luau",
+      "where": "Sprocket's version (has a mistake, do not use this one)",
+      "code": "-- Sprocket's version (has a mistake!)\n-- LocalScript\nlava.Touched:Connect(function(hit)\n\tdamageEvent:FireServer(20)\nend)\n-- server\ndamageEvent.OnServerEvent:Connect(function(player, amount)\n\tplayer.Character.Humanoid:TakeDamage(amount)\nend)",
+      "narration": "Here is what Sprocket wrote. The player's device sees the touch and sends the damage to the server. Then the server takes away whatever amount it was told. Pause and look. Who is choosing the damage here?"
+    },
+    {
+      "type": "explain",
+      "heading": "The fix: no message at all",
+      "bullets": [
+        "The amount comes from the player's device",
+        "It could send 0 and never get hurt",
+        "Or it could never send the message at all",
+        "Fix: server listens to Touched, uses its own DAMAGE"
+      ],
+      "narration": "Did you spot it? The amount comes from the client. It could send zero and never get hurt, or never send the message at all. The player is being their own referee. The fix is no remote event. The server listens for the touch and uses its own damage number."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test it",
+      "bullets": [
+        "Press Test and wait about 10 seconds for the sparkles to stop",
+        "Walk on the lava and keep moving around",
+        "Health drops by 20 about once a second",
+        "Output shows 80, 60, 40. Step off and it stops"
+      ],
+      "narration": "Always check what an AI wrote. Read each line, then press Test. Wait about ten seconds until the sparkly spawn shield is gone, because it blocks the damage. Walk on the lava and keep moving. Your health should drop by twenty about once a second. Step off, and the damage stops."
+    },
+    {
+      "type": "safety",
+      "heading": "The referee decides",
+      "bullets": [
+        "The server decides damage, never the player's device",
+        "Fair damage rules: nobody can be unbeatable",
+        "We only protect our own game",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Here is the rule to remember. The server decides how much it hurts. Fair damage rules mean nobody can be unbeatable, so everyone gets a fair game. And use AI helpers together with a grown-up."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "Touched fires on the server, so no message to trust",
+        "DAMAGE is a server number",
+        "One cooldown per player",
+        "Challenge: a green healing pad, 10 health per second"
+      ],
+      "narration": "You built lava where the referee counts the damage. Your challenge is a green healing pad that gives back ten health per second. Here is a hint. Add to the humanoid's health, and use math min so it never goes above max health."
+    }
+  ]
+}

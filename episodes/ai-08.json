@@ -1,0 +1,110 @@
+{
+  "id": "ai-08",
+  "track": "ai-basics",
+  "title": "You Are the Boss: Saying No, Simpler to Your AI Sidekick",
+  "description": "An AI assistant often adds extra things you did not ask for. In this lesson a kid and a grown-up build a Roblox coin that disappears when collected, read Sprocket's answer line by line, and take out the part nobody asked for. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "ai skills",
+    "game design",
+    "coin script"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "You Are the Boss",
+      "narration": "Sprocket has an idea. Then another. Then nine more. Whose game is this again? Yours. Today you learn that the AI gives ideas, and you decide."
+    },
+    {
+      "type": "explain",
+      "heading": "Your game, your choices",
+      "bullets": [
+        "You choose what it is about, how it feels, how hard it is",
+        "AI often adds extra things you did not ask for",
+        "Extra is not always better",
+        "For each line ask: did I ask for this?"
+      ],
+      "narration": "It is your game, so you make the design choices. An AI assistant often adds extra things you did not ask for. It is trying to be helpful, but extra is not always better. Read every line and ask, did I ask for this?"
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the coin",
+      "bullets": [
+        "Add a Part to Workspace and rename it Coin",
+        "Tick Anchored",
+        "Pick a yellow Color. Shape Cylinder is just for looks",
+        "Put it near the spawn point, add a Script inside Coin"
+      ],
+      "narration": "Add a Part to Workspace and rename it Coin. Tick Anchored. Pick a yellow colour, and set the shape to Cylinder if you like. The shape is just for looks. Put it near the spawn point, and add a Script inside it."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask for exactly what you want",
+      "code": "I am making a calm coin collecting game in Roblox Studio. The Script is inside a Part named Coin.\nWhen a player touches the coin, print \"Coin collected!\" and remove the coin.\nOnly do those two things. Do not add anything extra.",
+      "narration": "With your grown-up, type this. It says what kind of game it is, where the script is, and the two things you want. Then it says, only do those two things."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: more exciting?",
+      "language": "luau",
+      "where": "Script inside the Part named Coin (Sprocket's version, do not keep it)",
+      "code": "local coin = script.Parent\n\ncoin.Touched:Connect(function(hit)\n\tlocal humanoid = hit.Parent:FindFirstChild(\"Humanoid\")\n\tif humanoid then\n\t\tprint(\"Coin collected!\")\n\t\thumanoid.WalkSpeed = 50\n\t\tcoin:Destroy()\n\tend\nend)",
+      "narration": "Sprocket writes this and says, I also made it more exciting. Read it line by line. For each line ask, did I ask for this? One line is something you never asked for. Can you find it?"
+    },
+    {
+      "type": "explain",
+      "heading": "Did you spot line 7?",
+      "bullets": [
+        "Line 7 sets WalkSpeed to 50",
+        "You zoom around about three times faster than normal",
+        "The code is not broken. It is just not your choice",
+        "Say: No, simpler. Remove the speed change"
+      ],
+      "narration": "It is line seven. It changes your speed. Grab the coin and your character zooms around about three times faster than normal. That does not fit a calm game. The code is not broken. It is just not your choice. So you say, no, simpler. Remove the speed change."
+    },
+    {
+      "type": "code",
+      "heading": "The version you asked for",
+      "language": "luau",
+      "where": "Script inside the Part named Coin, in Workspace",
+      "code": "local coin = script.Parent\n\ncoin.Touched:Connect(function(hit)\n\tlocal humanoid = hit.Parent:FindFirstChild(\"Humanoid\")\n\tif humanoid then\n\t\tprint(\"Coin collected!\")\n\t\tcoin:Destroy()\n\tend\nend)",
+      "narration": "Here is the correct version, with no walk speed line. When a player touches the coin, it prints coin collected and removes the coin. Notice the colon before Destroy. With a dot you get a red error."
+    },
+    {
+      "type": "explain",
+      "heading": "Check it: test the coin",
+      "bullets": [
+        "Press Play and walk into the coin",
+        "Output shows Coin collected! and the coin is gone",
+        "Walk around. Your speed is the same as before",
+        "Press Stop. The coin is back"
+      ],
+      "narration": "Press Play and walk into the coin. Output shows coin collected, and the coin is gone. Walk around. Your speed is the same as before. Press Stop and the coin is back, because Stop puts your place back the way it was before the test."
+    },
+    {
+      "type": "safety",
+      "heading": "A kind and careful boss",
+      "bullets": [
+        "Use AI with a grown-up, on the grown-up's account",
+        "A line you do not understand does not go in yet",
+        "Ask for choices, not orders",
+        "Listen to friends' ideas kindly, even when you say no"
+      ],
+      "narration": "Use AI with a grown-up, on the grown-up's account. If you do not understand a line, it does not go in your game yet. Ask about it first. And being the boss also means listening to friends' ideas kindly, even when you say no."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "The AI gives ideas. You decide",
+        "Read every line and ask: did I ask for this?",
+        "You are allowed to say: No, simpler",
+        "Challenge: ask for three ideas, pick one or none"
+      ],
+      "narration": "The AI gives ideas, and you decide. Your challenge: ask Sprocket for three ideas for what could happen when the coin is collected. Pick one, or pick none. Then tell your grown-up why. Hint: the best pick is the one that fits your game, not the fanciest one."
+    }
+  ]
+}

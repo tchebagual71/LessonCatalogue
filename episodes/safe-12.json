@@ -1,0 +1,113 @@
+{
+  "id": "safe-12",
+  "track": "roblox-safety",
+  "title": "Capstone: Build the Safe Coin Shop in Roblox (with AI)",
+  "description": "The whole safety track in one mini game: earn coins on a pad, buy a speed boost at a shop, and save your coins. A kid and a grown-up review the scripts like safety inspectors and catch a mistake by Sprocket the robot helper. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "data stores",
+    "game shop",
+    "server and client"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Capstone: The Safe Coin Shop",
+      "narration": "Sprocket the robot hands you a hard hat. Today we build the whole thing, says Sprocket. Coins, a shop, and saving. And this time, the referee is in charge of everything. Grab a grown-up and let's build."
+    },
+    {
+      "type": "explain",
+      "heading": "The plan: five scripts, one referee",
+      "bullets": [
+        "Step on the coin pad to earn coins",
+        "Buy a speed boost at the shop for 10 coins",
+        "Your coins are saved for next time",
+        "Four server Scripts, one LocalScript that shows words"
+      ],
+      "narration": "The game has four server scripts and one local script. The server gives rewards, checks distance and price, sends messages, and saves. Today we read the shop script and the save script. The other three scripts, and every setup step, are in the written lesson."
+    },
+    {
+      "type": "code",
+      "heading": "The shop: server numbers (part 1 of 2)",
+      "language": "luau",
+      "where": "Script in ServerScriptService, named ShopServer",
+      "code": "-- Script: ServerScriptService > ShopServer\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal shopMessage = ReplicatedStorage:WaitForChild(\"ShopMessage\")\nlocal stand = workspace:WaitForChild(\"ShopStand\")\nlocal prompt = stand:WaitForChild(\"BuyPrompt\")\nlocal PRICE = 10\nlocal BOOST_SPEED = 28\nlocal MAX_DISTANCE = 15",
+      "narration": "This is the top of the shop script. It finds the shop stand in Workspace, and the buy prompt inside the stand. The price, the boost speed, and the furthest distance all live here, on the server."
+    },
+    {
+      "type": "code",
+      "heading": "The shop: the sale (part 2 of 2)",
+      "language": "luau",
+      "where": "Script in ServerScriptService, named ShopServer (same script, continued)",
+      "code": "prompt.Triggered:Connect(function(player)\n\tlocal leaderstats = player:FindFirstChild(\"leaderstats\")\n\tlocal coins = leaderstats and leaderstats:FindFirstChild(\"Coins\")\n\tlocal character = player.Character\n\tlocal humanoid = character and character:FindFirstChildOfClass(\"Humanoid\")\n\tlocal root = character and character:FindFirstChild(\"HumanoidRootPart\")\n\tif not coins or not humanoid or not root then return end\n\tif (root.Position - stand.Position).Magnitude > MAX_DISTANCE then return end\n\tif humanoid.WalkSpeed >= BOOST_SPEED then\n\t\tshopMessage:FireClient(player, \"You already have the boost!\")\n\telseif coins.Value < PRICE then\n\t\tshopMessage:FireClient(player, \"You need \" .. PRICE .. \" coins.\")\n\telse\n\t\tcoins.Value -= PRICE\n\t\thumanoid.WalkSpeed = BOOST_SPEED\n\t\tshopMessage:FireClient(player, \"Zoom! Speed boost bought.\")\n\tend\nend)",
+      "narration": "When a player uses the prompt, the server does the checking. It measures the distance itself before selling. It checks if you already have the boost, and if you have enough coins. Only then does it take the coins and set your speed. The client just gets a message to show."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket to inspect",
+      "code": "Here is my Roblox mini game: a CoinPad that gives 1 coin per touch with a 2 second cooldown per player, a ShopStand with a ProximityPrompt that sells a speed boost for 10 coins, a RemoteEvent called ShopMessage that the server uses to send text to the player, and DataStore saving of Coins with pcall. I will paste my five scripts. Please review them like a safety inspector: list anything where the server trusts the client, any data store call without pcall, and any old API like wait(). Explain each finding and how I should test the fix with a 2-player test.",
+      "narration": "With your grown-up, on the grown-up's account, ask an AI helper to review your scripts like a safety inspector. Ask it to list anywhere the server trusts the client, and to explain each finding and how to test the fix."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "luau",
+      "where": "Sprocket's version (has a mistake, do not use this one)",
+      "code": "-- Sprocket's version (has a mistake!)\nlocal function save(player)\n\tlocal amount = player.leaderstats.Coins.Value\n\tpcall(function()\n\t\tcoinStore:SetAsync(\"Player_\" .. player.UserId, amount)\n\tend)\nend",
+      "narration": "Sprocket tidied up the save function, and now it is much shorter. Pause and look. Imagine loading failed when you joined, so your leaderboard shows zero, but the saved notebook still says fifty. What happens when you leave?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: the real save (part 1 of 2)",
+      "language": "luau",
+      "where": "Script in ServerScriptService, named SaveCoins",
+      "code": "-- Script: ServerScriptService > SaveCoins\nlocal Players = game:GetService(\"Players\")\nlocal DataStoreService = game:GetService(\"DataStoreService\")\nlocal coinStore = DataStoreService:GetDataStore(\"CoinsV1\")\nlocal saving = 0\n\nlocal function save(player)\n\tif not player:GetAttribute(\"CoinsLoaded\") then return end\n\tplayer:SetAttribute(\"CoinsLoaded\", nil)\n\tlocal amount = player.leaderstats.Coins.Value\n\tsaving += 1\n\tlocal ok, err = pcall(function()\n\t\tcoinStore:SetAsync(\"Player_\" .. player.UserId, amount)\n\tend)\n\tsaving -= 1\n\tif ok then\n\t\tprint(\"Saved \" .. amount .. \" coins for \" .. player.Name)\n\telse\n\t\twarn(\"Could not save coins for \" .. player.Name .. \": \" .. tostring(err))\n\tend\nend",
+      "narration": "Sprocket's version saves zero over your fifty. Coins wiped! The real save function checks the coins loaded mark first, and stops if the mark is missing. It also keeps the answer from the protected call, so you see a warning if a save fails."
+    },
+    {
+      "type": "code",
+      "heading": "The real save (part 2 of 2)",
+      "language": "luau",
+      "where": "Script in ServerScriptService, named SaveCoins (same script, at the bottom)",
+      "code": "Players.PlayerRemoving:Connect(save)\ngame:BindToClose(function()\n\tfor _, player in Players:GetPlayers() do\n\t\ttask.spawn(save, player)\n\tend\n\twhile saving > 0 do\n\t\ttask.wait()\n\tend\nend)",
+      "narration": "This is the rest of the save script. It saves when a player leaves. When the game is closing, it saves for every player, and waits until those saves are finished."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test it",
+      "bullets": [
+        "Grown-up steps first: publish, turn on API access",
+        "Solo: earn 12 coins, buy, coins drop to 2",
+        "Stop, then Test again: you start with 2 coins",
+        "2 players: one player's buy does not change the other"
+      ],
+      "narration": "Now check it. A grown-up publishes the place and turns on the data store setting first. Test alone. Earn twelve coins, buy the boost, and your coins should drop to two. Stop, test again, and you should start with two. Then run a two player test to see that each player has their own coins."
+    },
+    {
+      "type": "safety",
+      "heading": "The referee is in charge of everything",
+      "bullets": [
+        "Only server Scripts change coins",
+        "The LocalScript only shows words. It makes no rules",
+        "Save only if loading worked",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Here is the rule for the whole track. The server decides. The local script only shows words on the screen, and makes no rules. The same rules for everyone is what makes a game worth sharing. And use AI helpers together with a grown-up."
+    },
+    {
+      "type": "recap",
+      "heading": "What we built",
+      "bullets": [
+        "Rewards, price and distance are checked on the server",
+        "Messages only go from server to client",
+        "Load with pcall, mark CoinsLoaded, then save",
+        "Challenge: a jump boost for 15 coins"
+      ],
+      "narration": "You put the whole track together. Your challenge is a second shop item, a jump boost for fifteen coins. Give it its own stand and prompt, and keep its price in the server script. Think about which humanoid property to change, and check it in the Properties window first."
+    }
+  ]
+}

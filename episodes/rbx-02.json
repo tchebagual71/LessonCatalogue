@@ -1,0 +1,116 @@
+{
+  "id": "rbx-02",
+  "track": "roblox",
+  "title": "The Magic Brick: Change Part Properties with a Script (Roblox)",
+  "description": "A floating brick turns glowing red, goes see-through, and then falls, all from code. A kid and a grown-up learn how a Roblox script changes a part's properties, ask an AI helper for a new color, and catch the mistake it makes. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "properties",
+    "color3",
+    "learn to code with ai",
+    "beginner scripting"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Magic Brick",
+      "narration": "A brick floats in the air. It turns glowing red. It goes see-through. Then it drops like a rock. Nobody touched it. Grab a grown-up and let's build it."
+    },
+    {
+      "type": "explain",
+      "heading": "Parts have properties",
+      "bullets": [
+        "Every part has properties, like color and see-through-ness",
+        "A script can change them",
+        "Today: a brick that changes color, glows, fades and falls"
+      ],
+      "narration": "Every part has properties, like its color and how see-through it is. A script can change them. Today we build a floating brick that changes color, glows, fades and then falls, all from code."
+    },
+    {
+      "type": "explain",
+      "heading": "Before you start",
+      "bullets": [
+        "Insert a Part, rename it MagicBrick (capital letters matter)",
+        "Move it up so it floats, a little away from the spawn",
+        "In Properties, tick Anchored (it means \"stay put\")",
+        "Add a Script to ServerScriptService, rename it BrickScript"
+      ],
+      "narration": "Open a new Baseplate place and insert a part. Rename it MagicBrick. The capital letters matter. Move it up so it floats above the ground, and tick Anchored in the Properties window. Then add a Script to ServerScriptService and rename it BrickScript."
+    },
+    {
+      "type": "code",
+      "heading": "The code",
+      "language": "luau",
+      "where": "Script BrickScript in ServerScriptService",
+      "code": "task.wait(5) -- wait 5 seconds so you can get ready to watch\n\nworkspace.MagicBrick.Color = Color3.fromRGB(255, 0, 0) -- red\nworkspace.MagicBrick.Material = Enum.Material.Neon -- glow\n\ntask.wait(2)\nworkspace.MagicBrick.Transparency = 0.5 -- half see-through\n\ntask.wait(2)\nworkspace.MagicBrick.Anchored = false -- let go!",
+      "narration": "First the script waits five seconds so you can get ready to watch. Then it sets the color to red and the material to Neon, which glows. Two seconds later the brick goes half see-through. Two seconds after that, Anchored is set to false, and the brick is let go."
+    },
+    {
+      "type": "explain",
+      "heading": "How it works",
+      "bullets": [
+        "workspace.MagicBrick is a path to the brick",
+        "The dot picks a property. The = sign means \"set it to\"",
+        "Color3.fromRGB mixes red, green, blue: each 0 to 255",
+        "Transparency goes from 0 (solid) to 1 (invisible)"
+      ],
+      "narration": "The first part is a path. It means, in Workspace, find the thing named MagicBrick. The dot picks a property, and the equals sign means set it to. The color mixes red, green and blue. Transparency goes from zero, which is solid, to one, which is invisible."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have an anchored Part named MagicBrick in Workspace and a Script in ServerScriptService. I want the script to turn the brick bright blue and make it glow. I will test it by pressing Play and watching the brick. Please show the code and explain each line.",
+      "narration": "Now let's ask Sprocket, our robot AI sidekick. With your grown-up, on their account, type this. It says what we have, what we want, and how we will test it. It also asks for an explanation of each line."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "luau",
+      "where": "Script BrickScript in ServerScriptService (Sprocket's slip, do not use)",
+      "code": "workspace.MagicBrick.Color = \"red\"",
+      "narration": "Sprocket is not always right. Here is a line Sprocket wrote. Look closely at what comes after the equals sign. Pause and see if you can spot the problem before we show the fix."
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "luau",
+      "where": "Script BrickScript in ServerScriptService",
+      "code": "workspace.MagicBrick.Color = Color3.fromRGB(255, 0, 0)",
+      "narration": "Did you spot it? Color needs a Color3 value, not a word in quotes. With the wrong line the brick does not change, and the Output window shows a red error on that line. This is the correct version."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test it",
+      "bullets": [
+        "Press Play and walk over to look at the brick",
+        "After 5 seconds: expect it to turn glowing red",
+        "2 seconds later: half see-through. 2 more: it falls",
+        "Press Stop. The brick goes back to where it was"
+      ],
+      "narration": "Always test what an AI helper gives you. Press Play and walk over to the brick. After five seconds, expect glowing red. Two seconds later, half see-through. Two seconds after that, it falls. Press Stop, and the brick goes back to where it was."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "Flashing and glowing things can bother some people's eyes",
+        "Keep changes slow",
+        "Ask an AI helper only with a grown-up, on their account"
+      ],
+      "narration": "Flashing and glowing things can bother some people's eyes, so keep changes slow. And asking an AI helper is something you do together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned, and your challenge",
+      "bullets": [
+        "Every part has properties",
+        "A script changes one with a path, a dot and an = sign",
+        "The name in code must match Explorer exactly",
+        "Challenge: make the brick turn invisible"
+      ],
+      "narration": "You changed a part's properties from a script. Remember, the name in the code must match the name in Explorer exactly, capitals too. Your challenge: make the brick turn invisible instead of half see-through. Hint: which Transparency number means all the way?"
+    }
+  ]
+}

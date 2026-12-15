@@ -1,0 +1,117 @@
+{
+  "id": "rbx-03",
+  "track": "roblox",
+  "title": "Name It! Variables in Roblox Studio (with an AI Helper)",
+  "description": "Build a control panel of names at the top of a script, then change one number and watch the brick change size. A kid and a grown-up learn what a variable is, ask an AI helper to add one more, and catch the mistake it makes. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "variables",
+    "vector3",
+    "learn to code with ai",
+    "beginner scripting"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Name It! Variables",
+      "narration": "What if you could change one number and the whole brick grew into a giant? Grab a grown-up, and let's build a control panel made of names."
+    },
+    {
+      "type": "explain",
+      "heading": "What is a variable?",
+      "bullets": [
+        "A variable is a name that holds something",
+        "You can use it again and again",
+        "Today: a control panel at the top of a script",
+        "Change one number and the brick changes size"
+      ],
+      "narration": "A variable is a name that holds something, so you can use it again and again. Today we build a control panel at the top of a script. Change one number, and the brick changes size."
+    },
+    {
+      "type": "explain",
+      "heading": "Before you start",
+      "bullets": [
+        "New Baseplate place",
+        "Insert a Part, rename it MagicBrick, tick Anchored",
+        "Leave it sitting on the ground",
+        "Add a Script to ServerScriptService, rename it ControlPanel"
+      ],
+      "narration": "Open a new Baseplate place and insert a part. Rename it MagicBrick, tick Anchored in Properties, and leave it sitting on the ground. Then add a Script to ServerScriptService and rename it ControlPanel."
+    },
+    {
+      "type": "code",
+      "heading": "The code",
+      "language": "luau",
+      "where": "Script ControlPanel in ServerScriptService",
+      "code": "-- The control panel: change these!\nlocal brick = workspace.MagicBrick\nlocal size = 6\nlocal seeThrough = 0.3\nlocal message = \"I am a medium brick.\"\n\n-- The work: these lines use the names above.\nbrick.Size = Vector3.new(size, size, size)\nbrick.Transparency = seeThrough\nprint(message)\nprint(size * 2)",
+      "narration": "The top half is the control panel. Each line starting with local makes a new variable. The bottom half is the work. It uses those names to set the brick's size and transparency, and to print the message and the size times two."
+    },
+    {
+      "type": "explain",
+      "heading": "How it works",
+      "bullets": [
+        "local size = 6 means \"the name size now holds 6\"",
+        "brick holds the part itself, so less typing",
+        "Vector3.new is three numbers: wide, tall, deep",
+        "size is used four times. Change it once, all four change"
+      ],
+      "narration": "The word local makes a new variable. The name size now holds six. The name brick holds the part itself. Vector3 is three numbers together: how wide, how tall, how deep. Size is used four times, so change it once at the top and all four change."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have an anchored Part named MagicBrick in Workspace, and a Script in ServerScriptService that uses variables for the brick, its size and its transparency. I want to add a variable for the brick's color and use it. I will test it by pressing Play and looking at the brick. Please show the new lines and explain what a variable is.",
+      "narration": "Now let's ask Sprocket, our robot AI sidekick. With your grown-up, on their account, type this. It says what we have, what we want, and how we will test it. It also asks Sprocket to explain what a variable is."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "luau",
+      "where": "First line of ControlPanel in ServerScriptService (Sprocket's slip, do not use)",
+      "code": "local brick = script.Parent",
+      "narration": "Sprocket is not always right. Sprocket wrote the first line like this. Script dot Parent means the thing this script is inside. Think about where our script is. Can you spot the problem?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "luau",
+      "where": "First line of ControlPanel, a Script in ServerScriptService",
+      "code": "local brick = workspace.MagicBrick",
+      "narration": "Our script is inside ServerScriptService, not inside the brick. Sprocket guessed where the script was. So the brick does not change, and the Output window shows a red error. For a script in ServerScriptService, this is the correct line."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test it",
+      "bullets": [
+        "Press Play",
+        "Expect a brick 6 studs each way, a little see-through",
+        "Output shows: I am a medium brick. and 12",
+        "Stop. Change size to 12. Play again: bigger brick, 24"
+      ],
+      "narration": "Always test what an AI helper gives you. Press Play. Expect a brick six studs wide, tall and deep, and a little see-through. The Output window shows the message and twelve. Press Stop, change size to twelve, and play again. Expect a much bigger brick and twenty four."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "Good names are kind to the next reader",
+        "size is better than x7",
+        "Ask an AI helper only with a grown-up, on their account"
+      ],
+      "narration": "Good names are kind to the next reader. A name like size is better than a name like x seven. And asking an AI helper is something you do together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned, and your challenge",
+      "bullets": [
+        "A variable is a name that holds something",
+        "Change it once at the top, and every use changes",
+        "Copy the name exactly. Capital Size is a different name",
+        "Challenge: wide, tall and deep make a long flat bridge"
+      ],
+      "narration": "You built a control panel out of variables. Copy each name exactly, because a capital letter makes a different name. Your challenge: add three variables, wide, tall and deep, and make a long flat bridge. Hint: Vector3 takes them in that order."
+    }
+  ]
+}

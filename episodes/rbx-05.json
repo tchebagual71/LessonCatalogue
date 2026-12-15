@@ -1,0 +1,118 @@
+{
+  "id": "rbx-05",
+  "track": "roblox",
+  "title": "Touch and Go: The Touched Event in Roblox Studio",
+  "description": "Step on a brick and it turns green and prints the name of whatever touched it. A kid and a grown-up learn how to connect a function to an event, ask an AI helper for one more change, and catch the mistake it makes. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "events",
+    "touched event",
+    "learn to code with ai",
+    "beginner scripting"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Touch and Go",
+      "narration": "So far our scripts only run at the start. Now the game will listen for something to happen. Step on the brick and see who gets caught. Grab a grown-up and let's build it."
+    },
+    {
+      "type": "explain",
+      "heading": "What is an event?",
+      "bullets": [
+        "An event tells your script when something happens",
+        "You connect a function to it",
+        "Roblox calls that function for you",
+        "Today: a brick that turns green when touched"
+      ],
+      "narration": "An event tells your script when something happens. You connect a function to it, and Roblox calls that function for you. Today we build a brick that turns green when anything touches it, and prints the name of the thing that touched it."
+    },
+    {
+      "type": "explain",
+      "heading": "Before you start",
+      "bullets": [
+        "New Baseplate place",
+        "Insert a Part, rename it TouchBrick, tick Anchored",
+        "Leave it on the ground near the spawn",
+        "Script goes inside the brick: TouchBrick, +, Script"
+      ],
+      "narration": "Open a new Baseplate place and insert a part. Rename it TouchBrick, tick Anchored, and leave it on the ground near the spawn. This time the script goes inside the brick. Hover over TouchBrick in Explorer, click plus, pick Script, and rename it TouchScript."
+    },
+    {
+      "type": "code",
+      "heading": "The code",
+      "language": "luau",
+      "where": "Script TouchScript inside the part TouchBrick",
+      "code": "local brick = script.Parent -- the part this script is inside\n\n-- This runs every time something touches the brick.\nlocal function onTouch(hit)\n    print(hit.Name .. \" touched the brick\")\n    brick.Color = Color3.fromRGB(0, 255, 0)\nend\n\n-- Tell the brick: when you are touched, call onTouch.\nbrick.Touched:Connect(onTouch)",
+      "narration": "The first line finds the brick. The script sits inside it, so script dot Parent is the brick. The function onTouch prints who touched the brick and turns it green. The last line tells the brick: when you are touched, call onTouch."
+    },
+    {
+      "type": "explain",
+      "heading": "How it works",
+      "bullets": [
+        "Touched is an event that every part has",
+        "Roblox hands our function the part that touched: hit",
+        "Two dots glue two strings together",
+        "No brackets after onTouch on the last line"
+      ],
+      "narration": "Touched is an event that every part has. Roblox hands our function one thing, the part that did the touching. We named it hit. Notice there are no brackets after onTouch on the last line. We hand over the function. We do not call it ourselves."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have an anchored Part named TouchBrick with a Script inside it. The script connects a function called onTouch to the Touched event. I want the brick to also become half see-through when touched. I will test it by pressing Play and walking onto the brick. Please show the code and explain how Connect works.",
+      "narration": "Now let's ask Sprocket, our robot AI sidekick. With your grown-up, on their account, type this. It says what we have, what we want, and how we will test it. It also asks Sprocket to explain how Connect works."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "luau",
+      "where": "Last line of TouchScript inside TouchBrick (Sprocket's slip, do not use)",
+      "code": "brick.Touched:Connect(onTouch())",
+      "narration": "Sprocket is not always right. Sprocket wrote the last line like this. Compare it with our last line. Something small was added. Can you spot it?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "luau",
+      "where": "Last line of TouchScript, the Script inside the part TouchBrick",
+      "code": "brick.Touched:Connect(onTouch)",
+      "narration": "Sprocket added brackets. That calls the function right now, with nothing for hit, so it breaks. A red error shows up right when the game starts, before you touch anything, and the brick never turns green. The correct line has no brackets after onTouch."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test it",
+      "bullets": [
+        "Press Play. Walk onto the brick",
+        "Expect the brick to turn green",
+        "Output shows lines such as LeftFoot touched the brick",
+        "Count the lines. There are lots! One for each body part"
+      ],
+      "narration": "Always test what an AI helper gives you. Press Play and walk onto the brick. Expect it to turn green. The Output window shows names of your character's body parts. Count the lines. There are lots, one for each body part, each time it touches. We fix that in a later lesson."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "A touch brick that surprises players is fun",
+        "One that traps them is not",
+        "Build games you would enjoy playing",
+        "Ask an AI helper only with a grown-up, on their account"
+      ],
+      "narration": "A touch brick that surprises players is fun. One that traps them is not. Build games you would enjoy playing. And asking an AI helper is something you do together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned, and your challenge",
+      "bullets": [
+        "An event tells your script when something happens",
+        "Connect hands a function to the event",
+        "No brackets when you hand a function over",
+        "Challenge: un-tick Anchored and lift the brick. Guess first"
+      ],
+      "narration": "You connected a function to an event. Your challenge: what happens if you un-tick Anchored and lift the brick into the air before pressing Play? Guess first, then try it. Hint: read the Output window."
+    }
+  ]
+}

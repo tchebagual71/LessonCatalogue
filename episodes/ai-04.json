@@ -52,7 +52,7 @@
         "Output window: press Play, look for a red error",
         "Official docs, with your grown-up"
       ],
-      "narration": "Here are four checks. Read the Properties window. Type the part's name and a dot in the script, and read the list Studio shows. Press Play and look for a red error saying the name is not a valid member. Or look the name up in the official docs with your grown-up."
+      "narration": "Here are four checks. Read the Properties window. In the script, type lantern and a dot, and read the list Studio shows. Press Play and look for a red error saying the name is not a valid member. Or look the name up in the official docs with your grown-up."
     },
     {
       "type": "code",

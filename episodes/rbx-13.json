@@ -87,7 +87,7 @@
         "Wait 3 seconds: the coin comes back",
         "Stop, duplicate the coin, Play: each coin works by itself"
       ],
-      "narration": "Never just trust the answer. Read every line, then press Play. You should see a scoreboard with Coins at zero. Walk into the coin, and Coins should go to exactly one. After three seconds the coin comes back."
+      "narration": "Never just trust the answer. Read every line, then press Play, and look for a scoreboard with Coins at zero. Walk into the coin, and Coins should go to exactly one. After three seconds the coin comes back."
     },
     {
       "type": "safety",
@@ -108,7 +108,7 @@
         "Find the player from what touched the coin",
         "Challenge: coins worth a random amount from 1 to 3"
       ],
-      "narration": "You built a scoreboard and a coin that counts exactly once. Now your challenge. Make each coin worth a random amount from one to three. Here is a hint. Math random can replace the one."
+      "narration": "You built a scoreboard and a coin that counts exactly once. Now your challenge: make each coin worth a random amount from one to three. Here is a hint. Math random can replace the one."
     }
   ]
 }

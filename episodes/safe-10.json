@@ -1,0 +1,115 @@
+{
+  "id": "safe-10",
+  "track": "roblox-safety",
+  "title": "Keeping Secrets: A Secret Code Door in Roblox (with AI)",
+  "description": "Where can a Roblox game keep a secret? A kid and a grown-up build a code door where only the server knows the code, and catch Sprocket the robot helper hiding it in the wrong place. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "remote events",
+    "server and client"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Keeping Secrets",
+      "narration": "Sprocket the robot hides the secret door code on a sticky note, taped to the door. Nobody will look there, says Sprocket. Everybody looks there. Grab a grown-up and let's learn where secrets really belong."
+    },
+    {
+      "type": "explain",
+      "heading": "Where do secrets live?",
+      "bullets": [
+        "Every client gets a copy of LocalScripts",
+        "Every client gets a copy of ReplicatedStorage",
+        "Safe: a Script in ServerScriptService, or ServerStorage",
+        "We build: a door that opens with a secret code"
+      ],
+      "narration": "Every player's device gets a copy of local scripts, and of everything in Replicated Storage. So secrets must live only on the server. Today we build a secret code door. You type a guess, and the server checks it against a code only the server knows."
+    },
+    {
+      "type": "code",
+      "heading": "The guess box",
+      "language": "luau",
+      "where": "LocalScript in StarterGui > CodeGui, named CodeClient",
+      "code": "-- LocalScript: StarterGui > CodeGui > CodeClient\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal codeEvent = ReplicatedStorage:WaitForChild(\"CodeEvent\")\nlocal gui = script.Parent\nlocal box = gui:WaitForChild(\"CodeBox\")\nlocal button = gui:WaitForChild(\"TryButton\")\n\nbutton.Activated:Connect(function()\n\tcodeEvent:FireServer(box.Text)\nend)\n\ncodeEvent.OnClientEvent:Connect(function(isCorrect)\n\tif isCorrect then\n\t\tbutton.Text = \"Door open!\"\n\telse\n\t\tbutton.Text = \"Nope. Try again\"\n\tend\nend)",
+      "narration": "This local script lives in the code screen, next to a text box and a button. The written lesson lists every setup step and name. When you click, it sends your guess to the server. Later it hears back only yes or no, and changes the button text."
+    },
+    {
+      "type": "code",
+      "heading": "The door server (part 1 of 2)",
+      "language": "luau",
+      "where": "Script in ServerScriptService, named DoorServer",
+      "code": "-- Script: ServerScriptService > DoorServer\nlocal Players = game:GetService(\"Players\")\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal codeEvent = ReplicatedStorage:WaitForChild(\"CodeEvent\")\nlocal door = workspace:WaitForChild(\"SecretDoor\")\nlocal SECRET_CODE = \"banana42\"\nlocal lastGuess = {}\n\nlocal function openDoor()\n\tdoor.Transparency = 0.7\n\tdoor.CanCollide = false\n\ttask.wait(5)\n\tdoor.Transparency = 0\n\tdoor.CanCollide = true\nend",
+      "narration": "Now the server script. The secret code is written only here, in a Script in Server Script Service. That code is never sent to players. The open door function makes the door see-through for five seconds, then solid again."
+    },
+    {
+      "type": "code",
+      "heading": "The door server (part 2 of 2)",
+      "language": "luau",
+      "where": "Script in ServerScriptService, named DoorServer (same script, continued)",
+      "code": "codeEvent.OnServerEvent:Connect(function(player, guess)\n\tif typeof(guess) ~= \"string\" or #guess > 20 then return end\n\tlocal now = os.clock()\n\tif lastGuess[player] and now - lastGuess[player] < 2 then return end\n\tlastGuess[player] = now\n\tlocal isCorrect = guess == SECRET_CODE\n\tcodeEvent:FireClient(player, isCorrect)\n\tif isCorrect then openDoor() end\nend)\n\nPlayers.PlayerRemoving:Connect(function(player)\n\tlastGuess[player] = nil\nend)",
+      "narration": "This is the rest of the same script. The server checks that the guess is text and not too long. A two second cooldown stops someone guessing thousands of codes very quickly. Then the server compares, and sends back only yes or no. It never sends the code."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "In Roblox Studio I want a door that opens when a player types the right code. I have a part called SecretDoor, a RemoteEvent called CodeEvent, and a TextBox and TextButton in a ScreenGui. The secret code must stay on the server only. The server checks the guess, has a 2 second cooldown per player, opens the door for 5 seconds, and uses FireClient to tell the player true or false. I will test with a wrong code and then the right one. Please write both scripts and explain where secrets are safe and where they are not.",
+      "narration": "With your grown-up, on the grown-up's account, you can ask an AI helper. Tell it what you have and that the secret must stay on the server only. Ask it to explain where secrets are safe and where they are not."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "luau",
+      "where": "Sprocket's version (has a mistake, do not use this one)",
+      "code": "-- Sprocket's version (has a mistake!)\n-- a StringValue called SecretCode sits in ReplicatedStorage\n-- LocalScript\nlocal secret = ReplicatedStorage.SecretCode.Value\nif box.Text == secret then\n\topenEvent:FireServer()\nend\n-- server\nopenEvent.OnServerEvent:Connect(function(player)\n\topenDoor()\nend)",
+      "narration": "Here is Sprocket's version. The secret code sits in a value in Replicated Storage. The local script checks the guess, then asks the server to open the door. Pause and look. There are two clues to find."
+    },
+    {
+      "type": "explain",
+      "heading": "The fix: the server compares",
+      "bullets": [
+        "Clue 1: every client gets a copy of ReplicatedStorage",
+        "Clue 2: the server opens for anyone who sends the message",
+        "It never checks a code at all",
+        "Fix: code in the server Script, client sends a guess"
+      ],
+      "narration": "Did you find both? First, the secret is in Replicated Storage, and every client gets a copy of that shelf. Second, the server opens the door for anyone who sends the message. It never checks a code at all. The fix is our lesson code. The client sends a guess, and the server compares."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test it",
+      "bullets": [
+        "Press Test. Type apple: Nope. Try again",
+        "Type banana42: Door open! Walk through for 5 seconds",
+        "Client view: ServerScriptService looks empty",
+        "Client function takes only isCorrect, no player"
+      ],
+      "narration": "Always check what an AI wrote. Read it, then press Test. A wrong code should leave the door solid. The right code should open it for five seconds. Then switch to Client view and open Server Script Service. It is empty there, so the secret is not on the client."
+    },
+    {
+      "type": "safety",
+      "heading": "Secrets stay on the server",
+      "bullets": [
+        "Never put a secret where clients get a copy",
+        "The server sends back only yes or no",
+        "Never share passwords, except with your grown-up",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Here is the rule to remember. Keep secrets on the server, and send back only yes or no. In real life, never share passwords with anyone except your grown-up. And use AI helpers together with a grown-up."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "Clients get copies of LocalScripts and ReplicatedStorage",
+        "Secrets live in server Scripts or ServerStorage",
+        "The client sends a guess, the server decides",
+        "Challenge: only 5 guesses per player"
+      ],
+      "narration": "You built a door that keeps its secret. Your challenge is to give each player only five guesses. Here is a hint. Keep a second table on the server that counts guesses for each player."
+    }
+  ]
+}

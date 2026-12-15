@@ -1,0 +1,116 @@
+{
+  "id": "safe-11",
+  "track": "roblox-safety",
+  "title": "Testing Like a Pro: Two-Player Tests in Roblox Studio",
+  "description": "A game can work for one player and still fail for two. A kid and a grown-up add detective messages to a coin pad, run a two-player test in Roblox Studio, and catch a bug made by Sprocket the robot helper. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "testing",
+    "debugging",
+    "server and client"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Testing Like a Pro",
+      "narration": "It works on my computer, says Sprocket the robot proudly. Then a second player joins, and the coin pad stops working for them. Pros test with more than one player. Grab a grown-up and let's test like a pro."
+    },
+    {
+      "type": "explain",
+      "heading": "How real developers test",
+      "bullets": [
+        "Start a local server with two players",
+        "Read the Output window",
+        "Check what the client sees and what the server sees",
+        "We build: a coin pad with detective messages"
+      ],
+      "narration": "Today you learn to test like a real developer. You start a local server with two players, read the Output window, and check what the client sees and what the server sees. We build a coin pad with detective messages to prove it is fair for both players."
+    },
+    {
+      "type": "code",
+      "heading": "The coin pad (part 1 of 2)",
+      "language": "luau",
+      "where": "Script in ServerScriptService, named PadServer",
+      "code": "-- Script: ServerScriptService > PadServer\nlocal Players = game:GetService(\"Players\")\nlocal pad = workspace:WaitForChild(\"CoinPad\")\nlocal COOLDOWN = 2\nlocal lastTouch = {}\n\npad.Touched:Connect(function(hit)\n\tlocal character = hit.Parent\n\tif not character then return end\n\tlocal player = Players:GetPlayerFromCharacter(character)\n\tif not player then return end\n\tlocal now = os.clock()\n\tif lastTouch[player] and now - lastTouch[player] < COOLDOWN then return end\n\tlastTouch[player] = now\n\tlocal leaderstats = player:FindFirstChild(\"leaderstats\")\n\tlocal coins = leaderstats and leaderstats:FindFirstChild(\"Coins\")\n\tif coins then\n\t\tcoins.Value += 1\n\t\tprint(\"[SERVER] \" .. player.Name .. \" now has \" .. coins.Value)\n\tend\nend)",
+      "narration": "This server script gives one coin when a player touches a yellow part named Coin Pad. You also need the leaderboard script from an earlier lesson. Each player has their own two second cooldown. The print line is our detective tool. It starts with the word server, so we know who is talking."
+    },
+    {
+      "type": "code",
+      "heading": "The coin pad (part 2 of 2)",
+      "language": "luau",
+      "where": "Script in ServerScriptService, named PadServer (same script, at the bottom)",
+      "code": "Players.PlayerRemoving:Connect(function(player)\n\tlastTouch[player] = nil\nend)",
+      "narration": "These lines go at the bottom of the same script. When a player leaves, we forget their cooldown time."
+    },
+    {
+      "type": "code",
+      "heading": "The coin watcher",
+      "language": "luau",
+      "where": "LocalScript in StarterPlayer > StarterPlayerScripts, named CoinWatcher",
+      "code": "-- LocalScript: StarterPlayer > StarterPlayerScripts > CoinWatcher\nlocal Players = game:GetService(\"Players\")\nlocal player = Players.LocalPlayer\nlocal leaderstats = player:WaitForChild(\"leaderstats\")\nlocal coins = leaderstats:WaitForChild(\"Coins\")\n\ncoins.Changed:Connect(function(newValue)\n\tprint(\"[CLIENT] I see my coins change to \" .. newValue)\nend)",
+      "narration": "This local script runs on each player's device. The server changes the coins. Roblox copies the new value to the client, and the changed event fires. Then the client prints a message that starts with the word client."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "In Roblox Studio I have a part called CoinPad and a server Script that gives 1 coin on touch with a 2 second cooldown per player. I want to test it properly with the Server and Clients test mode using 2 players. Please give me a step-by-step test plan that says what I should see in each window's Output, and explain what kind of bug only shows up with two players.",
+      "narration": "With your grown-up, on the grown-up's account, you can ask an AI helper for a test plan. Ask what you should see in each window's Output, and what kind of bug only shows up with two players."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "luau",
+      "where": "Sprocket's version (has a mistake, do not use this one)",
+      "code": "-- Sprocket's version (has a mistake!)\nlocal busy = false\npad.Touched:Connect(function(hit)\n\tlocal player = Players:GetPlayerFromCharacter(hit.Parent)\n\tif not player or busy then return end\n\tbusy = true\n\tplayer.leaderstats.Coins.Value += 1\n\ttask.wait(5)\n\tbusy = false\nend)",
+      "narration": "Here is Sprocket's pad. Sprocket says, I tested it alone, it works! And with one player, it really does work. Pause and look at the busy switch. What happens when a second player steps on the pad?"
+    },
+    {
+      "type": "explain",
+      "heading": "The fix: one stopwatch per player",
+      "bullets": [
+        "Player1 steps on the pad and gets a coin",
+        "Player2 steps on right after and gets nothing for 5 seconds",
+        "One busy switch is shared by everybody",
+        "Fix: a table, lastTouch[player], one time per player"
+      ],
+      "narration": "Did you spot it? Player one gets a coin. Player two steps on right after and gets nothing for five seconds. One busy switch is shared by everybody. The fix is a table with one stopwatch for each player, like our lesson code."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: the two-player test",
+      "bullets": [
+        "Testing menu: Server & Clients, 2 players, start",
+        "Three windows open: one server, two clients",
+        "Step on the pad as Player1, then quickly as Player2",
+        "Server Output shows both. End Session closes all"
+      ],
+      "narration": "Here is how to check. In the testing menu, choose Server and Clients with two players. Three windows open. Walk onto the pad as player one, then quickly as player two. Both should get a coin right away. Server messages only show in the server window, so read its Output there."
+    },
+    {
+      "type": "safety",
+      "heading": "Fair for everyone",
+      "bullets": [
+        "Test with two players, not just yourself",
+        "Red Output text is an error, yellow is a warning",
+        "We only test and protect our own game",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Testing with two players is how you make sure your game is fair to friends, not just to you. The server decides the coins for every player. And use AI helpers together with a grown-up."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "Label prints with [SERVER] and [CLIENT]",
+        "Each test window has its own Output",
+        "Shared switches break with two players",
+        "Challenge: change Coins by hand in Client view"
+      ],
+      "narration": "You can now test like a pro. Your challenge uses the solo Test mode and the Client and Server toggle. Change your coins value by hand in Client view. Does the server's value change? Here is a hint. Check the same value again in Server view."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "ai-07",
+  "track": "ai-basics",
+  "title": "Keep It Private: What You Never Type Into an AI Chat",
+  "description": "Sprocket is friendly, but an AI chat is not the place for secrets. In this lesson a kid and a grown-up learn what is fine to share with an AI assistant and what stays out, then build a welcome message that uses a made-up creator nickname. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "online privacy",
+    "ai safety for kids",
+    "ai skills"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Keep It Private",
+      "narration": "Sprocket is friendly. Sprocket is still not the place for your secrets. Today you learn what goes in the chat and what stays out."
+    },
+    {
+      "type": "explain",
+      "heading": "Where do your words go?",
+      "bullets": [
+        "What you type is sent to the company that runs the AI",
+        "It may be saved",
+        "Different tools have different rules",
+        "Safe plan: do not type private things at all"
+      ],
+      "narration": "What you type into an AI assistant is sent to the company that runs it. It may be saved. Different tools have different rules, and your grown-up can read those rules. So the safe plan is simple. Do not type private things in the first place."
+    },
+    {
+      "type": "explain",
+      "heading": "Share, ask first, or never",
+      "bullets": [
+        "Never: full name, address, school, phone number, birthday",
+        "Never: passwords, or photos of you or your family",
+        "Ask first: account names, anything about other people",
+        "Fine: your code, the red error, your made-up nickname"
+      ],
+      "narration": "Never type your full name, address, school, phone number, birthday, passwords, or photos. Ask your grown-up first about account names and anything about other people. Your code, the red error message, and a made-up nickname are fine to share."
+    },
+    {
+      "type": "explain",
+      "heading": "Make up a creator nickname",
+      "bullets": [
+        "Make it up together with your grown-up",
+        "No real name, no age, no town in it",
+        "The lesson uses CaptainPixel. Pick your own",
+        "Add a Script to ServerScriptService, rename it Welcome"
+      ],
+      "narration": "With your grown-up, make up a creator nickname. It must not have your real name, your age, or your town in it. We use Captain Pixel. Pick your own. Then add a Script to Server Script Service and rename it Welcome."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket, with only the nickname",
+      "code": "Write a 4 line Roblox Script for ServerScriptService. It should print \"Welcome to Sky Jumpers!\" and then \"Made by CaptainPixel\". Put the game name and the nickname in variables at the top.",
+      "narration": "With your grown-up, type this. Look at what is in it. A game name and a made-up nickname. Nothing real about you. Sprocket does not need your real name to write a welcome message."
+    },
+    {
+      "type": "code",
+      "heading": "The welcome message",
+      "language": "luau",
+      "where": "Script named Welcome in ServerScriptService",
+      "code": "local nickname = \"CaptainPixel\"\nlocal gameName = \"Sky Jumpers\"\n\nprint(\"Welcome to \" .. gameName .. \"!\")\nprint(\"Made by \" .. nickname)",
+      "narration": "Here is the script. The nickname and the game name sit in variables at the top. The two dots glue text together exactly as it is, so keep the space inside the quotes after the word to."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: I forget everything",
+      "language": "text",
+      "where": "Example chat with Sprocket (do not trust this answer)",
+      "code": "You: Is it safe to tell you my real name and my school?\n\nSprocket: Yes! I forget everything the moment you close this chat,\nso nothing you tell me is ever saved.",
+      "narration": "You ask Sprocket if it is safe to share your real name and your school. Sprocket says yes, and that nothing is ever saved. That sounds comforting. But can Sprocket really promise that?"
+    },
+    {
+      "type": "code",
+      "heading": "The honest answer",
+      "language": "text",
+      "where": "What Sprocket should have said",
+      "code": "What you type may be saved.\nYour grown-up can check the settings.\nEither way, we do not type private things.",
+      "narration": "Sprocket cannot promise that. An AI assistant often does not know how the service around it stores chats. Many tools do save chats. You cannot test this claim by pressing Play, and it is about your safety, so you ask your grown-up."
+    },
+    {
+      "type": "explain",
+      "heading": "Check it: test, then privacy check",
+      "bullets": [
+        "Press Play and read the Output window",
+        "You see the welcome line, then the Made by line",
+        "Read every line of your script out loud",
+        "Anything real about you in it? There should be nothing"
+      ],
+      "narration": "Press Play. Output shows your welcome line and then your made by line. Now do the privacy check. Read every line of your script out loud. Is there anything real about you in it? There should be nothing."
+    },
+    {
+      "type": "safety",
+      "heading": "Private stays private",
+      "bullets": [
+        "Use AI with a grown-up, on the grown-up's account",
+        "Check before you paste. Swap real names for the nickname",
+        "A chat asks for private things? Stop, tell your grown-up",
+        "Never type a friend's name, photo, or secrets either"
+      ],
+      "narration": "Use AI with a grown-up, on the grown-up's account. Check before you paste. If any chat, AI or not, asks for private things, stop and tell your grown-up. Other people's private things are private too."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "What you type may be saved, so keep private things out",
+        "Code, errors, and a made-up nickname are fine to share",
+        "A safety claim you cannot test? Ask your grown-up",
+        "Challenge: play share or stop with your grown-up"
+      ],
+      "narration": "Keep private things out of the chat. Your challenge is a game called share or stop. Your grown-up reads out ten things, like a red error, your street, or your password. You shout share or stop for each one. Hint: if you have to think hard, the answer is ask first."
+    }
+  ]
+}

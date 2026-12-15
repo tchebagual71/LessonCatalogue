@@ -1,0 +1,120 @@
+{
+  "id": "rbx-08",
+  "track": "roblox",
+  "title": "Lava That Plays Fair: The Debounce Switch (Roblox + AI)",
+  "description": "Build a lava brick in Roblox Studio that takes away 20 health, at most once per second. A kid and a grown-up learn how a debounce, a little on/off switch, stops code from running again too soon, and why a wait alone is not enough. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "beginner scripting",
+    "debounce",
+    "lava brick"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Lava That Plays Fair",
+      "narration": "Remember how one step on the touch brick printed a pile of lines? If that brick were lava, one step would zap you dozens of times. Let's make lava that plays fair."
+    },
+    {
+      "type": "explain",
+      "heading": "A debounce is a switch",
+      "bullets": [
+        "A debounce is a little on/off switch",
+        "The switch is a variable that holds true or false",
+        "It stops code from running again too soon"
+      ],
+      "narration": "Today's idea is the debounce. It is a little on and off switch, made from a variable. It stops code from running again too soon. Our lava will take twenty health, at most once per second."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the lava",
+      "bullets": [
+        "New Baseplate place",
+        "Part named Lava: Anchored and flat",
+        "Color orange, Material Neon",
+        "Script inside Lava, renamed LavaScript"
+      ],
+      "narration": "Start a new Baseplate place. Insert a part, rename it Lava, tick Anchored, and make it flat. Set its Color to orange and its Material to Neon. Then add a Script inside it and rename it LavaScript."
+    },
+    {
+      "type": "code",
+      "heading": "The code",
+      "language": "luau",
+      "where": "Script LavaScript inside the part Lava",
+      "code": "local lava = script.Parent\nlocal canBurn = true -- the switch. true means \"ready\".\n\nlocal function onTouch(hit)\n\tlocal humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n\n\t-- Only burn if it is a character AND the switch is on.\n\tif humanoid and canBurn then\n\t\tcanBurn = false -- switch off right away\n\t\thumanoid.Health = humanoid.Health - 20\n\t\tprint(\"Ouch! Lava!\")\n\t\ttask.wait(1) -- cool down\n\t\tcanBurn = true -- switch back on\n\tend\nend\n\nlava.Touched:Connect(onTouch)",
+      "narration": "Here is the script. The switch is called can burn, and true means ready. We only burn if it is a character and the switch is on. Then we switch off right away, take twenty health, wait one second, and switch back on."
+    },
+    {
+      "type": "explain",
+      "heading": "How it works",
+      "bullets": [
+        "canBurn lives outside the function, so it is remembered",
+        "if humanoid and canBurn needs both to be yes",
+        "canBurn = false comes first, so other touches are turned away",
+        "After task.wait(1) the switch goes back to true"
+      ],
+      "narration": "The switch lives outside the function, so it is remembered between touches. The if line needs both things to be yes. The very first thing inside is switching off, so every other touch is turned away. After one second, the lava is ready again."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have an anchored Part named Lava with a Script inside it. On Touched it checks for a Humanoid and uses a debounce variable called canBurn so it only takes 20 health once per second. I want the lava to flash white for a moment each time it burns someone. I will test it by pressing Play, stepping on the lava and watching my health bar. Please show the code, keep the debounce, and explain why the debounce is needed.",
+      "narration": "With your grown-up, on their account, ask Sprocket to make the lava flash white each time it burns someone. Say what you have and how you will test it. Ask it to keep the debounce and explain why it is needed."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "luau",
+      "where": "Sprocket's onTouch function with no switch (do not use this one)",
+      "code": "local function onTouch(hit)\n\tlocal humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n\tif humanoid then\n\t\thumanoid.Health = humanoid.Health - 20\n\t\tprint(\"Ouch! Lava!\")\n\t\ttask.wait(1)\n\tend\nend",
+      "narration": "Sprocket says, you do not need a switch. I just added a wait, so it can only run once a second. Is that true? Think about how many touches one step makes. Can you spot the problem?"
+    },
+    {
+      "type": "explain",
+      "heading": "The fix: a shared switch",
+      "bullets": [
+        "Every touch starts its own run of the function",
+        "A wait in one run does not hold back the others",
+        "Ouch! Lava! prints many times at once",
+        "Fix: use the canBurn variable, like in our code"
+      ],
+      "narration": "Every touch starts its own run of the function. A wait at the end of one run does not hold back the others. So the message prints many times at once, and your character is gone almost straight away. Only a shared switch can stop that. Use the can burn variable."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "Press Play, step onto the lava and stay there",
+        "Expect Ouch! Lava! about once per second",
+        "Expect health to drop by 20 each time",
+        "Check the last line in the if sets canBurn = true"
+      ],
+      "narration": "Check the work. Press Play, step onto the lava and stay there. Expect the message about once per second, and health dropping by twenty each time. Step off, and the damage should stop. When Sprocket writes code, read it too. Is the switch still there, and does it get switched back on?"
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "Give players a fair chance",
+        "Lava they can see and dodge is fun",
+        "Invisible lava is just mean",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Give players a fair chance. Lava they can see and dodge is fun. Invisible lava is just mean. And use AI helpers together with a grown-up, on their account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A debounce is a switch that blocks repeat runs",
+        "Switch off first, wait, then switch back on",
+        "A wait alone does not hold back other touches",
+        "Challenge: make the lava hurt more but less often"
+      ],
+      "narration": "You learned that a debounce is a switch that stops code from running again too soon. Your challenge: make the lava hurt more, but less often. Hint: two numbers in the script control this."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "rbx-09",
+  "track": "roblox",
+  "title": "Make It Rain: Scripts That Build Parts (Roblox + AI)",
+  "description": "Build a machine in Roblox Studio that drops blue balls from the sky and cleans them up after 5 seconds. A kid and a grown-up learn how Instance.new lets a script create new objects while the game runs, and catch a made-up name from Sprocket the robot helper. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "beginner scripting",
+    "instance.new",
+    "debris service"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Make It Rain",
+      "narration": "Until now you put every part in the game by hand. Today the script builds the parts. One new ball every half second. Forever."
+    },
+    {
+      "type": "explain",
+      "heading": "Scripts can create objects",
+      "bullets": [
+        "Instance.new creates brand-new objects",
+        "It works while the game is running",
+        "We will drop blue balls and clean them up after 5 seconds"
+      ],
+      "narration": "Today's idea is Instance dot new. It lets a script create brand new objects while the game is running. We will build a machine that drops blue balls from the sky and cleans them up after five seconds."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up",
+      "bullets": [
+        "New Baseplate place",
+        "No parts to insert. The script makes them!",
+        "Add a Script to ServerScriptService",
+        "Rename it RainScript"
+      ],
+      "narration": "Start a new Baseplate place. There are no parts to insert this time, because the script makes them. Add a Script to Server Script Service and rename it RainScript."
+    },
+    {
+      "type": "code",
+      "heading": "The code",
+      "language": "luau",
+      "where": "Script RainScript in ServerScriptService",
+      "code": "local Debris = game:GetService(\"Debris\") -- the clean-up helper\n\nwhile true do\n\tlocal drop = Instance.new(\"Part\") -- make a new part\n\tdrop.Shape = Enum.PartType.Ball\n\tdrop.Size = Vector3.new(2, 2, 2)\n\tdrop.Color = Color3.fromRGB(0, 170, 255)\n\tdrop.Position = Vector3.new(0, 50, 0) -- high above the middle\n\tdrop.Parent = workspace -- put it in the world, last of all\n\n\tDebris:AddItem(drop, 5) -- remove it after 5 seconds\n\ttask.wait(0.5)\nend",
+      "narration": "Here is the script. Inside the loop we make a new part, shape it like a ball, and set its size, color and position. Then we put it in the world, last of all. The clean up helper removes it after five seconds."
+    },
+    {
+      "type": "explain",
+      "heading": "How it works",
+      "bullets": [
+        "A new part starts off nowhere",
+        "It shows up when its Parent is set to workspace",
+        "Set the look and position first, the Parent last",
+        "Position: left-right, up-down, forward-back"
+      ],
+      "narration": "A new part starts off nowhere. It only shows up when we set its Parent to workspace. We set the look and position first and the Parent last, so the part appears already finished. In the Position, fifty is high in the air."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have a Script in ServerScriptService that uses Instance.new(\"Part\") in a while loop to drop a ball from the sky every half second, and uses the Debris service to remove each ball after 5 seconds. I want the drops to be glowing cubes instead of balls. I will test it by pressing Play and watching them fall. Please show the code, set Parent last, and explain each property you set.",
+      "narration": "With your grown-up, on their account, ask Sprocket to turn the drops into glowing cubes. Say what you have and how you will test it. Ask it to set Parent last and explain each property it sets."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "luau",
+      "where": "Sprocket's line for RainScript (do not use this one)",
+      "code": "local drop = Instance.new(\"Ball\")",
+      "narration": "Sprocket writes this line to make a drop. It looks sensible. But look closely at the name inside the quotes. Is that a real kind of object? Take a moment to decide."
+    },
+    {
+      "type": "code",
+      "heading": "The fix: a Part shaped like a ball",
+      "language": "luau",
+      "where": "In RainScript in ServerScriptService",
+      "code": "local drop = Instance.new(\"Part\")\ndrop.Shape = Enum.PartType.Ball",
+      "narration": "There is no kind of object called Ball. Sprocket made up a name that sounded right. AI helpers do this sometimes. A ball is a Part with its Shape set to Ball."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "With the slip: no rain, and a red error in the Output window",
+        "Press Play and look up above the middle of the map",
+        "Expect a blue ball every half second",
+        "Expect each ball to vanish after about 5 seconds"
+      ],
+      "narration": "Here is how you notice the slip. There is no rain at all, and the Output window shows a red error. With the fix, press Play and look up above the middle of the map. Expect a blue ball every half second, and each one should vanish about five seconds after it appears."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "Always clean up parts you create",
+        "Thousands of leftover parts make a game slow for everyone",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Always clean up parts you create. Thousands of leftover parts make a game slow for everyone. And use AI helpers together with a grown-up, on their account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "Instance.new makes new objects while the game runs",
+        "Set the Parent last",
+        "Debris removes parts so the game does not fill up",
+        "Challenge: make the balls fall from twice as high"
+      ],
+      "narration": "You learned that a script can create parts, that the Parent goes last, and that you should clean up after yourself. Your challenge: make the balls fall from twice as high. Hint: which of the three Position numbers is up and down?"
+    }
+  ]
+}

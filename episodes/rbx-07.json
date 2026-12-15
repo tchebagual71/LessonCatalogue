@@ -1,0 +1,117 @@
+{
+  "id": "rbx-07",
+  "track": "roblox",
+  "title": "Disco Floor: Your First While Loop (Roblox + AI)",
+  "description": "Build a glowing disco floor in Roblox Studio that changes color forever. A kid and a grown-up learn how a while loop repeats the same lines, why every forever-loop needs a pause, and how to catch an old habit in Sprocket the robot helper's code. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "beginner scripting",
+    "while loop",
+    "disco floor"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Disco Floor",
+      "narration": "One floor. Three colors. It never, ever stops. Time to dance. Grab a grown-up, open Roblox Studio, and let's build a disco floor."
+    },
+    {
+      "type": "explain",
+      "heading": "A while loop repeats",
+      "bullets": [
+        "A while loop repeats the same lines over and over",
+        "while true do means: keep going forever",
+        "end marks the bottom of the loop"
+      ],
+      "narration": "Today's idea is the while loop. It repeats the same lines over and over. While true do means keep going forever. The word end marks the bottom of the loop."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the floor",
+      "bullets": [
+        "New Baseplate place",
+        "Part named DiscoFloor: Anchored, flat and wide",
+        "In Properties, set its Material to Neon",
+        "Script inside DiscoFloor, renamed DiscoScript"
+      ],
+      "narration": "Start a new Baseplate place. Insert a part, rename it DiscoFloor, tick Anchored, and make it flat and wide like a dance floor. Set its Material to Neon. Then add a Script inside it and rename it DiscoScript."
+    },
+    {
+      "type": "code",
+      "heading": "The code",
+      "language": "luau",
+      "where": "Script DiscoScript inside the part DiscoFloor",
+      "code": "local floor = script.Parent\n\n-- \"while true do\" means: keep going forever.\nwhile true do\n\tfloor.Color = Color3.fromRGB(255, 0, 0) -- red\n\ttask.wait(0.5)\n\tfloor.Color = Color3.fromRGB(0, 255, 0) -- green\n\ttask.wait(0.5)\n\tfloor.Color = Color3.fromRGB(0, 0, 255) -- blue\n\ttask.wait(0.5)\nend",
+      "narration": "Here is the script. Inside the loop, the floor turns red, waits half a second, turns green, waits, turns blue, and waits again. Then it reaches end and starts over."
+    },
+    {
+      "type": "explain",
+      "heading": "How it works",
+      "bullets": [
+        "At end, the computer jumps back up to the while line",
+        "task.wait(0.5) pauses for half a second",
+        "The waits give the rest of the game time to run",
+        "Lines after the loop's end would never run"
+      ],
+      "narration": "When the computer reaches end, it jumps back up to the while line and goes again. Each wait pauses for half a second, so you can see the colors. The waits also give the rest of the game time to run. A loop with no wait hogs the computer."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have an anchored neon Part named DiscoFloor with a Script inside it. The script uses a while true do loop with task.wait to switch between three colors. I want to add yellow and purple and make it change faster. I will test it by pressing Play and watching the floor. Please show the code and explain how the loop repeats.",
+      "narration": "With your grown-up, on their account, ask Sprocket to add yellow and purple and make the floor change faster. Say what you have and how you will test it. Ask it to explain how the loop repeats."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "text",
+      "where": "How Sprocket wrote each pause (do not use this one)",
+      "code": "wait(0.5)",
+      "narration": "Sprocket writes the pauses like this. It still runs, so you have to catch this one by reading. Compare it with our pauses. What is missing at the front?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: task.wait",
+      "language": "luau",
+      "where": "Each pause in DiscoScript inside the part DiscoFloor",
+      "code": "task.wait(0.5)",
+      "narration": "The word task and a dot are missing. Plain wait is the old way. Roblox replaced it with task dot wait, which is more exact. Lots of old tutorials use the old one, and AI helpers learned from old tutorials."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "Read the code: look for a plain wait with no task. in front",
+        "Press Play: red, green, blue, changing every half second",
+        "Watch for 10 seconds. It should keep going",
+        "Every forever-loop needs at least one task.wait"
+      ],
+      "narration": "Check the work in two ways. First read it, and look for a plain wait with no task in front. Then press Play. Expect red, green, blue, changing every half second. Watch for ten seconds and expect it to keep going. Then press Stop."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "Fast flashing lights can make some people feel sick",
+        "Keep the wait at 0.3 seconds or longer",
+        "Never test a forever-loop with no wait on purpose",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Fast flashing lights can make some people feel sick. So keep the wait at zero point three seconds or longer. A forever loop with no wait can freeze Studio, so do not test that on purpose. And use AI helpers together with a grown-up."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A while loop repeats the same lines",
+        "At end, it jumps back to the top",
+        "Use task.wait, not the old wait",
+        "Challenge: make the floor fade away and come back"
+      ],
+      "narration": "You learned that a while loop repeats the same lines, and that every forever loop needs a pause. Your challenge: make the floor fade away and come back while it changes color. Hint: Transparency is a property too, so you can set it between the waits."
+    }
+  ]
+}

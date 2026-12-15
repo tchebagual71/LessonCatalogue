@@ -1,0 +1,118 @@
+{
+  "id": "ai-06",
+  "track": "ai-basics",
+  "title": "Small Steps Beat Giant Asks: Build a Door With AI Help",
+  "description": "A giant ask gives a giant answer, with more places for a mistake to hide. In this lesson a kid and a grown-up build a Roblox door in four small steps, test after each one, and catch Sprocket using the old way to wait. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "ai skills",
+    "small steps",
+    "prompt writing"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Small Steps Beat Giant Asks",
+      "narration": "Sprocket, build me a whole castle game with dragons and a shop. Sprocket writes two hundred lines. Something is broken. Where? Nobody knows. Today we ask for one small piece at a time."
+    },
+    {
+      "type": "explain",
+      "heading": "Giant ask or small ask?",
+      "bullets": [
+        "A giant ask gives a giant answer",
+        "A giant answer has more places for a mistake to hide",
+        "A small ask gives a small answer",
+        "If it breaks, look at the piece you just added"
+      ],
+      "narration": "A giant ask gives a giant answer, and a giant answer has more places for a mistake to hide. A small ask gives a small answer. If it breaks, you know where to look. It is the piece you just added."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the door",
+      "bullets": [
+        "Add a Part to Workspace and rename it Door",
+        "Set Size to 6, 8, 1 and tick Anchored",
+        "Stand it up near the spawn point like a wall",
+        "Add a Script inside Door"
+      ],
+      "narration": "First, set up the door. Add a Part to Workspace and rename it Door. Set its size to six, eight, one, and tick Anchored. Stand it up near the spawn point like a wall you can walk into. Then add a Script inside it."
+    },
+    {
+      "type": "explain",
+      "heading": "Four small steps",
+      "bullets": [
+        "1. Print Door open when a player touches the door",
+        "2. Make the door see-through and walk-through",
+        "3. Wait two seconds, then close the door again",
+        "4. Add isOpen so it does not open while already open"
+      ],
+      "narration": "We build the door in four small steps, and we test after each one. Print a message. Make the door see-through. Wait two seconds and close it. Then add a check so it does not start opening again while it is already open."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket for step 1 only",
+      "code": "I am building a door in Roblox Studio in small steps. The Script is inside a Part named Door.\nStep 1 only: when a player touches the door, print \"Door open\".\nDo not add anything else yet. I will test this and then ask for step 2.",
+      "narration": "With your grown-up, type this. It says what you are building, where the script is, and asks for step one only. When a step works, say so, and paste your script as it is now. Then Sprocket adds to your code and does not start over."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: step 3",
+      "language": "text",
+      "where": "Script inside the Part named Door (Sprocket's line, do not keep it)",
+      "code": "\t\twait(2)",
+      "narration": "At step three you ask for a two second wait. Sprocket writes this line. It still runs, and there is no red error. But something here is the old way. Can you spot it?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: task.wait",
+      "language": "luau",
+      "where": "Script inside the Part named Door",
+      "code": "\t\ttask.wait(2)",
+      "narration": "Did you catch it? Plain wait is the old way. Roblox replaced it with task dot wait. AI assistants learned from lots of old code, so the old way often slips out. Read each new line before you keep it."
+    },
+    {
+      "type": "code",
+      "heading": "The whole door script",
+      "language": "luau",
+      "where": "Script inside the Part named Door, in Workspace",
+      "code": "local door = script.Parent\nlocal isOpen = false\n\ndoor.Touched:Connect(function(hit)\n\tlocal humanoid = hit.Parent:FindFirstChild(\"Humanoid\")\n\tif humanoid and not isOpen then\n\t\tisOpen = true\n\t\tdoor.Transparency = 0.7\n\t\tdoor.CanCollide = false\n\t\tprint(\"Door open\")\n\t\ttask.wait(2)\n\t\tdoor.Transparency = 0\n\t\tdoor.CanCollide = true\n\t\tprint(\"Door closed\")\n\t\tisOpen = false\n\tend\nend)",
+      "narration": "Here is the door after all four steps. A touch from a player opens it. Two seconds later it closes. The is open check stops it from starting again while it is already open."
+    },
+    {
+      "type": "explain",
+      "heading": "Check it: test the door",
+      "bullets": [
+        "Press Play and walk into the door",
+        "It goes see-through and Output shows Door open",
+        "Two seconds later it is solid and Output shows Door closed",
+        "Touch it again. It opens again"
+      ],
+      "narration": "Now check it yourself. Press Play and walk into the door. It should go see-through, and Output shows door open. Two seconds later it is solid again, and Output shows door closed. If a step breaks, do not go on. Fix that step first."
+    },
+    {
+      "type": "safety",
+      "heading": "Careful builders go step by step",
+      "bullets": [
+        "Use AI with a grown-up, on the grown-up's account",
+        "Read each new line before you keep it",
+        "Always paste the script you have now",
+        "Going slowly is how careful builders work"
+      ],
+      "narration": "Use AI together with a grown-up, on the grown-up's account. Read each new line before you keep it. And remember, going slowly is not being slow. It is how careful builders work."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "Ask for one small piece, test it, then ask for the next",
+        "Tell Sprocket what worked and paste your script",
+        "Waiting is always task.wait",
+        "Challenge: step 5, a green door while it is open"
+      ],
+      "narration": "Ask for one small piece, test it, then ask for the next. Now your challenge. Add a step five by yourself. Make the door turn green while it is open, and back to its first colour when it closes. Hint: save the first colour in a variable at the top."
+    }
+  ]
+}

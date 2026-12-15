@@ -100,7 +100,7 @@
         "A wait inside the loop makes things go one by one",
         "Challenge: a random color for every light"
       ],
-      "narration": "You wrote one loop that handles every light, however many you add. Now your challenge. Give every light a random color from a table instead of yellow. You built that pick in the last lesson. Do it inside the first for loop."
+      "narration": "You wrote one loop that handles every light. Now your challenge: give every light a random color from a table instead of yellow. You built that pick in the last lesson, so do it inside the first for loop."
     }
   ]
 }

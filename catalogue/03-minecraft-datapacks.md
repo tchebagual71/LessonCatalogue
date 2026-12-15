@@ -116,7 +116,7 @@ Teleport yourself 5 blocks east and 3 blocks up in one command. Hint: east is th
 ## mc-02: Target Selectors - Picking Who
 
 ### Hook
-Ten pigs. One command. Only the two closest pigs float into the air. How does the game know which ones?
+Six pigs. One command. Only two of them float into the air. How does the game pick which ones?
 
 ### You will learn
 A target selector picks WHO a command happens to, and filters in square brackets make the pick more exact.

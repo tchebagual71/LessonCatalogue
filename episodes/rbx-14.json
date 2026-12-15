@@ -85,7 +85,7 @@
         "Reach Checkpoint1: it turns green, message prints once",
         "Touch lava again: you come back at Checkpoint1"
       ],
-      "narration": "Never just trust the answer. Read every line, then press Play. Touch the lava on purpose, reach a checkpoint, and touch the lava again. You should come back at the checkpoint. Then press Stop and Play three more times, and expect to begin at Start every time."
+      "narration": "Read every line, then press Play. Touch the lava on purpose, reach a checkpoint, and touch the lava again. You should come back at the checkpoint. Then press Stop and Play three more times, and expect to begin at Start every time."
     },
     {
       "type": "safety",
@@ -106,7 +106,7 @@
         "One for loop can connect a function to every part",
         "Challenge: a warning platform that only hurts while red"
       ],
-      "narration": "You put your ideas together into one working game. Now your challenge. Add a warning platform that turns red for two seconds, and only hurts while it is red. Here is a hint. A while loop changes the color, and a true or false variable can tell the touch function when to hurt."
+      "narration": "You put your ideas together into one working game. Now your challenge: add a warning platform that turns red for two seconds, and only hurts while it is red. For a hint, a while loop changes the color, and a true or false variable can tell the touch function when to hurt."
     }
   ]
 }

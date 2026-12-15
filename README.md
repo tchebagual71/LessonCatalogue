@@ -1,6 +1,7 @@
 # LessonCatalogue
 
-A 58-lesson curriculum that teaches kids aged 8-12 (watching with a grown-up) to
+A 58-lesson curriculum that teaches beginners of any age (from about 8 up through
+teens and young adults; younger learners with a parent or guardian) to
 code in Roblox and Minecraft and to use AI assistants well, plus a pipeline that
 turns each lesson into a narrated video and can upload it to YouTube on a schedule.
 
@@ -25,7 +26,7 @@ full code, how it works, an "Ask Sprocket" AI prompt, a "Sprocket Slip", test
 steps, a common mistake, a challenge, and a quiz question.
 
 **Sprocket** is the show's robot AI sidekick. Sprocket is helpful but makes one
-realistic mistake per lesson, and the kid catches it. That is how the series
+realistic mistake per lesson, and the viewer catches it. That is how the series
 teaches checking AI output.
 
 The Minecraft track is pinned to Java Edition 26.4 (datapack format 129).
@@ -72,9 +73,9 @@ come from the lesson's code blocks, and the prompt scene should match the lesson
 "Ask Sprocket" text. Luau is compiled with `luau-compile`; old calls (`wait`, `spawn`,
 `delay`) are rejected. Minecraft function files are linted and `pack.mcmeta` must match
 the version pin at the top of the Minecraft track. Title, description, tags and every
-scene are scanned for wording a kids' channel must not publish: links, free Robux,
+scene are scanned for wording a channel with children in its audience must not publish: links, free Robux,
 cheats, giveaways, requests for personal details or comments, off-platform chat, AI use
-without a grown-up. Warnings against those things ("never share your password") are
+by under-age viewers without a parent or guardian. Warnings against those things ("never share your password") are
 allowed. Structure is checked too (7-11 scenes, a prompt scene, a safety scene, a scene
 on checking the AI's work, YouTube's length limits), and the renderer measures every
 scene so nothing is clipped or too small to read.

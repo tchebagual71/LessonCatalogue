@@ -136,13 +136,13 @@ def _check_structure(ep, opts, footer, errors, warnings):
 
 
 def _check_ai_framing(ep, errors):
-    """AI use is always with a grown-up, and the episode must show how to check what the AI wrote."""
+    """AI tools have age limits (under the limit: with a parent or guardian), and the episode must show how to check what the AI wrote."""
     spoken = [" ".join([sc.get("heading", ""), sc["narration"], *sc.get("bullets", [])]) for sc in ep["scenes"]]
     if not any(_GROWN_UP.search(s) for s in spoken):
-        errors.append("no scene says to work with a grown-up")
+        errors.append("no scene says that viewers under an AI tool's age limit use it with a parent or guardian")
     for n, (sc, text) in enumerate(zip(ep["scenes"], spoken), 1):
         if sc["type"] == "prompt" and not _GROWN_UP.search(text):
-            errors.append(f"scene {n}: the prompt scene must say to ask the AI with a grown-up")
+            errors.append(f"scene {n}: the prompt scene must say that viewers under the AI tool's age limit ask with a parent or guardian")
     if not any(sc["type"] != "prompt" and _AI.search(s) and _CHECKING.search(s) for sc, s in zip(ep["scenes"], spoken)):
         errors.append("no scene shows how to check what the AI wrote (read it, test it, ask it to explain)")
 

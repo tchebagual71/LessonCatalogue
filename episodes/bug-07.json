@@ -2,11 +2,11 @@
   "id": "bug-07",
   "track": "bug-hunt",
   "title": "Bug Hunters: The Missing Number Zero (Luau Lists Start at 1)",
-  "description": "Sprocket's traffic light brick should go red, yellow, green, but it crashes before it shows even one colour. A kid and a grown-up read the error, find the loop that starts in the wrong place, and fix it. Not affiliated with Roblox.",
+  "description": "Sprocket's traffic light brick should go red, yellow, green, but it crashes before it shows even one colour. Read the error with us, find the loop that starts in the wrong place, and fix it. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "debugging",
     "for loops",
     "lists",
@@ -63,7 +63,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "My Roblox Luau script should change a part to red, then yellow, then green.\nInstead the part does not change at all.\nThe Output window says:\nServerScriptService.Script:5: attempt to concatenate string with nil\nHere is my whole script:\n(paste the script here)\nWhat is nil on line 5, and why? Remember this is Luau, not another language.",
-      "narration": "With your grown-up, on their account, you can ask an AI helper. Say what the script should do, what happened instead, and copy the red message. Paste your whole script. Then remind the helper that this is Luau, not another language."
+      "narration": "You can ask an AI helper too. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say what the script should do and what happened, and copy the red message. Paste your whole script. Remind the helper that this is Luau."
     },
     {
       "type": "code",
@@ -90,10 +90,10 @@
       "bullets": [
         "Wrong-language code is not the AI being sneaky",
         "It just needs you to check its work",
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Check the first trip and the last trip of every loop"
       ],
-      "narration": "If an AI helper gives you code from the wrong language, it is not being sneaky. It just needs you to check its work. Use AI helpers together with a grown-up, on the grown-up's account. For any loop, check the first trip and the last trip by hand."
+      "narration": "If an AI helper gives you code from the wrong language, it is not being sneaky. It just needs you to check its work. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. For any loop, check the first trip and the last trip by hand."
     },
     {
       "type": "code",

@@ -6,7 +6,7 @@
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "debugging",
     "bug hunting",
     "learn to code with ai",
@@ -27,7 +27,7 @@
         "Turn Anchored on",
         "Add a Script, not a LocalScript, to ServerScriptService"
       ],
-      "narration": "Grab a grown-up and open Roblox Studio with a new Baseplate. Add a part to Workspace and name it Lava Brick, with a capital L, a capital B, and no space. Turn Anchored on. Then put a Script in Server Script Service and leave its name as Script."
+      "narration": "Open Roblox Studio with a new Baseplate. Add a part to Workspace and name it Lava Brick, with a capital L, a capital B, and no space. Turn Anchored on. Then put a Script in Server Script Service and leave its name as Script."
     },
     {
       "type": "code",
@@ -70,7 +70,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Luau. My script should turn a part red and make it glow.\nInstead the part stays grey.\nThe Output window says:\nServerScriptService.Script:1: Lavabrick is not a valid member of Workspace \"Workspace\"\nMy part is in Workspace. Its name in the Explorer is LavaBrick.\nHere is my whole script:\n(paste the script here)\nWhat is wrong on line 1? Please explain it simply and change only what is needed.",
-      "narration": "You can ask an AI helper too, with your grown-up, on their account. Say what you expected and what happened instead. Copy in the exact red message and the name from the Explorer. Then ask it to explain simply and change only what is needed."
+      "narration": "You can ask an AI helper too. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say what you expected and what happened. Copy in the exact red message and the name from the Explorer. Ask it to change only what is needed."
     },
     {
       "type": "explain",
@@ -89,9 +89,9 @@
       "bullets": [
         "A spelling slip is the most common bug in the world",
         "Never tease anyone for one. That includes robots",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "A spelling slip is the most common bug in the world, so never tease anyone for one. That includes robots. And remember, AI tools are for using together with a grown-up, on the grown-up's account."
+      "narration": "A spelling slip is the most common bug in the world, so never tease anyone for one. That includes robots. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",

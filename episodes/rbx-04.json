@@ -2,11 +2,11 @@
   "id": "rbx-04",
   "track": "roblox",
   "title": "The Ghost Wall: Your First Functions in Roblox Studio",
-  "description": "A wall turns into a ghost you can walk through, then slams shut again. A kid and a grown-up learn how to write a function once and call it whenever they want, ask an AI helper for a new one, and catch the mistake it makes. Not affiliated with Roblox.",
+  "description": "A wall turns into a ghost you can walk through, then slams shut again. You learn how to write a function once and call it whenever you want, ask an AI helper for a new one, and catch the mistake it makes. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "functions",
     "cancollide",
     "learn to code with ai",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "The Ghost Wall",
-      "narration": "There is a wall in your way. In five seconds it turns into a ghost, and you can walk right through it. Then it slams shut. Grab a grown-up and let's build it."
+      "narration": "There is a wall in your way. In five seconds it turns into a ghost, and you can walk right through it. Then it slams shut. Open Roblox Studio and let's build it."
     },
     {
       "type": "explain",
@@ -63,7 +63,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have an anchored Part named GhostWall in Workspace and a Script in ServerScriptService with two functions, goGhost and goSolid. I want a third function called goGold that turns the wall yellow and glowing. I will test it by pressing Play and watching the wall. Please show the function, show where to call it, and explain it.",
-      "narration": "Now let's ask Sprocket, our robot AI sidekick. With your grown-up, on their account, type this. It says what we have, what we want, and how we will test it. It asks where to call the new function, too."
+      "narration": "Now let's ask Sprocket, our robot AI sidekick. This prompt says what we have, what we want, and how we will test it, and it asks where to call the new function. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -101,9 +101,9 @@
       "bullets": [
         "Standing inside the wall when it turns solid may push you out",
         "Fine in your own test. Do not use it to trap other players",
-        "Ask an AI helper only with a grown-up, on their account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "If you stand inside the wall when it turns solid, you may get pushed out. That is fine in your own test, but do not use it to trap other players. And asking an AI helper is something you do with a grown-up, on the grown-up's account."
+      "narration": "If you stand inside the wall when it turns solid, you may get pushed out. That is fine in your own test, but do not use it to trap other players. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

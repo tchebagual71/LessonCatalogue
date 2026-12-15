@@ -1,10 +1,10 @@
 # Track 01: Roblox Studio Foundations
 
-**Who it is for:** Kids aged 8-12 who have played Roblox games and now want to make their own. Watch with a grown-up.
+**Who it is for:** Beginners of any age, from about 8 up: kids, teens and adults who have played Roblox games and now want to make their own. Younger learners should work through it with a parent or guardian.
 
 **What you can build by the end:** A small obby (obstacle course) with lava, checkpoints, coins and a scoreboard. You will write every script yourself and understand each line.
 
-**What you need:** Roblox Studio on a computer (Windows or Mac). Studio does not run on phones or tablets. A grown-up should help install it and open it.
+**What you need:** Roblox Studio on a computer (Windows or Mac). Studio does not run on phones or tablets. If you are a younger learner, ask a parent or guardian to help install it.
 
 **How each lesson works:**
 
@@ -14,7 +14,7 @@
 - To see messages and errors: open the **Output** window. Look for it in Studio's **Window** menu.
 - All scripts in this track are the plain **Script** kind (they run on the server). We never use a LocalScript here.
 - **Sprocket** is our robot AI sidekick. Sprocket is friendly and fast, but not always right. In every lesson there is a **Sprocket Slip**. Your job is to catch it.
-- Asking an AI helper is something you do **together with a grown-up, on the grown-up's account**. AI tools have age limits.
+- AI tools have age limits. If you are under the limit, use one **with a parent or guardian, on their account**.
 
 ---
 
@@ -54,7 +54,7 @@ print(2 + 3)
 - The lines run in order, top to bottom.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have a Script in ServerScriptService with three print lines. I want to add a line that prints how many days are in 3 weeks using math. I will test it by pressing Play and reading the Output window. Please show the line and explain what each part does.
 
@@ -132,7 +132,7 @@ workspace.MagicBrick.Anchored = false -- let go!
 - `task.wait(2)` is a helper that pauses for 2 seconds so you can see each change.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have an anchored Part named MagicBrick in Workspace and a Script in ServerScriptService. I want the script to turn the brick bright blue and make it glow. I will test it by pressing Play and watching the brick. Please show the code and explain each line.
 
@@ -217,7 +217,7 @@ print(size * 2)
 - `message` holds a string. `seeThrough` holds a number.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have an anchored Part named MagicBrick in Workspace, and a Script in ServerScriptService that uses variables for the brick, its size and its transparency. I want to add a variable for the brick's color and use it. I will test it by pressing Play and looking at the brick. Please show the new lines and explain what a variable is.
 
@@ -312,7 +312,7 @@ goSolid()
 - The functions are written above the place where we call them. The computer has to learn the trick before it can do it.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have an anchored Part named GhostWall in Workspace and a Script in ServerScriptService with two functions, goGhost and goSolid. I want a third function called goGold that turns the wall yellow and glowing. I will test it by pressing Play and watching the wall. Please show the function, show where to call it, and explain it.
 
@@ -400,7 +400,7 @@ brick.Touched:Connect(onTouch)
 - Notice there are no brackets after `onTouch` on the last line. We hand over the function. We do not call it ourselves.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have an anchored Part named TouchBrick with a Script inside it. The script connects a function called onTouch to the Touched event. I want the brick to also become half see-through when touched. I will test it by pressing Play and walking onto the brick. Please show the code and explain how Connect works.
 
@@ -491,7 +491,7 @@ pad.Touched:Connect(onTouch)
 - There are two `end`s. One closes the `if`. One closes the `function`. Each `if` and each `function` needs its own `end`.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have an anchored Part named SpeedPad with a Script inside it. On Touched it finds the Humanoid with FindFirstChildOfClass and sets WalkSpeed to 32. I want a second pad that makes players jump higher instead. I will test it by pressing Play, stepping on the pad and jumping. Please show the code, keep the Humanoid check, and explain which Humanoid property you used and why.
 
@@ -574,7 +574,7 @@ end
 - Any line you put **after** the loop's `end` would never run, because the loop never finishes.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have an anchored neon Part named DiscoFloor with a Script inside it. The script uses a while true do loop with task.wait to switch between three colors. I want to add yellow and purple and make it change faster. I will test it by pressing Play and watching the floor. Please show the code and explain how the loop repeats.
 
@@ -665,7 +665,7 @@ lava.Touched:Connect(onTouch)
 - This lava has one switch for everybody. That is fine for testing alone.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have an anchored Part named Lava with a Script inside it. On Touched it checks for a Humanoid and uses a debounce variable called canBurn so it only takes 20 health once per second. I want the lava to flash white for a moment each time it burns someone. I will test it by pressing Play, stepping on the lava and watching my health bar. Please show the code, keep the debounce, and explain why the debounce is needed.
 
@@ -754,7 +754,7 @@ end
 - The `while true do` loop from rbx-07 makes a new drop every half second.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have a Script in ServerScriptService that uses Instance.new("Part") in a while loop to drop a ball from the sky every half second, and uses the Debris service to remove each ball after 5 seconds. I want the drops to be glowing cubes instead of balls. I will test it by pressing Play and watching them fall. Please show the code, set Parent last, and explain each property you set.
 
@@ -849,7 +849,7 @@ end
 - Three random numbers from 0 to 255 make a random color.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have a Script in ServerScriptService that makes ball parts in a while loop and uses math.random to give each one a random position and color. I want each ball to also be a random size between 1 and 4. I will test it by pressing Play and looking at the balls. Please show the code and explain what math.random gives back.
 
@@ -940,7 +940,7 @@ end
 - `colors[pick]` gets the item with that number.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have a neon Part named DiscoFloor with a Script inside it. The script has a table called colors with five Color3 values and a while loop that picks one with math.random(1, #colors). I want to add pink and orange to the list. I will test it by pressing Play and watching for the new colors. Please show the new table and explain how the script knows how long the list is.
 
@@ -1038,7 +1038,7 @@ end
 - In older tutorials you may see `ipairs(...)` or `pairs(...)` around the list. That works too.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have a Folder named Lights in Workspace with anchored Parts in it, and a Script in ServerScriptService that uses a for loop over lights:GetChildren() to light them up one at a time. I want the lights to also switch off one at a time. I will test it by pressing Play and watching the row. Please show the code and explain what GetChildren gives back.
 
@@ -1074,7 +1074,7 @@ end
 Putting something that is not a part in the `Lights` folder, such as the script. The loop reaches it and breaks with an error saying Material is not a valid member. Fix: keep only parts in the folder, and keep the script in ServerScriptService.
 
 ### Safety and kindness note
-Folders keep your Explorer tidy. A tidy project is easier to share with a friend or a grown-up helper.
+Folders keep your Explorer tidy. A tidy project is easier to share with a friend or a helper.
 
 ### Challenge
 Give every light a random color from a table instead of yellow. Hint: you built exactly that pick in rbx-11. Do it inside the first for loop.
@@ -1163,7 +1163,7 @@ coin.Touched:Connect(onTouch)
 - `ready` is a debounce, just like `canBurn` in rbx-08. It stops one grab from counting many times.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I have a Script in ServerScriptService that creates a leaderstats folder with an IntValue named Coins for each player. I also have a Part named Coin with a Script inside it that adds 1 to the player's Coins on touch, with a debounce. I want a rare red coin that is worth 5. I will test it by pressing Play, touching the coin and reading the scoreboard. Please show the code for a normal Script (not a LocalScript) and explain how the script finds the right player.
 
@@ -1197,7 +1197,7 @@ local player = Players:GetPlayerFromCharacter(hit.Parent)
 Naming the folder `Leaderstats` or `leaderStats`. No error, but no scoreboard either. Fix: the name must be exactly `leaderstats`, all lowercase.
 
 ### Safety and kindness note
-Real games never ask for your password or promise free Robux for points. If a game or a person does, tell a grown-up.
+Real games never ask for your password or promise free Robux for points. If a game or a person does, tell a parent, guardian or another adult you trust.
 
 ### Challenge
 Make each coin worth a random amount from 1 to 3. Hint: `math.random` from rbx-10 can replace the `1`.
@@ -1300,7 +1300,7 @@ checkpoint.Touched:Connect(onTouch)
 - When health hits 0, Roblox brings the player back at their `RespawnLocation` a few seconds later.
 
 ### Ask Sprocket
-With your grown-up, on their account, type:
+Type this to an AI helper. (If you are under its age limit, do this with a parent or guardian, on their account.)
 
 > I am learning Roblox Studio. I built an obby. It has a SpawnLocation named Start, a Folder named Lava with parts that set Humanoid.Health to 0 on touch, and SpawnLocation checkpoints with a Script inside each one that sets player.RespawnLocation on touch. I want a finish pad at the end that prints the player's name and "finished!" once per player visit. I will test it by pressing Play and running the course. Please show a normal Script that goes inside the finish part, and explain each check you use.
 
@@ -1333,7 +1333,7 @@ player.RespawnLocation = checkpoint
 Using a plain Part for a checkpoint. The script breaks on the `RespawnLocation` line. Fix: checkpoints must be SpawnLocation objects (pick SpawnLocation from the **+** menu).
 
 ### Safety and kindness note
-Ask a friend or grown-up to try your obby. If they cannot pass a jump after a few tries, make it easier. A fair game is a fun game.
+Ask a friend or family member to try your obby. If they cannot pass a jump after a few tries, make it easier. A fair game is a fun game.
 
 ### Challenge
 Add a moving-color "warning platform" that turns red for 2 seconds, and only hurts while it is red. Hint: a while loop changes the color (rbx-07), and the touch function can check `platform.Color` or, easier, a true/false variable like `canBurn` (rbx-08).
@@ -1374,7 +1374,7 @@ None of these scripts were run in Roblox Studio while writing this file. Each sc
 
 **rbx-07**
 - Slip: `wait()` is deprecated but still runs. Whether Studio shows an underline or warning for it varies; the lesson does not claim it does.
-- Common mistake: a loop with no wait normally ends with a "script timeout" style error after freezing for a while. Not tested; the lesson tells kids not to try it.
+- Common mistake: a loop with no wait normally ends with a "script timeout" style error after freezing for a while. Not tested; the lesson tells learners not to try it.
 
 **rbx-08**
 - Uses `humanoid.Health = humanoid.Health - 20` rather than `TakeDamage` on purpose: `TakeDamage` is blocked by the spawn ForceField, which would make the first seconds of a test look broken.
@@ -1402,4 +1402,4 @@ None of these scripts were run in Roblox Studio while writing this file. Each sc
 - Checkpoints give a short ForceField on respawn (the SpawnLocation's Duration property). Setting Health to 0 directly is expected to ignore the ForceField; confirm lava still works right after respawning.
 - Slip: assigning a Vector3 to RespawnLocation should error. Confirm the error text.
 - Common mistake: assigning a plain Part to RespawnLocation is expected to error (wrong object type). Confirm it errors rather than failing silently, and adjust the wording if needed.
-- If the Baseplate itself is put in the Lava folder it turns orange and deadly everywhere, including under Start. The setup tells kids to add a separate lava part; make sure it does not touch the Start pad.
+- If the Baseplate itself is put in the Lava folder it turns orange and deadly everywhere, including under Start. The setup tells learners to add a separate lava part; make sure it does not touch the Start pad.

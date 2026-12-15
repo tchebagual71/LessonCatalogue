@@ -2,12 +2,12 @@
   "id": "mc-05",
   "track": "minecraft",
   "title": "Load and Tick: Code That Runs By Itself (Minecraft Datapack)",
-  "description": "Make a Minecraft Java Edition 26.4 datapack (pack format 129) run code by itself: one function runs once when packs load, and one runs 20 times every second. A kid and a grown-up ask an AI helper for the tag files, catch a wrong folder path, and test the fix. Not affiliated with Mojang or Microsoft.",
+  "description": "Make a Minecraft Java Edition 26.4 datapack (pack format 129) run code by itself: one function runs once when packs load, and one runs 20 times every second. Then ask an AI helper for the tag files, catch a wrong folder path, and test the fix. Not affiliated with Mojang or Microsoft.",
   "tags": [
     "minecraft java edition",
     "datapacks",
     "minecraft commands",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "mcfunction",
     "load and tick"
@@ -54,7 +54,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want one function to run once when the pack loads and one function to run every tick. Please give me the full paths of the two tag files and their JSON, using the folder names for version 26.4. I will test with /reload and watch chat and my XP bar. Please explain why the tag files go where they go.",
-      "narration": "With your grown-up, on their account, ask an AI helper. Say your game version, the name of your pack, what you want, and how you will test it. Ask it to explain why the tag files go where they go."
+      "narration": "Now ask an AI helper. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your game version, the name of your pack, what you want, and how you will test it. Ask it to explain why the tag files go where they go."
     },
     {
       "type": "code",
@@ -89,10 +89,10 @@
       "bullets": [
         "Tick functions run forever",
         "Keep them small so a shared world does not slow down",
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Check the AI's paths before you trust them"
       ],
-      "narration": "Tick functions run forever. Keep them small, so you do not slow down a world other people are playing in. And always use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "Tick functions run forever. Keep them small, so you do not slow down a world other people are playing in. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

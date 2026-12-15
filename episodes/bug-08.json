@@ -2,11 +2,11 @@
   "id": "bug-08",
   "track": "bug-hunt",
   "title": "Bug Hunters: The Script That Never Woke Up (Roblox)",
-  "description": "The lava code is perfect, but nothing happens and the Output window is empty. A kid and a grown-up find out the bug is not in the code at all: it is the kind of script and where it lives. Not affiliated with Roblox.",
+  "description": "The lava code is perfect, but nothing happens and the Output window is empty. Hunt with us and find out the bug is not in the code at all: it is the kind of script and where it lives. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "debugging",
     "script vs localscript",
     "client and server",
@@ -63,7 +63,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "My Roblox Luau lava brick does nothing when I touch it.\nI expected my character to reset.\nThere is no red error in the Output window.\nThe print on line 2 never shows up, so I think the script is not running.\nMy code is in a LocalScript. The LocalScript is inside a Part named LavaBrick in Workspace.\nHere is my whole script:\n(paste the script here)\nIs this the right kind of script and the right place for it? Please explain why or why not.",
-      "narration": "With your grown-up, on their account, you can ask an AI helper. Say what you expected and what happened. Say there is no red error and the first print never shows. Most of all, say what kind of script it is and where it lives. Then ask if that is the right kind and the right place."
+      "narration": "You can ask an AI helper too. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say there is no red error and the first print never shows. Most of all, say what kind of script it is and where it lives."
     },
     {
       "type": "code",
@@ -90,10 +90,10 @@
       "bullets": [
         "Lava and coins must be fair for every player",
         "So they belong on the server: same rules for everyone",
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Tell the helper the script kind and place, then check its answer"
       ],
-      "narration": "Things that must be fair for everyone, like lava and coins, belong on the server, where every player gets the same rules. Use AI helpers together with a grown-up, on the grown-up's account, and check the answer by testing it."
+      "narration": "Things that must be fair for everyone, like lava and coins, belong on the server, where every player gets the same rules. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. And check the answer by testing it."
     },
     {
       "type": "code",

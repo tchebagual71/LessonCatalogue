@@ -2,12 +2,12 @@
   "id": "mc-02",
   "track": "minecraft",
   "title": "Minecraft Target Selectors: Picking Who a Command Hits",
-  "description": "Summon a pig party in Minecraft Java Edition 26.4 and learn how target selectors pick who a command happens to. A kid and a grown-up ask an AI helper for a cow command, spot the Bedrock words it used by mistake, and fix them. Not affiliated with Mojang or Microsoft.",
+  "description": "Summon a pig party in Minecraft Java Edition 26.4 and learn how target selectors pick who a command happens to. Then ask an AI helper for a cow command, spot the Bedrock words it used by mistake, and fix them. Not affiliated with Mojang or Microsoft.",
   "tags": [
     "minecraft java edition",
     "minecraft commands",
     "target selectors",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "effect command"
   ],
@@ -15,7 +15,7 @@
     {
       "type": "title",
       "heading": "Target Selectors: Picking Who",
-      "narration": "Six pigs. One command. Only two of them float into the air. How does the game pick which ones? Grab a grown-up and stand in an open, flat place in your coding world. This lesson is for Minecraft Java Edition 26.4."
+      "narration": "Six pigs. One command. Only two of them float into the air. How does the game pick which ones? Stand in an open, flat place in your coding world. This lesson is for Minecraft Java Edition 26.4."
     },
     {
       "type": "explain",
@@ -59,7 +59,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I have a Creative world with some cows and pigs near me. I want one command that gives the glowing effect to only the 3 cows closest to me, and only if they are within 15 blocks. Please use Java target selector arguments. I will test it by standing near the animals and counting how many glow. Please explain each selector argument.",
-      "narration": "Let's ask Sprocket, our robot helper, for a cow command. Type this with your grown-up, on their account. We say Java Edition and not Bedrock, what we want, and how we will test it. We also ask for each part to be explained."
+      "narration": "Let's ask Sprocket, our robot helper, for a cow command. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. We say Java Edition and not Bedrock, what we want, and how we will test it. We also ask for each part to be explained."
     },
     {
       "type": "code",
@@ -95,9 +95,9 @@
         "@e with no filters means EVERYTHING",
         "Never run /kill @e with no filters",
         "It removes everything, including pets and you",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "At E with no filters means everything, so always add filters to it. Never run the kill command on at E with no filters. It removes everything in the world, including pets and you. And use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "At E with no filters means everything, so always add filters to it. Never run the kill command on at E with no filters. It removes everything in the world, including pets and you. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

@@ -1,6 +1,8 @@
 # Track 02: Roblox Game Systems and Safety
 
-Track key: `roblox-safety`. Lessons: safe-01 to safe-12. For kids aged 8-12 watching with a grown-up.
+Track key: `roblox-safety`. Lessons: safe-01 to safe-12. For beginners of any age, from about 8 up.
+
+Who it is for: kids, teens and adults who want to build real game systems and keep them safe from cheaters. Younger learners: work through this track with a parent or guardian.
 
 You finished the foundations track (rbx-01 to rbx-14). You can make parts, events, loops, tables and a leaderboard. Now you learn how real games stay fair.
 
@@ -10,7 +12,7 @@ Rules of this track:
 
 - We only defend **our own** game. We never mess with other people's games.
 - Sprocket the robot helps, but Sprocket is not always right. Every lesson has a **Sprocket Slip**. Your job is to catch it.
-- AI helpers have age limits. When a lesson says "Ask Sprocket", you do it **together with your grown-up, on the grown-up's account**.
+- AI tools have age limits. If you are under the limit, use one **with a parent or guardian, on their account**. That goes for every "Ask Sprocket" step.
 - Names matter. Type every object name exactly as shown, with the same capital letters.
 
 Words used in every lesson:
@@ -79,7 +81,7 @@ brick.Size = Vector3.new(8, 8, 8)
 - `task.wait(2)` pauses for 2 seconds so the loop does not run too fast.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > I am learning Roblox Studio with Luau. I have two anchored parts in Workspace called ServerBrick and ClientBrick. I want a Script in ServerScriptService that changes ServerBrick to a random color every 2 seconds, and a LocalScript in StarterPlayerScripts that makes ClientBrick green and bigger. I will test by pressing Test and switching between Client view and Server view. Please write both scripts and explain which computer each one runs on.
 
@@ -177,7 +179,7 @@ end)
 - The server changes the brick, so everyone sees the new color.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > In Roblox Studio I have a RemoteEvent called ChangeColorEvent in ReplicatedStorage, a TextButton called ColorButton inside a ScreenGui, and an anchored part called ServerBrick in Workspace. I want a LocalScript in the button that asks the server to change the brick color, and a Script in ServerScriptService that does it. I will test by clicking the button and checking the Server view. Please write both scripts and explain what the first argument of OnServerEvent is.
 
@@ -304,7 +306,7 @@ end)
 - Anything a client sends is a **wish**, not a fact.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > In Roblox Studio I have a RemoteEvent called CoinEvent in ReplicatedStorage, a leaderstats folder with an IntValue called Coins, and a TextButton with a LocalScript. I want each click to give the player 1 coin. The server must decide the amount, not the client. I will test by clicking and watching the leaderboard. Please write the LocalScript and the server Script and explain why the client should not send the amount.
 
@@ -405,7 +407,7 @@ end)
 - When a player leaves, we erase their entry so the table stays tidy.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > In Roblox Studio my server Script gives 1 coin when a RemoteEvent called CoinEvent fires. I want a cooldown of 1 second for each player, checked on the server, using a table and os.clock(). I will test by clicking very fast for 5 seconds and counting the coins. Please write the server Script and explain why the cooldown must be on the server and why each player needs their own timer.
 
@@ -529,7 +531,7 @@ end)
 - The cooldown from safe-04 is still here, because every reward needs one.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > In Roblox Studio I have an anchored part called TreasureChest in Workspace and a RemoteEvent called ChestEvent. When a player clicks a button, the server should give 5 coins only if that player's character is within 12 studs of the chest. The server must measure the distance itself. I will test by clicking far away and then close up. Please write the server Script and explain how Magnitude works.
 
@@ -634,7 +636,7 @@ end)
 - Normal walk speed is 16. The boost lasts until your character respawns.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > In Roblox Studio I have a part called ShopStand in Workspace with a ProximityPrompt called BuyPrompt inside it. Players have leaderstats with an IntValue called Coins. I want a server Script that sells a speed boost for 10 coins when the prompt is triggered. The server must hold the price and check the balance. I will test by trying to buy with 0 coins, then with 10 coins. Please write the Script and explain each check.
 
@@ -705,8 +707,8 @@ Prerequisites: safe-04, rbx-06 (functions).
 
 Studio setup:
 
-1. **Grown-up step:** the place must be **published** (File > Publish to Roblox). Publishing is done on the grown-up's account.
-2. **Grown-up step:** open **File > Experience Settings > Security**. Turn on **Enable Studio Access to API Services**. Click **Save**. Without this, Studio is not allowed to use the notebook.
+1. **Account step:** the place must be **published** (File > Publish to Roblox). Younger learners: do the two account steps with a parent or guardian.
+2. **Account step:** open **File > Experience Settings > Security**. Turn on **Enable Studio Access to API Services**. Click **Save**. Without this, Studio is not allowed to use the notebook.
 3. Keep from safe-04: `CoinServer`, `CoinEvent`, `CoinGui`.
 4. **Delete** the old `Leaderstats` Script. The new `LoadCoins` Script makes the leaderboard now.
 5. In **ServerScriptService**, insert a **Script**. Name it `LoadCoins`.
@@ -789,7 +791,7 @@ end)
 - Only server Scripts can use data stores.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > In Roblox Studio I want to save one number, a player's Coins from leaderstats, with DataStoreService. Load with GetAsync when the player joins and save with SetAsync when they leave, using the player's UserId in the key. Wrap every data store call in pcall, do not save if loading failed, and use BindToClose so saving finishes when the server closes. I will test by earning coins, pressing Stop, and pressing Test again. Please write the server code and explain why data store calls can fail.
 
@@ -815,7 +817,7 @@ end)
 Then check `ok` before using `saved`, like the lesson code.
 
 ### Test it
-1. Do the two grown-up steps first (publish, and turn on the Studio access setting).
+1. Do the two account steps first (publish, and turn on the Studio access setting).
 2. Press **Test**. (One player is enough.) Output shows `Loaded coins for` and your name.
 3. Click `Get coin` until you have 5 coins.
 4. Press **Stop**. Output shows `Saved 5 coins for` and your name.
@@ -823,7 +825,7 @@ Then check `ok` before using `saved`, like the lesson code.
 6. If you see a yellow warning instead, read it. It tells you why the notebook said no.
 
 ### Common mistake
-Forgetting to publish, or leaving the Studio access setting off. You will see an error or a yellow `Could not load coins` warning. Fix: ask your grown-up to do the two setup steps, then test again.
+Forgetting to publish, or leaving the Studio access setting off. You will see an error or a yellow `Could not load coins` warning. Fix: go back and do the two account steps, then test again.
 
 ### Safety and kindness note
 Players trust you with their progress, so save carefully and never wipe it by accident.
@@ -920,7 +922,7 @@ end)
 - If the filter fails, the sign keeps its old text. We never show unfiltered words.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > In Roblox Studio a player types a short name in a TextBox and a RemoteEvent called SignEvent sends it to the server. The server should check it is a string of 1 to 20 characters, filter it with TextService:FilterStringAsync and GetNonChatStringForBroadcastAsync inside a pcall, and then show it on a TextLabel in a SurfaceGui. If filtering fails, show nothing new. I will test in Studio and later in a published game. Please write the server Script and explain why filtering has to happen on the server.
 
@@ -950,7 +952,7 @@ Correct version: the server uses `FilterStringAsync` and `GetNonChatStringForBro
 2. Click the TextBox, type `Fluffy`, and click `Send`. The sign shows `Fluffy`.
 3. Type a name longer than 20 letters and click `Send`. The sign does not change.
 4. Click `Send` twice quickly with two different names. Only the first one shows. Wait 3 seconds and try again.
-5. Good to know: inside Studio tests, the filter may let text through without changing it. The real filter test is in the published game, with your grown-up. There, blocked words show up as `#` signs.
+5. Good to know: inside Studio tests, the filter may let text through without changing it. The real filter test is in the published game. There, blocked words show up as `#` signs.
 6. Press **Stop**.
 
 ### Common mistake
@@ -1024,7 +1026,7 @@ end)
 - `TakeDamage` lowers health. It does nothing while a player has a spawn shield (the sparkly ForceField).
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > In Roblox Studio I have an anchored part called LavaPart in Workspace. I want a server Script in ServerScriptService that takes 20 health from a player who touches it, at most once per second per player, using Humanoid:TakeDamage. The server must decide the damage. I will test by walking on the lava and watching my health bar. Please write the Script and explain why damage should not be decided by a LocalScript.
 
@@ -1158,7 +1160,7 @@ end)
 - The 2-second cooldown stops someone from guessing thousands of codes very quickly.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > In Roblox Studio I want a door that opens when a player types the right code. I have a part called SecretDoor, a RemoteEvent called CodeEvent, and a TextBox and TextButton in a ScreenGui. The secret code must stay on the server only. The server checks the guess, has a 2 second cooldown per player, opens the door for 5 seconds, and uses FireClient to tell the player true or false. I will test with a wrong code and then the right one. Please write both scripts and explain where secrets are safe and where they are not.
 
@@ -1194,7 +1196,7 @@ Correct version: the code lives in the server Script, the client sends its guess
 Mixing up the brackets. On the server it is `FireClient(player, value)`. On the client, `OnClientEvent` gets only `value`. If you write `function(player, isCorrect)` on the client, `isCorrect` will be `nil`. Fix: remove `player` from the client function.
 
 ### Safety and kindness note
-Keep secrets on the server, and in real life never share passwords with anyone except your grown-up.
+Keep secrets on the server, and in real life never share your passwords. A younger learner's parent or guardian is the one exception.
 
 ### Challenge
 Give each player only 5 guesses. Hint: keep a second table on the server that counts guesses per player.
@@ -1277,7 +1279,7 @@ end)
 - Red text in Output is an error. Yellow text is a warning. Click an error to jump to the broken line.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > In Roblox Studio I have a part called CoinPad and a server Script that gives 1 coin on touch with a 2 second cooldown per player. I want to test it properly with the Server and Clients test mode using 2 players. Please give me a step-by-step test plan that says what I should see in each window's Output, and explain what kind of bug only shows up with two players.
 
@@ -1343,7 +1345,7 @@ Prerequisites: safe-01 to safe-11.
 
 Studio setup (a fresh Baseplate is best):
 
-1. **Grown-up steps:** publish the place, then turn on **File > Experience Settings > Security > Enable Studio Access to API Services** and click **Save** (same as safe-07).
+1. **Account steps:** publish the place, then turn on **File > Experience Settings > Security > Enable Studio Access to API Services** and click **Save** (same as safe-07).
 2. In **Workspace**, insert a **Part**. Name it `CoinPad`. Anchored. Size about 8, 1, 8. Yellow. Near the spawn.
 3. In **Workspace**, insert a **Part**. Name it `ShopStand`. Anchored. Size about 4, 4, 4. A short walk from the pad.
 4. Inside `ShopStand`, insert a **ProximityPrompt**. Name it `BuyPrompt`. **ActionText** `Buy Speed Boost`, **ObjectText** `Shop (10 coins)`, **HoldDuration** `0.5`.
@@ -1500,7 +1502,7 @@ end)
 - **Client job:** the one LocalScript only shows words on the screen. It makes no rules.
 
 ### Ask Sprocket
-With your grown-up, type this:
+Type this to your AI helper:
 
 > Here is my Roblox mini game: a CoinPad that gives 1 coin per touch with a 2 second cooldown per player, a ShopStand with a ProximityPrompt that sells a speed boost for 10 coins, a RemoteEvent called ShopMessage that the server uses to send text to the player, and DataStore saving of Coins with pcall. I will paste my five scripts. Please review them like a safety inspector: list anything where the server trusts the client, any data store call without pcall, and any old API like wait(). Explain each finding and how I should test the fix with a 2-player test.
 
@@ -1524,7 +1526,7 @@ Correct version: keep `if not player:GetAttribute("CoinsLoaded") then return end
 ### Test it
 Part A, solo:
 
-1. Do the grown-up steps first. Press **Test**. Output shows `Loaded coins for` and your name.
+1. Do the account steps first. Press **Test**. Output shows `Loaded coins for` and your name.
 2. Walk around on the pad. You get 1 coin every 2 seconds.
 3. With fewer than 10 coins, hold **E** at the shop. The label says `You need 10 coins.`
 4. Earn 12 coins. Hold **E**. Coins drop to 2, you run faster, and the label says `Zoom! Speed boost bought.`
@@ -1588,7 +1590,7 @@ None of this code could be run, because Roblox Studio is not available in the wr
 - Confirmed from docs: `TextService:FilterStringAsync(text, fromUserId)` returning a `TextFilterResult`, `GetNonChatStringForBroadcastAsync()` for text everyone sees, and wrapping both in `pcall`.
 - NOT confirmed from official docs: the statement that Studio tests may pass text through unfiltered and that blocked words appear as `#` in a published game. This matches long-standing community reports but the docs pages fetched said nothing about it. Check in Studio and in a private published test before saying it on camera, or soften the line.
 - The lesson calls `FilterStringAsync` with two arguments, as the docs sample does (the third, `textContext`, has a default).
-- Roblox's rules about custom text features can change, and the docs warn that text features outside the built-in chat may be limited for some players. Have the grown-up read the current text filtering guidance before publishing a game with a writable sign.
+- Roblox's rules about custom text features can change, and the docs warn that text features outside the built-in chat may be limited for some players. Read the current text filtering guidance (younger learners: with a parent or guardian) before publishing a game with a writable sign.
 
 **safe-09**
 - That `TakeDamage` is blocked by a spawn ForceField, and that the default spawn shield lasts about 10 seconds, are from general knowledge, not re-confirmed.

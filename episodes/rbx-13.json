@@ -2,11 +2,11 @@
   "id": "rbx-13",
   "track": "roblox",
   "title": "Coin Collector: Build a Scoreboard with leaderstats (Roblox + AI)",
-  "description": "A scoreboard with a Coins score, and coins that vanish when you grab them and come back three seconds later. A kid and a grown-up learn about leaderstats, catch Sprocket the robot mixing up two kinds of script, and test the fix in Roblox Studio. Not affiliated with Roblox.",
+  "description": "A scoreboard with a Coins score, and coins that vanish when you grab them and come back three seconds later. You learn about leaderstats, catch Sprocket the robot mixing up two kinds of script, and test the fix in Roblox Studio. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "beginner scripting",
     "leaderstats",
@@ -17,7 +17,7 @@
     {
       "type": "title",
       "heading": "Coin Collector",
-      "narration": "A game feels real when it keeps score. Let's put your name on a scoreboard and fill the map with coins to grab. Grab a grown-up and open Roblox Studio."
+      "narration": "A game feels real when it keeps score. Let's put your name on a scoreboard and fill the map with coins to grab. Open Roblox Studio and let's build it."
     },
     {
       "type": "explain",
@@ -76,7 +76,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have a Script in ServerScriptService that creates a leaderstats folder with an IntValue named Coins for each player. I also have a Part named Coin with a Script inside it that adds 1 to the player's Coins on touch, with a debounce. I want a rare red coin that is worth 5. I will test it by pressing Play, touching the coin and reading the scoreboard. Please show the code for a normal Script (not a LocalScript) and explain how the script finds the right player.",
-      "narration": "With your grown-up, on their account, you can ask an AI helper for a rare red coin worth five. Say what you have, what you want, and how you will test it. Say you want a normal Script, and ask how it finds the right player."
+      "narration": "You can ask an AI helper for a rare red coin worth five. Say what you have, what you want, and how you will test it. Ask for a normal Script, and ask how it finds the right player. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "explain",
@@ -94,10 +94,10 @@
       "heading": "Stay safe",
       "bullets": [
         "Real games never ask for your password",
-        "If a game or a person does, tell a grown-up",
-        "Use AI with a grown-up, on the grown-up's account"
+        "If someone does, tell a parent, guardian or trusted adult",
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Real games never ask for your password. If a game or a person does, tell a grown-up. And always use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "Real games never ask for your password. If a game or a person does, tell a parent, guardian or another adult you trust. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

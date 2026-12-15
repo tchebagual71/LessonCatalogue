@@ -66,7 +66,7 @@ def home(tmp_path):
 
 def test_system_prompt_states_the_audience_once_and_keeps_the_hard_rules():
     text = G.system_prompt(CFG)
-    assert "9-14" not in text and "aged 8-12" in text
+    assert "9-14" not in text and "aged 8-12" not in text and "beginners of any age" in text and "age limits" in text
     for phrase in ("exactly as written", "Sprocket Slip", "more than 22 lines", "verbatim, contiguous", 'language "text"',
                    "read aloud", "at most 4", "under 70 characters", "No links", "parent or", "affiliated"):
         assert phrase in text, phrase

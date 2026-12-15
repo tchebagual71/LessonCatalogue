@@ -8,11 +8,15 @@ This track is not about one AI tool. The skills work with any AI assistant. Each
 
 The big idea of the whole track: **the AI gives ideas. You test them. You decide.**
 
-### A note to grown-ups
+**Who it is for:** beginners of any age, from about 8 up. Kids, teens and adults who want an AI assistant to help them code without doing their thinking for them. Younger learners use AI with a parent or guardian.
 
-- AI assistants have age limits. Children do not get their own account. All AI use in this series happens on your account, with you sitting next to the child.
+**The AI rule for this track:** AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account.
+
+### A note to parents, guardians and teachers
+
+- AI tools have age limits. A learner who is under the limit does not get their own account. They use the tool on your account, with you sitting next to them.
 - Please read what gets typed before it is sent. Lesson ai-07 covers what must never be typed (full name, address, school, passwords, photos).
-- You do not need to know how to code. Your job is to ask "how do we check that?" The Output window in Roblox Studio does the checking.
+- You do not need to know how to code. With a younger learner, your job is to ask "how do we check that?" The Output window in Roblox Studio does the checking.
 - Every lesson works without an AI tool too. The "Ask Sprocket" prompt can be read aloud and talked about instead.
 - AI answers change from day to day. The answer you get will not match the video word for word. That is normal, and it is part of the lesson.
 
@@ -42,7 +46,7 @@ A block that turns blue and says hello in the Output window.
 
 ### Before you start
 
-- Open Roblox Studio with a grown-up and make a new Baseplate place.
+- Open Roblox Studio and make a new Baseplate place.
 - In the Explorer, hover over **Workspace**, click the **+**, and choose **Part**.
 - Rename the part to `MyBlock` (right-click it, choose Rename). Spell it exactly like that, with a big M and a big B.
 - In Properties, tick **Anchored**.
@@ -71,7 +75,7 @@ print("MyBlock is now blue.")
 
 ### Ask Sprocket
 
-With your grown-up, type:
+Type this (with a parent or guardian if you are under the AI tool's age limit):
 
 > I am learning Roblox Studio. I have a Part in Workspace named MyBlock. Write a short Script for ServerScriptService that prints a hello message and turns MyBlock blue. Keep it under 6 lines.
 
@@ -113,7 +117,7 @@ Sprocket is not being sneaky when it is wrong, so there is no need to be mad at 
 
 ### Challenge
 
-Play "two truths and a glitch" with your grown-up. Write three lines of code about `MyBlock`. Two are real and one is made up. Can they find the glitch by pressing Play? Hint: the Output window will tell on the fake one.
+Play "two truths and a glitch" with a friend or someone at home. Write three lines of code about `MyBlock`. Two are real and one is made up. Can they find the glitch by pressing Play? Hint: the Output window will tell on the fake one.
 
 ### Quick quiz
 
@@ -171,7 +175,7 @@ end)
 
 ### Ask Sprocket
 
-With your grown-up, type:
+Type this (with a parent or guardian if you are under the AI tool's age limit):
 
 > WHAT: I want a part to turn green when a player touches it, and print a message.
 > WHERE: The code is a Script inside a Part named ColorPad in Workspace, in Roblox Studio.
@@ -264,16 +268,16 @@ print("The ghost block is back!")
 
 - Code you cannot explain is code you cannot fix. So ask for an explanation every time.
 - Ask for it line by line. One line of code, one short sentence.
-- Say who you are: "Explain it like I am ten."
+- Say the level you want: "Explain it like I am ten." This works at any age, because it asks for plain words.
 - Weak prompt: "what does this do"
 - Strong prompt: "Explain this script line by line, one short sentence per line, like I am ten. Here is the script:" and then paste the script.
-- Next, **explain it back**. Cover the answer. Tell your grown-up what each line does in your own words.
+- Next, **explain it back**. Cover the answer. Tell someone what each line does in your own words. Nobody around? Say it out loud to yourself.
 - If you get stuck on a line, ask about just that line: "What does line 5 mean?"
 - An explanation can be wrong too. So test the explanation, the same way you test code.
 
 ### Ask Sprocket
 
-With your grown-up, paste the script and type:
+Paste the script and type this (with a parent or guardian if you are under the AI tool's age limit):
 
 > Explain this Roblox script line by line. One short sentence for each line. Explain it like I am ten. Then ask me one question to check I understood.
 
@@ -354,13 +358,13 @@ print("The lantern is glowing!")
 - **Check 1, the Properties window.** Click the part. Read the list. Is there a `Glow` box? No. Is there a `Material` box? Yes.
 - **Check 2, autocomplete.** In the script, type `lantern.` and stop after the dot. Studio shows a list of real names. If the name is not in the list, be careful.
 - **Check 3, the Output window.** Press Play. A made-up property gives a red error that says the name is not a valid member.
-- **Check 4, the official documentation.** With your grown-up, look the name up in the official Roblox creator docs. If the docs do not have it, it is not real.
+- **Check 4, the official documentation.** Look the name up in the official Roblox creator docs. If the docs do not have it, it is not real.
 - Weak thinking: "It looks like real code, so it is real." Strong thinking: "New word. Let me check it."
 - You can also ask Sprocket: "Are you sure that property exists? How can I check?" That helps sometimes. It is not proof. The four checks are the proof.
 
 ### Ask Sprocket
 
-With your grown-up, type:
+Type this (with a parent or guardian if you are under the AI tool's age limit):
 
 > I have a Part named Lantern in Roblox Studio with a Script inside it. I want the part to look like it glows. Which real Part property should I change? Tell me where I can see that property in Studio so I can check it exists.
 
@@ -398,7 +402,7 @@ Writing `Enum.Material.neon` with a small n. Names in Roblox care about capital 
 
 ### Safety and kindness note
 
-When you look things up, use the official docs with your grown-up, not random websites.
+When you look things up, use the official docs, not random websites.
 
 ### Challenge
 
@@ -460,7 +464,7 @@ end)
 
 ### Ask Sprocket
 
-With your grown-up, paste your script and type:
+Paste your script and type this (with a parent or guardian if you are under the AI tool's age limit):
 
 > This is a Script inside a Part named SpeedPad in Roblox Studio.
 > I expected: when my character steps on the pad, I run faster.
@@ -573,7 +577,7 @@ end)
 
 ### Ask Sprocket
 
-With your grown-up, type:
+Type this (with a parent or guardian if you are under the AI tool's age limit):
 
 > I am building a door in Roblox Studio in small steps. The Script is inside a Part named Door.
 > Step 1 only: when a player touches the door, print "Door open".
@@ -641,7 +645,7 @@ A welcome message for your game that uses a made-up creator nickname.
 ### Before you start
 
 - You have done ai-06.
-- With your grown-up, make up a creator nickname. It must not have your real name, your age, or your town in it. The lesson uses `CaptainPixel`. Pick your own.
+- Make up a creator nickname. It must not have your real name, your age, or your town in it. The lesson uses `CaptainPixel`. Pick your own.
 - Add a **Script** to **ServerScriptService**. Rename it `Welcome`.
 
 ### The code
@@ -656,19 +660,19 @@ print("Made by " .. nickname)
 
 ### The skill
 
-- What you type into an AI assistant is sent to the company that runs it. It may be saved. Different tools have different rules. Your grown-up can read those rules.
+- What you type into an AI assistant is sent to the company that runs it. It may be saved. Different tools have different rules. They are in the tool's settings and privacy pages. A parent or guardian can help you read them.
 - So the safe plan is simple: do not type private things in the first place.
 - **Never type:** your full name, your address, your school, your phone number, your birthday, passwords, or photos of you or your family.
-- **Ask your grown-up first:** account names, anything about other people, anything you are not sure about.
+- **Ask first:** account names, anything about other people, anything you are not sure about. Ask a parent, guardian or another adult you trust. If there is nobody to ask, leave it out.
 - **Fine to share:** your code, the red error message, what you expected, the names of things in your game, your made-up nickname.
 - Check before you paste. Read your code. Is there a real name in a comment or in a message? Swap it for the nickname first.
 - Weak prompt: one that tells Sprocket your real first and last name and your school so it can put them on a sign.
 - Strong prompt: "Make a welcome message for my game. Use the creator nickname CaptainPixel."
-- If any chat, AI or not, asks for private things, stop and tell your grown-up.
+- If any chat, AI or not, asks for private things, stop and tell a parent, guardian or another adult you trust.
 
 ### Ask Sprocket
 
-With your grown-up, type:
+Type this (with a parent or guardian if you are under the AI tool's age limit):
 
 > Write a 4 line Roblox Script for ServerScriptService. It should print "Welcome to Sky Jumpers!" and then "Made by CaptainPixel". Put the game name and the nickname in variables at the top.
 
@@ -680,7 +684,7 @@ You ask Sprocket: "Is it safe to tell you my real name and my school?" Sprocket 
 
 That sounds comforting. But Sprocket cannot promise that. An AI assistant often does not know how the service around it stores chats. Many tools do save chats. Some can remember things for later. The real rules are in the tool's settings and privacy pages, not in the chat.
 
-How to notice it: this is a claim you cannot test by pressing Play. When you cannot test a claim, and it is about your safety, you do not trust it. You ask your grown-up.
+How to notice it: this is a claim you cannot test by pressing Play. When you cannot test a claim, and it is about your safety, you do not trust it. You check the tool's settings and privacy pages, or ask a parent or guardian to check them with you.
 
 The correct version: "What you type may be saved. Your grown-up can check the settings. Either way, we do not type private things."
 
@@ -701,7 +705,7 @@ Other people's private things are private too, so never type a friend's name, ph
 
 ### Challenge
 
-Play "share or stop" with your grown-up. They read out ten things (a red error, your street, your script, your password, your nickname, and so on). You shout "share" or "stop" for each. Hint: if you have to think hard about it, the answer is "ask first".
+Play "share or stop" with a friend or someone at home. They read out ten things (a red error, your street, your script, your password, your nickname, and so on). You shout "share" or "stop" for each. Hint: if you have to think hard about it, the answer is "ask first".
 
 ### Quick quiz
 
@@ -759,7 +763,7 @@ end)
 
 ### Ask Sprocket
 
-With your grown-up, type:
+Type this (with a parent or guardian if you are under the AI tool's age limit):
 
 > I am making a calm coin collecting game in Roblox Studio. The Script is inside a Part named Coin.
 > When a player touches the coin, print "Coin collected!" and remove the coin.
@@ -806,7 +810,7 @@ Being the boss of your game also means listening to friends' ideas kindly, even 
 
 ### Challenge
 
-Ask Sprocket for three ideas for what could happen when the coin is collected. Pick one, or pick none. Then tell your grown-up why you chose that. Hint: the best pick is the one that fits your game, not the fanciest one.
+Ask Sprocket for three ideas for what could happen when the coin is collected. Pick one, or pick none. Then tell someone why you chose that. Hint: the best pick is the one that fits your game, not the fanciest one.
 
 ### Quick quiz
 
@@ -865,7 +869,7 @@ end
 
 ### Ask Sprocket
 
-With your grown-up, type:
+Type this (with a parent or guardian if you are under the AI tool's age limit):
 
 > I made a small Roblox game. I did the idea and the building myself. An AI assistant helped me fix a bug in my coin script. Help me write one honest sentence that says what I did and what I got help with.
 
@@ -968,7 +972,7 @@ print("Blast off!")
 
 ### Ask Sprocket
 
-Do your five-minute try first. Then, with your grown-up, paste your try and type:
+Do your five-minute try first. Then paste your try and type this (with a parent or guardian if you are under the AI tool's age limit):
 
 > I am learning loops in Roblox Luau. I want to print 5, 4, 3, 2, 1 with one second between each number. Here is my try. Give me one hint to fix it. Do not give me the full answer yet.
 

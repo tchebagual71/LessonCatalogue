@@ -3,7 +3,8 @@ channel_name: "Code Together"          # shown on title cards; change to your ch
 
 # REQUIRED before any upload. YouTube and US law (COPPA) make you declare this.
 # true  = video is directed at children (no comments, no personalized ads)
-# false = video is for a general/parent audience
+# false = video is for a general or mixed audience
+# The series is written for beginners of all ages (about 8 up through young adults).
 # Leave as null until you have decided; upload refuses to run while it is null.
 made_for_kids: null
 
@@ -25,7 +26,7 @@ video_language: en
 # null = send nothing; true/false = declare it. Your call, like made_for_kids.
 contains_synthetic_media: null
 description_footer: |
-  Watch and code together with a grown-up.
+  For beginners of all ages. Younger learners: watch and code with a parent or guardian.
   Not affiliated with Roblox, Mojang, or Microsoft.
   Voice: Piper text to speech (en_US-libritts-high), trained on LibriTTS (CC BY 4.0).
 upload_shorts: true                    # also upload short.mp4, when the renderer made one, with #Shorts in the title
@@ -55,7 +56,7 @@ tts:
   require_voice: false                 # true = stop with an error rather than make a silent video
   piper_model: voices/en_US-libritts-high.onnx   # install with: bash tools/install_voice.sh
   piper_speaker: 22                    # this voice has 904 speakers (0-903); try: python -m pipeline.tts "Hello" out.wav --speaker 325
-  rate: 0.85                           # 1.0 = the voice's normal speed; lower is slower (kids follow along)
+  rate: 0.85                           # 1.0 = the voice's normal speed; lower is slower (easier to follow along)
   sentence_pause: 0.4                  # seconds of quiet between sentences
   lead_silence: 0.25                   # seconds of quiet before the first word of a scene
   loudness_lufs: -16                   # every scene is levelled to this loudness

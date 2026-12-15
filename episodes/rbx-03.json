@@ -2,11 +2,11 @@
   "id": "rbx-03",
   "track": "roblox",
   "title": "Name It! Variables in Roblox Studio (with an AI Helper)",
-  "description": "Build a control panel of names at the top of a script, then change one number and watch the brick change size. A kid and a grown-up learn what a variable is, ask an AI helper to add one more, and catch the mistake it makes. Not affiliated with Roblox.",
+  "description": "Build a control panel of names at the top of a script, then change one number and watch the brick change size. You learn what a variable is, ask an AI helper to add one more, and catch the mistake it makes. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "variables",
     "vector3",
     "learn to code with ai",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Name It! Variables",
-      "narration": "What if you could change one number and the whole brick grew into a giant? Grab a grown-up, and let's build a control panel made of names."
+      "narration": "What if you could change one number and the whole brick grew into a giant? Open Roblox Studio, and let's build a control panel made of names."
     },
     {
       "type": "explain",
@@ -63,7 +63,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have an anchored Part named MagicBrick in Workspace, and a Script in ServerScriptService that uses variables for the brick, its size and its transparency. I want to add a variable for the brick's color and use it. I will test it by pressing Play and looking at the brick. Please show the new lines and explain what a variable is.",
-      "narration": "Now let's ask Sprocket, our robot AI sidekick. With your grown-up, on their account, type this. It says what we have, what we want, and how we will test it. It also asks Sprocket to explain what a variable is."
+      "narration": "Now let's ask Sprocket, our robot AI sidekick. This prompt says what we have, what we want, and how we will test it, and it asks Sprocket to explain what a variable is. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -98,9 +98,9 @@
       "bullets": [
         "Good names are kind to the next reader",
         "size is better than x7",
-        "Ask an AI helper only with a grown-up, on their account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Good names are kind to the next reader. A name like size is better than a name like x seven. And asking an AI helper is something you do together with a grown-up, on the grown-up's account."
+      "narration": "Good names are kind to the next reader. A name like size is better than a name like x seven. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

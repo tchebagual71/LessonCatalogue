@@ -2,12 +2,12 @@
   "id": "mc-06",
   "track": "minecraft",
   "title": "Scoreboards Are Variables: Make a Coin Counter (Minecraft)",
-  "description": "Build a gold Coins counter in a Minecraft Java Edition 26.4 datapack (pack format 129) and learn how a scoreboard keeps a number for each player. A kid and a grown-up ask an AI helper for a score check, catch a command that was removed long ago, and test the fix. Not affiliated with Mojang or Microsoft.",
+  "description": "Build a gold Coins counter in a Minecraft Java Edition 26.4 datapack (pack format 129) and learn how a scoreboard keeps a number for each player. Then ask an AI helper for a score check, catch a command that was removed long ago, and test the fix. Not affiliated with Mojang or Microsoft.",
   "tags": [
     "minecraft java edition",
     "datapacks",
     "minecraft commands",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "scoreboard",
     "variables"
@@ -57,7 +57,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has a scoreboard objective called coins (type dummy), created in my load function. I want a command that says \"You are rich!\" only when my coins score is 10 or more. I will test it by setting my score to 9 and then to 10. Please use current Java syntax and explain each part.",
-      "narration": "With your grown-up, on their account, ask an AI helper. Say your game version, what your pack already has, what you want, and how you will test it. Ask for current Java syntax, and ask it to explain each part."
+      "narration": "Now ask an AI helper. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your game version, what your pack already has, what you want, and how you will test it. Ask for current Java syntax, and ask it to explain each part."
     },
     {
       "type": "code",
@@ -92,10 +92,10 @@
       "bullets": [
         "On a shared world, ask before you change a score",
         "Do not change other players' scores without asking",
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Read and test what the AI writes"
       ],
-      "narration": "On a shared world, do not change other players' scores without asking. It is their number. And always use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "On a shared world, do not change other players' scores without asking. It is their number. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

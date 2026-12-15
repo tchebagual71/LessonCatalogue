@@ -2,13 +2,20 @@
   "id": "rbx-safe-coins",
   "track": "roblox-safety",
   "title": "Stop Coin Cheaters: Never Trust the Client (Roblox + AI)",
-  "description": "A coin button that lets the player's device choose the amount is easy to cheat. In this lesson a kid and a grown-up ask an AI for help, read what it wrote, and fix the script so the server decides. Not affiliated with Roblox.",
-  "tags": ["roblox studio", "luau", "coding for kids", "learn to code with ai", "game safety", "remote events"],
+  "description": "A coin button that lets the player's device choose the amount is easy to cheat. In this lesson you ask an AI for help, read what it wrote, and fix the script so the server decides. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for beginners",
+    "learn to code with ai",
+    "game safety",
+    "remote events"
+  ],
   "scenes": [
     {
       "type": "title",
       "heading": "Stop Coin Cheaters: Never Trust the Client",
-      "narration": "Today we fix a coin button that cheaters love. Grab a grown-up, open Roblox Studio, and let's build it together."
+      "narration": "Today we fix a coin button that cheaters love. Open Roblox Studio and let's fix it."
     },
     {
       "type": "explain",
@@ -33,7 +40,7 @@
       "type": "prompt",
       "heading": "Ask for help the smart way",
       "code": "I have a Roblox server Script that gives coins when a RemoteEvent called GiveCoin fires. Right now the client sends the amount. Rewrite it so the server decides the amount, and add a one second cooldown per player. Explain each line in simple words.",
-      "narration": "With your grown-up, ask the AI for help. Say what you have, what is wrong, and what you want. Always ask it to explain each line, so you learn instead of just copying."
+      "narration": "Ask the AI for help. Say what you have, what is wrong, and what you want. Always ask it to explain each line, so you learn instead of just copying. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -60,9 +67,9 @@
       "bullets": [
         "Never let the player's device choose coins, damage, or prices",
         "Check every request on the server before you act on it",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Here is the rule to remember. The server decides. Never let a player's device choose coins, damage, or prices. And use AI tools together with a grown-up."
+      "narration": "Here is the rule to remember. The server decides. Never let a player's device choose coins, damage, or prices. And if you are under an AI tool's age limit, use it with a parent or guardian."
     },
     {
       "type": "recap",

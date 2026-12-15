@@ -2,11 +2,11 @@
   "id": "safe-03",
   "track": "roblox-safety",
   "title": "Never Trust the Client: A Fair Coin Button (Roblox + AI)",
-  "description": "If the player's device picks how many coins a click is worth, the server could be told any number at all. A kid and a grown-up build a coin button where the server decides the amount, and catch the slip in the AI helper's first try. Not affiliated with Roblox.",
+  "description": "If the player's device picks how many coins a click is worth, the server could be told any number at all. You build a coin button where the server decides the amount, and catch the slip in the AI helper's first try. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "remote events",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Never Trust the Client",
-      "narration": "Hello referee, I scored one million points. Please write it down. Would a real referee believe that? Sprocket's first coin button does. Grab a grown-up and open Roblox Studio."
+      "narration": "Hello referee, I scored one million points. Please write it down. Would a real referee believe that? Sprocket's first coin button does. Open Roblox Studio and let's fix it."
     },
     {
       "type": "explain",
@@ -55,9 +55,9 @@
     },
     {
       "type": "prompt",
-      "heading": "Ask Sprocket, with your grown-up",
+      "heading": "Ask Sprocket",
       "code": "In Roblox Studio I have a RemoteEvent called CoinEvent in ReplicatedStorage, a leaderstats folder with an IntValue called Coins, and a TextButton with a LocalScript. I want each click to give the player 1 coin. The server must decide the amount, not the client. I will test by clicking and watching the leaderboard. Please write the LocalScript and the server Script and explain why the client should not send the amount.",
-      "narration": "With your grown-up, on the grown-up's account, type this to the AI helper. Notice the rule in the middle. The server must decide the amount, not the client. Ask it to explain why."
+      "narration": "Type this to the AI helper. Notice the rule in the middle. The server must decide the amount, not the client. Ask it to explain why. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -96,9 +96,9 @@
         "Anything a client sends is a wish, not a fact",
         "Never change Coins from a LocalScript",
         "Fair rules: everyone earns coins the same way",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Anything a client sends is a wish, not a fact. Only the server Script changes coins. Fair rules mean every player earns coins the same way, and that makes the game fun for all. And we use AI helpers with a grown-up, on the grown-up's account."
+      "narration": "Anything a client sends is a wish, not a fact. Only the server Script changes coins. Fair rules mean every player earns coins the same way, and that makes the game fun for all. And if you are under an AI tool's age limit, use it with a parent or guardian."
     },
     {
       "type": "recap",

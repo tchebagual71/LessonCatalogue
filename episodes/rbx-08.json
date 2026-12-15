@@ -2,11 +2,11 @@
   "id": "rbx-08",
   "track": "roblox",
   "title": "Lava That Plays Fair: The Debounce Switch (Roblox + AI)",
-  "description": "Build a lava brick in Roblox Studio that takes away 20 health, at most once per second. A kid and a grown-up learn how a debounce, a little on/off switch, stops code from running again too soon, and why a wait alone is not enough. Not affiliated with Roblox.",
+  "description": "Build a lava brick in Roblox Studio that takes away 20 health, at most once per second. You learn how a debounce, a little on/off switch, stops code from running again too soon, and why a wait alone is not enough. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "beginner scripting",
     "debounce",
@@ -62,7 +62,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have an anchored Part named Lava with a Script inside it. On Touched it checks for a Humanoid and uses a debounce variable called canBurn so it only takes 20 health once per second. I want the lava to flash white for a moment each time it burns someone. I will test it by pressing Play, stepping on the lava and watching my health bar. Please show the code, keep the debounce, and explain why the debounce is needed.",
-      "narration": "With your grown-up, on their account, ask Sprocket to make the lava flash white each time it burns someone. Say what you have and how you will test it. Ask it to keep the debounce and explain why it is needed."
+      "narration": "Ask Sprocket to make the lava flash white each time it burns someone. Say what you have and how you will test it, and ask it to keep the debounce and explain why it is needed. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -101,9 +101,9 @@
         "Give players a fair chance",
         "Lava they can see and dodge is fun",
         "Invisible lava is just mean",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Give players a fair chance. Lava they can see and dodge is fun. Invisible lava is just mean. And use AI helpers together with a grown-up, on their account."
+      "narration": "Give players a fair chance. Lava they can see and dodge is fun. Invisible lava is just mean. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

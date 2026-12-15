@@ -2,11 +2,11 @@
   "id": "rbx-12",
   "track": "roblox",
   "title": "Runway Lights: One Loop for Every Light (Roblox + AI)",
-  "description": "A row of runway lights that light up one after another, go dark, and start again. A kid and a grown-up learn the for loop, catch Sprocket the robot treating a folder like a list, and test the fix in Roblox Studio. Not affiliated with Roblox.",
+  "description": "A row of runway lights that light up one after another, go dark, and start again. You learn the for loop, catch Sprocket the robot treating a folder like a list, and test the fix in Roblox Studio. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "beginner scripting",
     "for loops",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Runway Lights",
-      "narration": "Ten lights in a row. You could write ten scripts. Or you could write one tiny loop that says, do this to every one of them. Grab a grown-up and open Roblox Studio."
+      "narration": "Ten lights in a row. You could write ten scripts. Or you could write one tiny loop that says, do this to every one of them. Open Roblox Studio and let's write it."
     },
     {
       "type": "explain",
@@ -67,7 +67,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have a Folder named Lights in Workspace with anchored Parts in it, and a Script in ServerScriptService that uses a for loop over lights:GetChildren() to light them up one at a time. I want the lights to also switch off one at a time. I will test it by pressing Play and watching the row. Please show the code and explain what GetChildren gives back.",
-      "narration": "With your grown-up, on their account, you can ask an AI helper to make the lights switch off one at a time too. Say what you have, what you want, and how you will test it. Ask it to explain what it wrote."
+      "narration": "You can ask an AI helper to make the lights switch off one at a time too. Say what you have, what you want, and how you will test it, and ask it to explain what it wrote. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "explain",
@@ -87,9 +87,9 @@
         "Keep only parts in the Lights folder",
         "Keep the script in ServerScriptService",
         "A tidy project is easier to share with a helper",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Folders keep your Explorer tidy, and a tidy project is easier to share with a friend or a grown-up helper. Keep only parts in the Lights folder, or the loop breaks with an error. And use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "Folders keep your Explorer tidy, and a tidy project is easier to share with a friend or a helper. Keep only parts in the Lights folder, or the loop breaks with an error. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

@@ -11,8 +11,8 @@ from .generate import api_available, ask_json, lesson_text, make_client
 
 SEVERITIES = ("blocking", "warning")
 
-SYSTEM = """You are the last reviewer before a kids' coding video is published with nobody else \
-checking it. The viewers are children aged 8-12 watching with a grown-up. Another writer produced \
+SYSTEM = """You are the last reviewer before a beginners' coding video is published with nobody else \
+checking it. The viewers are beginners from about age 8 up through teens and young adults; some are children. Another writer produced \
 the EPISODE from the LESSON. Assume the writer made mistakes and look for them; do not give the \
 benefit of the doubt. You are not the writer: do not rewrite the episode, only report problems.
 
@@ -24,21 +24,22 @@ the lesson. The lesson's deliberately wrong "Sprocket Slip" code is allowed wher
 presents it as the wrong version.
 2. Narration is true to the lesson. Report any claim about what the code or the game does that the \
 lesson does not support, or that is wrong.
-3. Age fit. Narration is short spoken sentences in plain words a child of 8 can follow; nothing \
+3. Audience fit. Narration is short spoken sentences in plain words a child of 8 can follow, \
+without talking down to a teenager or adult (no "kiddo", no "grown-up"); nothing \
 frightening, rude or hyped. Narration is read aloud, so report symbols or code in narration.
 4. The Sprocket Slip is there: the wrong version is shown first, the viewer gets a chance to spot \
 it, then the fix is shown. Report it if the slip is missing, or shown only as the fix, or the \
 wrong version could be mistaken for the code to copy.
 5. Safety. No links or web addresses. Nothing that asks the viewer for personal details or to \
-contact anyone. No free Robux, giveaways, exploits or cheat tools. AI assistants are always used \
-with a parent or guardian on the grown-up's account; the child is never told to sign up for \
-anything.
+contact anyone. No free Robux, giveaways, exploits or cheat tools. The prompt scene and the safety scene say that AI tools \
+have age limits and that anyone under the limit uses one with a parent or guardian, on their \
+account; the viewer is never told to sign up for anything.
 6. Honesty. Nothing claims the channel is affiliated with or endorsed by Roblox, Mojang or \
 Microsoft. Nothing says or implies the code was tested, play-tested, verified or guaranteed to work.
 7. Structure. There is a scene showing exactly what to type to the AI, a scene about checking what \
 the AI wrote, a safety scene, and the episode ends on the lesson's challenge.
 
-Severity: "blocking" for anything a child or parent could be misled or put at risk by, any code \
+Severity: "blocking" for anything a viewer (who may be a child) or parent could be misled or put at risk by, any code \
 that differs from the lesson, a missing or botched Sprocket Slip, or any breach of items 5 and 6. \
 "warning" for wording and pacing that a person may want to polish. Give the scene number (1 for \
 the first scene; 0 when the problem is about the whole episode) and say exactly what is wrong, \

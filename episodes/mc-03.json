@@ -2,12 +2,12 @@
   "id": "mc-03",
   "track": "minecraft",
   "title": "Your First Minecraft Datapack: One Folder, One Tiny File",
-  "description": "Make a real datapack for Minecraft Java Edition 26.4 with one folder and one small file called pack.mcmeta, using pack format 129. A kid and a grown-up ask an AI helper to write the file, spot the old format number it used, and fix it. Not affiliated with Mojang or Microsoft.",
+  "description": "Make a real datapack for Minecraft Java Edition 26.4 with one folder and one small file called pack.mcmeta, using pack format 129. Then ask an AI helper to write the file, spot the old format number it used, and fix it. Not affiliated with Mojang or Microsoft.",
   "tags": [
     "minecraft java edition",
     "minecraft datapack",
     "pack.mcmeta",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "json for beginners",
     "datapack tutorial"
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Your First Datapack",
-      "narration": "Today you make a folder, and Minecraft treats it like part of the game. No mods. Just a folder and one tiny file. Grab a grown-up. This lesson is for Minecraft Java Edition 26.4, which uses datapack pack format 129."
+      "narration": "Today you make a folder, and Minecraft treats it like part of the game. No mods. Just a folder and one tiny file. This lesson is for Minecraft Java Edition 26.4, which uses datapack pack format 129."
     },
     {
       "type": "explain",
@@ -27,7 +27,7 @@
         "The file says: I am a pack, made for this version",
         "Each world has its own datapacks folder"
       ],
-      "narration": "A datapack is a folder with a file called pack dot M C meta. That file tells Minecraft, I am a pack, and here is the version I am made for. Each world has its own datapacks folder. Ask your grown-up to help you open it."
+      "narration": "A datapack is a folder with a file called pack dot M C meta. That file tells Minecraft, I am a pack, and here is the version I am made for. Each world has its own datapacks folder. Younger learners, ask a parent or guardian to help you find it."
     },
     {
       "type": "code",
@@ -57,7 +57,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I am making my first datapack in a folder called kidcode_pack. Please write the pack.mcmeta file for this exact version. I know newer versions use min_format and max_format, so please tell me which fields you are using and why. I will test it by typing /reload and then /datapack list. Please explain each line.",
-      "narration": "Let's see if Sprocket, our robot helper, can write this file. Type this with your grown-up, on their account. We give the exact game version, and we ask which fields it is using and why."
+      "narration": "Let's see if Sprocket, our robot helper, can write this file. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. We give the exact game version, and we ask which fields it is using and why."
     },
     {
       "type": "code",
@@ -91,10 +91,10 @@
       "heading": "Only packs you trust",
       "bullets": [
         "Only add datapacks to your own worlds",
-        "Only packs you made or a grown-up checked",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Only packs you made or got from someone you trust",
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Only add datapacks to your own worlds. And only use packs you made yourself, or packs a grown-up checked. When you ask an AI helper, do it together with a grown-up, on the grown-up's account."
+      "narration": "Only add datapacks to your own worlds. And only use packs you made yourself, or packs from someone you trust. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

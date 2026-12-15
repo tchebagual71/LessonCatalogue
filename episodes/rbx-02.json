@@ -2,11 +2,11 @@
   "id": "rbx-02",
   "track": "roblox",
   "title": "The Magic Brick: Change Part Properties with a Script (Roblox)",
-  "description": "A floating brick turns glowing red, goes see-through, and then falls, all from code. A kid and a grown-up learn how a Roblox script changes a part's properties, ask an AI helper for a new color, and catch the mistake it makes. Not affiliated with Roblox.",
+  "description": "A floating brick turns glowing red, goes see-through, and then falls, all from code. You learn how a Roblox script changes a part's properties, ask an AI helper for a new color, and catch the mistake it makes. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "properties",
     "color3",
     "learn to code with ai",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "The Magic Brick",
-      "narration": "A brick floats in the air. It turns glowing red. It goes see-through. Then it drops like a rock. Nobody touched it. Grab a grown-up and let's build it."
+      "narration": "A brick floats in the air. It turns glowing red. It goes see-through. Then it drops like a rock. Nobody touched it. Open Roblox Studio and let's build it."
     },
     {
       "type": "explain",
@@ -62,7 +62,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have an anchored Part named MagicBrick in Workspace and a Script in ServerScriptService. I want the script to turn the brick bright blue and make it glow. I will test it by pressing Play and watching the brick. Please show the code and explain each line.",
-      "narration": "Now let's ask Sprocket, our robot AI sidekick. With your grown-up, on their account, type this. It says what we have, what we want, and how we will test it. It also asks for an explanation of each line."
+      "narration": "Now let's ask Sprocket, our robot AI sidekick. This prompt says what we have, what we want, and how we will test it, and it asks for an explanation of each line. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -97,9 +97,9 @@
       "bullets": [
         "Flashing and glowing things can bother some people's eyes",
         "Keep changes slow",
-        "Ask an AI helper only with a grown-up, on their account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Flashing and glowing things can bother some people's eyes, so keep changes slow. And asking an AI helper is something you do together with a grown-up, on the grown-up's account."
+      "narration": "Flashing and glowing things can bother some people's eyes, so keep changes slow. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

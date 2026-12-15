@@ -2,11 +2,11 @@
   "id": "safe-06",
   "track": "roblox-safety",
   "title": "The Honest Shop: The Server Owns the Price (Roblox + AI)",
-  "description": "A shop that lets the player's device send the price is easy to trick. In this lesson a kid and a grown-up build a speed boost shop with a ProximityPrompt, where the server holds the price and checks the balance. Not affiliated with Roblox.",
+  "description": "A shop that lets the player's device send the price is easy to trick. In this lesson you build a speed boost shop with a ProximityPrompt, where the server holds the price and checks the balance. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "proximity prompt",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "The Honest Shop",
-      "narration": "Sprocket's shop sells a speed boost for ten coins. Sprocket lets the customer type the price on the receipt. Guess what price customers pick? Grab a grown-up, open Roblox Studio, and let's build an honest shop."
+      "narration": "Sprocket's shop sells a speed boost for ten coins. Sprocket lets the customer type the price on the receipt. Guess what price customers pick? Open Roblox Studio and let's build an honest shop."
     },
     {
       "type": "explain",
@@ -65,7 +65,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "In Roblox Studio I have a part called ShopStand in Workspace with a ProximityPrompt called BuyPrompt inside it. Players have leaderstats with an IntValue called Coins. I want a server Script that sells a speed boost for 10 coins when the prompt is triggered. The server must hold the price and check the balance. I will test by trying to buy with 0 coins, then with 10 coins. Please write the Script and explain each check.",
-      "narration": "With your grown-up, on the grown-up's account, type this to the AI. It says what is in your game, what the server must do, and how you will test. It asks the AI to explain each check."
+      "narration": "Type this to the AI helper. It says what is in your game, what the server must do, and how you will test. It asks the AI to explain each check. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "explain",
@@ -85,7 +85,7 @@
         "Never let the player's device send the price",
         "The server checks the balance before it takes coins",
         "An honest shop treats every player the same",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
       "narration": "Here is the rule. The price is stored in a server script, and the server checks the balance. An honest shop treats every player the same, so nobody feels tricked."
     },

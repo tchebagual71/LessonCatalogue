@@ -1,4 +1,4 @@
-"""Wording a kids' channel must never publish, whatever the model wrote.
+"""Wording a channel with children in its audience must never publish, whatever the model wrote.
 
 Each rule is (regex, reason, defensive_ok). When defensive_ok is true the hit is
 allowed if the same clause warns AGAINST the thing ("never share your password",
@@ -37,14 +37,14 @@ BANNED = [
      r"|\bcomments?\s+section\b", "asks viewers to comment", True),
     (r"\b(meet|meeting)\b[^.!?\n]{0,30}\b(in\s+person|in\s+real\s+life|irl)\b", "suggests meeting in person", True),
     (r"\b(do\s+not|don'?t|never)\s+tell\s+(your\s+|a\s+|any\s+)?" + _GROWN_UP + r"\b|\b(secret|hide\s+(it|this))\s+from\s+(your\s+|a\s+)?"
-     + _GROWN_UP + r"\b|\bour\s+(little\s+)?secret\b", "asks a child to keep a secret from grown-ups", False),
+     + _GROWN_UP + r"\b|\bour\s+(little\s+)?secret\b", "asks the viewer to keep a secret from parents or guardians", False),
     # accounts and AI use
     (r"\b(sign\s*up|create\s+an\s+account|make\s+an\s+account|register)\b(?!.*(grown-?up|parent|guardian))",
-     "tells the viewer to sign up without a grown-up", True),
+     "tells the viewer to sign up (never do; younger viewers need a parent or guardian)", True),
     (r"\b(use|using|ask|asking|try|open|chat\s+with|talk\s+to)\s+[^.!?\n]{0,30}\b" + _AI
      + r"\b[^.!?\n]{0,60}\b(by\s+yourself|on\s+your\s+own|alone|your\s+own\s+account)\b"
      r"|\bwithout\s+(a\s+|your\s+|any\s+|telling\s+|asking\s+)+(a\s+|your\s+)?" + _GROWN_UP + r"\b"
-     r"|\bneed\s+(a\s+|your\s+)" + _GROWN_UP + r"\b", "suggests using AI (or anything else) without a grown-up", True),
+     r"|\bneed\s+(a\s+|your\s+)" + _GROWN_UP + r"\b", "suggests using AI (or anything else) without a parent or guardian", True),
     # claims and tone
     (r"\b(sponsored|endorsed|approved|certified)\s+by\b|\bpartner(ed|ship)\s+with\b|\bofficial\s+(roblox|minecraft|mojang|microsoft)\s+"
      r"(channel|video|partner|lesson|course|series)\b", "claims a sponsorship or official status", True),

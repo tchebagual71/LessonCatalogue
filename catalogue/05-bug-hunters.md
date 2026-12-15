@@ -22,7 +22,9 @@ Welcome, detective. This is a game show about broken code.
 - **Runtime error**: the script starts fine, then crashes when something happens. You get a red message with a line number.
 - **Logic bug**: no red message at all. The code runs. It just does the wrong thing.
 
-**For the grown-up.** Lessons 1 to 8 use Roblox Studio and the Luau language. Lessons 9 and 10 use Minecraft Java Edition. When a lesson says "Ask Sprocket", that means using an AI assistant together, on the grown-up's account. AI tools have age limits, so kids do not make their own accounts. In Studio, open the Output window first: View tab, then Output. Unless a lesson says something else, every Roblox lesson starts from a new Baseplate, and every Part we add has Anchored switched ON.
+**Who it is for.** Beginners of any age, from about 8 up: kids, teens and adults who have written a few scripts and want to get good at finding and fixing bugs. Younger learners: work through this with a parent or guardian.
+
+**What you need.** Lessons 1 to 8 use Roblox Studio and the Luau language. Lessons 9 and 10 use Minecraft Java Edition. When a lesson says "Ask Sprocket", that means asking an AI assistant for help. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. In Studio, open the Output window first: View tab, then Output. Unless a lesson says something else, every Roblox lesson starts from a new Baseplate, and every Part we add has Anchored switched ON.
 
 Everybody writes bugs. Pros write bugs every day. Finding them is the fun part.
 
@@ -83,7 +85,7 @@ print("The brick is glowing!")
 
 ### Ask Sprocket
 
-With your grown-up, on their account, type this:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Type this:
 
 ```text
 I am learning Roblox Luau. My script should turn a part red and make it glow.
@@ -195,7 +197,7 @@ end)
 
 ### Ask Sprocket
 
-With your grown-up, on their account, type this:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Type this:
 
 ```text
 My Roblox Luau script will not run at all.
@@ -220,7 +222,7 @@ Use the Tab key to push code inward each time you open a block. Then every `end`
 
 ### Safety and kindness note
 
-Take turns being the detective when you hunt bugs with a friend or a grown-up.
+Take turns being the detective when you hunt bugs with a friend or a family member.
 
 ### Challenge
 
@@ -321,7 +323,7 @@ end)
 
 ### Ask Sprocket
 
-With your grown-up, on their account, type this:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Type this:
 
 ```text
 My Roblox Luau script should open a door after 3 clicks.
@@ -445,7 +447,7 @@ end)
 
 ### Ask Sprocket
 
-With your grown-up, on their account, type this:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Type this:
 
 ```text
 My Roblox Luau lava brick should reset a player who touches it.
@@ -511,7 +513,7 @@ A loop that runs forever must take a tiny rest with `task.wait`. If it never res
 ### Before you start
 
 - You have done bug-01.
-- **Grown-up: save the place first** (File, then Save to File). This bug makes Studio stop answering for a while. If it does not come back, close Studio and open your saved file. You can also just watch this one on the video and skip running the broken code.
+- **Save the place first** (File, then Save to File). Younger learners: ask a parent or guardian to help with this one. This bug makes Studio stop answering for a while. If it does not come back, close Studio and open your saved file. You can also just watch this one on the video and skip running the broken code.
 - New Baseplate. Output window open.
 - A Part in Workspace named exactly `DiscoBrick`. Anchored ON.
 - A **Script** in ServerScriptService with the code below.
@@ -555,7 +557,7 @@ end
 
 ### Ask Sprocket
 
-With your grown-up, on their account, type this:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Type this:
 
 ```text
 My Roblox Luau script should make a part change colour again and again.
@@ -675,7 +677,7 @@ end)
 
 ### Ask Sprocket
 
-With your grown-up, on their account, type this:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Type this:
 
 ```text
 My Roblox Luau coin brick should give 1 coin each time I step on it.
@@ -799,7 +801,7 @@ end
 
 ### Ask Sprocket
 
-With your grown-up, on their account, type this:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Type this:
 
 ```text
 My Roblox Luau script should change a part to red, then yellow, then green.
@@ -925,7 +927,7 @@ end)
 
 ### Ask Sprocket
 
-With your grown-up, on their account, type this:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Type this:
 
 ```text
 My Roblox Luau lava brick does nothing when I touch it.
@@ -988,7 +990,7 @@ You have to make a thing before you can use it. A scoreboard needs an "objective
 ### Before you start
 
 - **Minecraft Java Edition 26.4.** These commands were checked for that version. This lesson is not for Bedrock Edition.
-- With your grown-up, create a new world: Game Mode **Creative**, Allow Commands **ON**. A Superflat world is nice and tidy for this.
+- Create a new world: Game Mode **Creative**, Allow Commands **ON**. A Superflat world is nice and tidy for this.
 - Press T to open chat. Commands in chat start with a `/`.
 - No command blocks and no datapack needed. Type each command in chat, one at a time, in order.
 
@@ -1027,7 +1029,7 @@ No line is wrong. A line is **missing**. Sprocket used the objective `coins` but
 
 ### Ask Sprocket
 
-With your grown-up, on their account, type this:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Type this:
 
 ```text
 I am using Minecraft Java Edition 26.4. I type commands in chat. No datapack.
@@ -1132,7 +1134,7 @@ The selector `@e` has no filter. It picks every entity in the loaded world, and 
 
 ### Ask Sprocket
 
-With your grown-up, on their account, type this:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Type this:
 
 ```text
 I am using Minecraft Java Edition 26.4. I type commands in chat. No datapack.
@@ -1203,7 +1205,7 @@ Nothing in this track was run. Studio and Minecraft were not available, so every
 - **bug-05**: Highest risk to record. Save first. The timeout error is described, not quoted; I believe it reads close to `Script timeout: exhausted allowed execution time`, and the wait before it appears depends on a Studio setting (script timeout length), so time it on your machine. Check that Studio recovers by itself on your build; if it does not, show the broken run as recorded footage only.
 - **bug-06**: Logic bug, no error. The number of coins from one step varies by avatar and movement; do not promise "30" on screen. The counter is one shared number for the whole server, which is fine for a solo test but is not a per-player coin system.
 - **bug-07**: Quoted error `attempt to concatenate string with nil`. Confident (the `..` chain is evaluated right to left, so the string-with-nil pair is what fails). The print was put before the BrickColor line on purpose, so the lesson does not depend on what `BrickColor.new(nil)` does.
-- **bug-08**: Checked against the official script locations page: LocalScripts run from StarterPlayerScripts, StarterCharacterScripts, StarterGui and StarterPack, and not from Workspace or ServerScriptService. One exception not mentioned to kids: a LocalScript inside the player's own character model does run, and the character is in Workspace. Also not mentioned: a Script has a RunContext property; the lesson assumes the default (Legacy). Confirm the silent no-run on a part in Workspace in your Studio build.
+- **bug-08**: Checked against the official script locations page: LocalScripts run from StarterPlayerScripts, StarterCharacterScripts, StarterGui and StarterPack, and not from Workspace or ServerScriptService. One exception not mentioned in the lesson: a LocalScript inside the player's own character model does run, and the character is in Workspace. Also not mentioned: a Script has a RunContext property; the lesson assumes the default (Legacy). Confirm the silent no-run on a part in Workspace in your Studio build.
 - **bug-09**: Version pinned to Java Edition 26.4, listed on the Minecraft Wiki as the latest stable release (8 December 2026); a 26.4.1 release candidate existed when this was written, so re-check the version on recording day. Syntax for `scoreboard objectives add`, `objectives setdisplay` and `players add` was checked on the wiki. The wiki confirms these fail when the objective does not exist but does not give the message text, so it is described, not quoted; I believe it is `Unknown scoreboard objective 'coins'`. Also check: the red colouring of `coins` while typing, that the sidebar stays hidden until a score exists, and the label "Allow Commands" on the create-world screen.
 - **bug-10**: Wiki confirms `@e` includes players, `type=`, `sort=nearest`, `limit=1`, and `@n` (added in 1.21). The chat messages are described, not quoted. Check: the target count wording, that the glowing icon shows on the player's HUD, and that a Superflat world has stray mobs (slimes) for the "everything glows" reveal. The challenge relies on `/tp` refusing a destination selector that could match more than one entity; the wiki says such a command cannot be parsed but gives no message text, so test it and read the real message.
 - **Minecraft formatting**: commands in the `mcfunction` fences are written with a leading `/` because they are typed in chat. Strip the `/` if they are ever pasted into a function file.

@@ -2,12 +2,12 @@
   "id": "mc-07",
   "track": "minecraft",
   "title": "Execute: Build a Gold Launch Pad (Minecraft Datapack)",
-  "description": "Turn every gold block into a super jump pad with one execute line in a Minecraft Java Edition 26.4 datapack (pack format 129). A kid and a grown-up learn if, unless, as, and at, ask an AI helper for a speed pad, catch very old execute syntax, and test the fix. Not affiliated with Mojang or Microsoft.",
+  "description": "Turn every gold block into a super jump pad with one execute line in a Minecraft Java Edition 26.4 datapack (pack format 129). Learn if, unless, as, and at, ask an AI helper for a speed pad, catch very old execute syntax, and test the fix. Not affiliated with Mojang or Microsoft.",
   "tags": [
     "minecraft java edition",
     "datapacks",
     "minecraft commands",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "execute command",
     "mcfunction"
@@ -60,7 +60,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has a tick function at data/kidcode/function/tick.mcfunction. I want one line for that file: any player standing on a minecraft:emerald_block gets the speed effect for 2 seconds. Please use the modern Java /execute syntax with as, at, if block, and run. I will test by placing an emerald block and walking onto it. Please explain each part of the line.",
-      "narration": "With your grown-up, on their account, ask an AI helper. Say your game version, where your tick function is, what you want, and how you will test it. Ask for the modern Java syntax, and ask it to explain each part of the line."
+      "narration": "Now ask an AI helper. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your game version, where your tick function is, what you want, and how you will test it. Ask for the modern Java syntax, and ask it to explain each part of the line."
     },
     {
       "type": "code",
@@ -95,10 +95,10 @@
       "bullets": [
         "Launch pads are a fun surprise in your own world",
         "Do not hide them to trick people on a shared world",
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Read and test what the AI writes"
       ],
-      "narration": "Launch pads are a fun surprise in your world. Do not hide them to trick people on a shared world. And always use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "Launch pads are a fun surprise in your world. Do not hide them to trick people on a shared world. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

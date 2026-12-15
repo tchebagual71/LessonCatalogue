@@ -2,11 +2,11 @@
   "id": "rbx-01",
   "track": "roblox",
   "title": "Hello, Studio! Your First Roblox Script (with an AI Helper)",
-  "description": "Write your very first Roblox Studio script: three print lines that show messages in the Output window. A kid and a grown-up learn that a script runs from the top line to the bottom, ask an AI helper for one more line, and catch its mistake. Not affiliated with Roblox.",
+  "description": "Write your very first Roblox Studio script: three print lines that show messages in the Output window. You learn that a script runs from the top line to the bottom, ask an AI helper for one more line, and catch its mistake. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "first script",
     "print",
     "learn to code with ai",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Hello, Studio! Your First Script",
-      "narration": "Your computer is about to say hello to you, because you told it to. Can you make it say something sillier? Grab a grown-up, open Roblox Studio, and let's find out."
+      "narration": "Your computer is about to say hello to you, because you told it to. Can you make it say something sillier? Open Roblox Studio and let's find out. Younger learners, work through this with a parent or guardian."
     },
     {
       "type": "explain",
@@ -61,7 +61,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have a Script in ServerScriptService with three print lines. I want to add a line that prints how many days are in 3 weeks using math. I will test it by pressing Play and reading the Output window. Please show the line and explain what each part does.",
-      "narration": "Sprocket is our robot AI sidekick. With your grown-up, on their account, type this. It says what we have, what we want, and how we will test it. It also asks Sprocket to explain each part."
+      "narration": "Sprocket is our robot AI sidekick. This prompt says what we have, what we want, and how we will test it, and it asks Sprocket to explain each part. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "explain",
@@ -102,9 +102,9 @@
       "bullets": [
         "No real name, school or address in a print message",
         "Games get shared",
-        "Ask an AI helper only with a grown-up, on their account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Do not put your real name, school or address in a print message. Games get shared. And asking an AI helper is something you do together with a grown-up, on the grown-up's account."
+      "narration": "Do not put your real name, school or address in a print message. Games get shared. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

@@ -6,7 +6,7 @@
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "debugging",
     "bug hunting",
     "learn to code with ai",
@@ -27,7 +27,7 @@
         "A second Part named Ball, Anchored off, above the brick",
         "A Script in ServerScriptService"
       ],
-      "narration": "Grab a grown-up and open Roblox Studio with a new Baseplate. Add a part named Lava Brick, with Anchored on, sitting on the baseplate. Add a second part named Ball, with Anchored off. Move it up so it floats right above the brick. Then add a Script in Server Script Service."
+      "narration": "Open Roblox Studio with a new Baseplate. Add a part named Lava Brick, with Anchored on, sitting on the baseplate. Add a second part named Ball, with Anchored off. Move it up so it floats right above the brick. Then add a Script in Server Script Service."
     },
     {
       "type": "code",
@@ -70,7 +70,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "My Roblox Luau lava brick should reset a player who touches it.\nIt works when my character touches it.\nBut when a loose part named Ball falls on it, the Output window says:\nServerScriptService.Script:5: attempt to index nil with 'Health'\nHere is my whole script:\n(paste the script here)\nWhy is something nil on line 5? Please explain it simply and show the smallest fix.",
-      "narration": "You can ask an AI helper too, with your grown-up, on their account. Say what works and what does not. Copy in the exact red message and your whole script. Then ask why something is nil, and ask for the smallest fix."
+      "narration": "You can ask an AI helper too. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say what works and what does not. Copy in the exact red message and your whole script. Then ask why something is nil, and ask for the smallest fix."
     },
     {
       "type": "explain",
@@ -89,9 +89,9 @@
       "bullets": [
         "Test your game with things other than yourself",
         "Other players will do things you did not plan for",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Test your game with things other than yourself, because other players will do things you did not plan for. And remember, AI tools are for using together with a grown-up, on the grown-up's account."
+      "narration": "Test your game with things other than yourself, because other players will do things you did not plan for. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",

@@ -32,7 +32,7 @@ WRAP_BELOW = 30                 # code that would be smaller than this wraps its
 TAGS = {"safety": "SAFETY CHECK", "prompt": "ASK THE AI", "recap": "RECAP"}
 CAPTION_WORDS, CAPTION_CHARS = 13, 84
 PROMPT_HEADER = "You type this to the AI:"
-TITLE_SUB = "Watch and build with a grown-up"
+TITLE_SUB = "Build along, step by step"
 
 FONT_DIRS = ["/usr/share/fonts/truetype/dejavu", "/Library/Fonts", "/System/Library/Fonts/Supplemental",
              "C:/Windows/Fonts", str(ROOT / "fonts")]

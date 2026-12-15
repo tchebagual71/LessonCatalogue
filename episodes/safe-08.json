@@ -2,11 +2,11 @@
   "id": "safe-08",
   "track": "roblox-safety",
   "title": "Clean Words Only: Filter Player Text on the Server (Roblox + AI)",
-  "description": "A sign that anyone can write on needs a word filter. In this lesson a kid and a grown-up build a name sign where the server checks the text and runs it through Roblox's text filter before other players see it. Not affiliated with Roblox.",
+  "description": "A sign that anyone can write on needs a word filter. In this lesson you build a name sign where the server checks the text and runs it through Roblox's text filter before other players see it. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "text filter",
@@ -17,7 +17,7 @@
     {
       "type": "title",
       "heading": "Clean Words Only",
-      "narration": "Your game has a sign that anyone can write on. Awesome! Until someone writes something mean on it. The referee needs a word filter. Grab a grown-up, open Roblox Studio, and let's build one."
+      "narration": "Your game has a sign that anyone can write on. Awesome! Until someone writes something mean on it. The referee needs a word filter. Open Roblox Studio and let's build one."
     },
     {
       "type": "explain",
@@ -66,7 +66,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "In Roblox Studio a player types a short name in a TextBox and a RemoteEvent called SignEvent sends it to the server. The server should check it is a string of 1 to 20 characters, filter it with TextService:FilterStringAsync and GetNonChatStringForBroadcastAsync inside a pcall, and then show it on a TextLabel in a SurfaceGui. If filtering fails, show nothing new. I will test in Studio and later in a published game. Please write the server Script and explain why filtering has to happen on the server.",
-      "narration": "With your grown-up, on the grown-up's account, type this to the AI. It names the two filter calls and asks for them inside p call. It also asks why filtering has to happen on the server."
+      "narration": "Type this to the AI helper. It names the two filter calls and asks for them inside p call. It also asks why filtering has to happen on the server. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "explain",
@@ -77,7 +77,7 @@
         "A name over 20 letters: the sign does not change",
         "Send twice quickly: only the first one shows"
       ],
-      "narration": "Now check the work. Search the server code for Text Service and p call. Press Test and send a short name, a name that is too long, and two names quickly. Inside Studio, the filter may let text through unchanged. The real filter test is in the published game, with your grown-up."
+      "narration": "Now check the work. Search the server code for Text Service and p call. Press Test and send a short name, a name that is too long, and two names quickly. Inside Studio, the filter may let text through unchanged. The real filter test is in the published game."
     },
     {
       "type": "safety",
@@ -86,7 +86,7 @@
         "Filter player text on the server, every time",
         "If the filter fails, never show unfiltered words",
         "Never type your real name, school or address",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
       "narration": "Words can hurt, so we filter them. We never show unfiltered words. And we never type our real name, school or address into any game."
     },

@@ -2,11 +2,11 @@
   "id": "safe-12",
   "track": "roblox-safety",
   "title": "Capstone: Build the Safe Coin Shop in Roblox (with AI)",
-  "description": "The whole safety track in one mini game: earn coins on a pad, buy a speed boost at a shop, and save your coins. A kid and a grown-up review the scripts like safety inspectors and catch a mistake by Sprocket the robot helper. Not affiliated with Roblox.",
+  "description": "The whole safety track in one mini game: earn coins on a pad, buy a speed boost at a shop, and save your coins. You review the scripts like a safety inspector and catch a mistake by Sprocket the robot helper. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "data stores",
@@ -17,7 +17,7 @@
     {
       "type": "title",
       "heading": "Capstone: The Safe Coin Shop",
-      "narration": "Sprocket the robot hands you a hard hat. Today we build the whole thing, says Sprocket. Coins, a shop, and saving. And this time, the referee is in charge of everything. Grab a grown-up and let's build."
+      "narration": "Sprocket the robot hands you a hard hat. Today we build the whole thing, says Sprocket. Coins, a shop, and saving. And this time, the referee is in charge of everything. Open Roblox Studio and let's build."
     },
     {
       "type": "explain",
@@ -50,7 +50,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket to inspect",
       "code": "Here is my Roblox mini game: a CoinPad that gives 1 coin per touch with a 2 second cooldown per player, a ShopStand with a ProximityPrompt that sells a speed boost for 10 coins, a RemoteEvent called ShopMessage that the server uses to send text to the player, and DataStore saving of Coins with pcall. I will paste my five scripts. Please review them like a safety inspector: list anything where the server trusts the client, any data store call without pcall, and any old API like wait(). Explain each finding and how I should test the fix with a 2-player test.",
-      "narration": "With your grown-up, on the grown-up's account, ask an AI helper to review your scripts like a safety inspector. Ask it to list anywhere the server trusts the client, and to explain each finding and how to test the fix."
+      "narration": "Ask an AI helper to review your scripts like a safety inspector. Ask it to list anywhere the server trusts the client, and to explain each finding and how to test the fix. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -80,12 +80,12 @@
       "type": "explain",
       "heading": "Check the work: test it",
       "bullets": [
-        "Grown-up steps first: publish, turn on API access",
+        "Account steps first: publish, turn on API access",
         "Solo: earn 12 coins, buy, coins drop to 2",
         "Stop, then Test again: you start with 2 coins",
         "2 players: one player's buy does not change the other"
       ],
-      "narration": "Now check it. A grown-up publishes the place and turns on the data store setting first. Test alone. Earn twelve coins, buy the boost, and your coins should drop to two. Stop, test again, and you should start with two. Then run a two player test to see that each player has their own coins."
+      "narration": "Now check it. Publish the place and turn on the data store setting first. Test alone. Earn twelve coins, buy the boost, and your coins should drop to two. Stop, test again, and you should start with two. Then run a two player test to see that each player has their own coins."
     },
     {
       "type": "safety",
@@ -94,9 +94,9 @@
         "Only server Scripts change coins",
         "The LocalScript only shows words. It makes no rules",
         "Save only if loading worked",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Here is the rule for the whole track. The server decides. The local script only shows words on the screen, and makes no rules. The same rules for everyone is what makes a game worth sharing. And use AI helpers together with a grown-up."
+      "narration": "Here is the rule for the whole track. The server decides. The local script only shows words on the screen, and makes no rules. The same rules for everyone is what makes a game worth sharing. And if you are under an AI tool's age limit, use it with a parent or guardian."
     },
     {
       "type": "recap",

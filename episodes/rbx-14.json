@@ -2,11 +2,11 @@
   "id": "rbx-14",
   "track": "roblox",
   "title": "Capstone: Build a Checkpoint Obby (Roblox + AI)",
-  "description": "A small obby with a start, jumping platforms, lava that sends you back, and checkpoints that save your place. A kid and a grown-up put earlier ideas together, catch Sprocket the robot being fooled by the word location, and test the fix in Roblox Studio. Not affiliated with Roblox.",
+  "description": "A small obby with a start, jumping platforms, lava that sends you back, and checkpoints that save your place. You put earlier ideas together, catch Sprocket the robot being fooled by the word location, and test the fix in Roblox Studio. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "beginner scripting",
     "obby",
@@ -17,7 +17,7 @@
     {
       "type": "title",
       "heading": "Capstone: Checkpoint Obby",
-      "narration": "Thirteen lessons. One game. Lava below, jumps ahead, and checkpoints so one slip does not send you back to the start. Grab a grown-up and open Roblox Studio."
+      "narration": "Thirteen lessons. One game. Lava below, jumps ahead, and checkpoints so one slip does not send you back to the start. Open Roblox Studio and let's build it."
     },
     {
       "type": "explain",
@@ -74,7 +74,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I built an obby. It has a SpawnLocation named Start, a Folder named Lava with parts that set Humanoid.Health to 0 on touch, and SpawnLocation checkpoints with a Script inside each one that sets player.RespawnLocation on touch. I want a finish pad at the end that prints the player's name and \"finished!\" once per player visit. I will test it by pressing Play and running the course. Please show a normal Script that goes inside the finish part, and explain each check you use.",
-      "narration": "With your grown-up, on their account, you can ask an AI helper for a finish pad. Say what you built, what you want, and how you will test it. Ask it to explain each check it uses."
+      "narration": "You can ask an AI helper for a finish pad. Say what you built, what you want, and how you will test it, and ask it to explain each check it uses. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "explain",
@@ -91,11 +91,11 @@
       "type": "safety",
       "heading": "A fair game is a fun game",
       "bullets": [
-        "Ask a friend or grown-up to try your obby",
+        "Ask a friend or family member to try your obby",
         "If a jump is too hard after a few tries, make it easier",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Ask a friend or a grown-up to try your obby. If they cannot pass a jump after a few tries, make it easier. A fair game is a fun game. And always use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "Ask a friend or a family member to try your obby. If they cannot pass a jump after a few tries, make it easier. A fair game is a fun game. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

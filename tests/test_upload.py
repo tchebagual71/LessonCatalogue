@@ -137,7 +137,7 @@ def test_description_has_no_links_or_angle_brackets_and_fits_in_bytes():
 def test_footer_line_is_not_repeated():
     line = "Not affiliated with Roblox, Mojang, or Microsoft."
     d = meta.build_description("Hello. " + line, None, meta.DEFAULT_FOOTER)
-    assert d.count(line) == 1 and "grown-up" in d
+    assert d.count(line) == 1 and "parent or guardian" in d
 
 
 def test_tags_fit_youtube_budget():

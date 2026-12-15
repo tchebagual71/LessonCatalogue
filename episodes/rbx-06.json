@@ -2,11 +2,11 @@
   "id": "rbx-06",
   "track": "roblox",
   "title": "The Speed Pad: Your First If Statement (Roblox + AI)",
-  "description": "Build a speed pad in Roblox Studio that makes players run fast and safely ignores anything that is not a player character. A kid and a grown-up learn how an if statement asks a yes-or-no question, and catch a mistake from Sprocket the robot helper. Not affiliated with Roblox.",
+  "description": "Build a speed pad in Roblox Studio that makes players run fast and safely ignores anything that is not a player character. You learn how an if statement asks a yes-or-no question, and catch a mistake from Sprocket the robot helper. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "beginner scripting",
     "if statement",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "The Speed Pad",
-      "narration": "Step on the yellow pad and you run twice as fast. But what if a ball rolls onto the pad? Will the script panic? Grab a grown-up, open Roblox Studio, and let's find out."
+      "narration": "Step on the yellow pad and you run twice as fast. But what if a ball rolls onto the pad? Will the script panic? Open Roblox Studio and let's find out."
     },
     {
       "type": "explain",
@@ -62,7 +62,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have an anchored Part named SpeedPad with a Script inside it. On Touched it finds the Humanoid with FindFirstChildOfClass and sets WalkSpeed to 32. I want a second pad that makes players jump higher instead. I will test it by pressing Play, stepping on the pad and jumping. Please show the code, keep the Humanoid check, and explain which Humanoid property you used and why.",
-      "narration": "With your grown-up, on their account, ask Sprocket for a second pad that makes players jump higher. Say what you have, what you want, and how you will test it. Ask it to keep the Humanoid check and explain its choice."
+      "narration": "Ask Sprocket for a second pad that makes players jump higher. Say what you have, what you want, and how you will test it, and ask it to keep the Humanoid check. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -100,9 +100,9 @@
       "bullets": [
         "Too much speed makes a game hard to control",
         "Test that your game is still playable",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Super speed is fun, but too fast makes a game hard to control. Test that your game is still playable. And remember, use AI helpers together with a grown-up, on their account."
+      "narration": "Super speed is fun, but too fast makes a game hard to control. Test that your game is still playable. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

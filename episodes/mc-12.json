@@ -9,7 +9,7 @@
     "minigame",
     "scoreboard",
     "mcfunction",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai"
   ],
   "scenes": [
@@ -54,7 +54,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket about random numbers",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I built a datapack called coin_rush with namespace coinrush. It has a scoreboard objective cr_game (dummy) and a fake player called #spot. In my spawn_coin function I want to put a random whole number from 1 to 6 into #spot on cr_game. Please use Java commands only. I will test by running the function many times and checking the score with /scoreboard players get #spot cr_game. Please explain how the random number gets into the score.",
-      "narration": "Here is a question for Sprocket. Ask it with your grown-up, on their account. Say your version, and that it is not Bedrock. Say exactly what you want: a random whole number from one to six in a score. And say how you will test it."
+      "narration": "Here is a question for Sprocket. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your version, and that it is not Bedrock. Say exactly what you want: a random whole number from one to six in a score. And say how you will test it."
     },
     {
       "type": "code",
@@ -86,10 +86,10 @@
       "bullets": [
         "If friends join your world, tell them the rules first",
         "Cheer for every score, not just the top one",
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Check AI commands are for Java Edition, not Bedrock"
       ],
-      "narration": "If friends join your world, tell them the rules first, and cheer for every score, not just the top one. And always use AI together with a grown-up, on the grown-up's account."
+      "narration": "If friends join your world, tell them the rules first, and cheer for every score, not just the top one. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

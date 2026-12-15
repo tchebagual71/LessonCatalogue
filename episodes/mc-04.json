@@ -2,13 +2,13 @@
   "id": "mc-04",
   "track": "minecraft",
   "title": "Your First Minecraft Function File: Many Commands, One Line",
-  "description": "Save commands in a function file and run them all with one line in Minecraft Java Edition 26.4. A kid and a grown-up ask an AI helper where a new function file goes, spot the old folder name it gave, and fix the path. Not affiliated with Mojang or Microsoft.",
+  "description": "Save commands in a function file and run them all with one line in Minecraft Java Edition 26.4. Then ask an AI helper where a new function file goes, spot the old folder name it gave, and fix the path. Not affiliated with Mojang or Microsoft.",
   "tags": [
     "minecraft java edition",
     "minecraft datapack",
     "mcfunction",
     "function file",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "minecraft commands"
   ],
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Your First Function File",
-      "narration": "Typing three commands is fine. Typing them fifty times is boring. Let's save them in a file and run them all with one line. Grab a grown-up. This lesson is for Minecraft Java Edition 26.4, and you need the kidcode pack from last time."
+      "narration": "Typing three commands is fine. Typing them fifty times is boring. Let's save them in a file and run them all with one line. This lesson is for Minecraft Java Edition 26.4, and you need the kidcode pack from last time."
     },
     {
       "type": "explain",
@@ -57,7 +57,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I have a working datapack called kidcode_pack with the namespace kidcode. I want a function called party that gives me 5 firework rockets and the night vision effect for 30 seconds. Please tell me the full path where the file goes, using the folder names for version 26.4. I will test it with /reload and /function kidcode:party. Please explain each line.",
-      "narration": "Let's ask Sprocket, our robot helper, for a party function. Type this with your grown-up, on their account. We ask for the full path where the file goes, using the folder names for our version."
+      "narration": "Let's ask Sprocket, our robot helper, for a party function. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. We ask for the full path where the file goes, using the folder names for our version."
     },
     {
       "type": "code",
@@ -92,10 +92,10 @@
       "bullets": [
         "Read every line of a function before you run it",
         "Even one that Sprocket wrote",
-        "You are the boss of your world",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Your world, so you decide what runs in it",
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Read every line of a function before you run it, even one Sprocket wrote. You are the boss of your world. And when you ask an AI helper, do it together with a grown-up, on the grown-up's account."
+      "narration": "Read every line of a function before you run it, even one Sprocket wrote. It is your world, so you decide what runs in it. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

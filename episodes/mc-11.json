@@ -9,7 +9,7 @@
     "scoreboard",
     "cooldown",
     "mcfunction",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai"
   ],
   "scenes": [
@@ -62,7 +62,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket for a longer cooldown",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has load and tick functions in the kidcode namespace. I want to detect a right-click with a carrot on a stick using a scoreboard objective, and add an 8 second cooldown using a second scoreboard objective that counts down each tick. Please use the current Java criterion name for \"used carrot on a stick\" and tell me how many ticks 8 seconds is. I will test by clicking twice fast, then waiting 8 seconds. Please explain each line.",
-      "narration": "Now ask Sprocket, together with your grown-up, on their account. Say your version and what your pack already has. Ask for the current Java criterion name, and how many ticks eight seconds is. And say how you will test: click twice fast, then wait eight seconds."
+      "narration": "Now ask Sprocket. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your version and what your pack already has. Ask for the current Java criterion name, and how many ticks eight seconds is. And say how you will test: click twice fast, then wait eight seconds."
     },
     {
       "type": "code",
@@ -85,10 +85,10 @@
       "heading": "Ask before you zap",
       "bullets": [
         "Do not zap other players into the air without asking",
-        "Powers are for fun, not for bugging people",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Powers are for fun, not for annoying people",
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Do not zap other players into the air without asking. Powers are for fun, not for bugging people. And always use AI together with a grown-up, on the grown-up's account."
+      "narration": "Do not zap other players into the air without asking. Powers are for fun, not for annoying people. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

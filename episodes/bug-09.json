@@ -2,12 +2,12 @@
   "id": "bug-09",
   "track": "bug-hunt",
   "title": "Bug Hunters: The Scoreboard That Was Never There (Minecraft)",
-  "description": "Sprocket wants a coin counter on the side of the screen in Minecraft Java Edition 26.4, but the chat turns red twice. A kid and a grown-up read the red message and learn that you have to make a thing before you can use it. Not affiliated with Mojang or Microsoft.",
+  "description": "Sprocket wants a coin counter on the side of the screen in Minecraft Java Edition 26.4, but the chat turns red twice. Read the red message with us and learn that you have to make a thing before you can use it. Not affiliated with Mojang or Microsoft.",
   "tags": [
     "minecraft java edition",
     "minecraft commands",
     "scoreboard",
-    "coding for kids",
+    "coding for beginners",
     "debugging",
     "learn to code with ai"
   ],
@@ -22,11 +22,11 @@
       "heading": "Set the scene",
       "bullets": [
         "Minecraft Java Edition 26.4. Not for Bedrock Edition",
-        "With your grown-up, create a new world",
+        "Create a new world",
         "Game Mode Creative, Allow Commands ON",
         "Press T for chat. No command blocks, no datapack"
       ],
-      "narration": "This case is for Minecraft Java Edition twenty-six point four. It is not for Bedrock Edition. With your grown-up, create a new world in Creative, with Allow Commands on. Press T to open chat. Commands in chat start with a slash. Type each one in chat, one at a time, in order."
+      "narration": "This case is for Minecraft Java Edition twenty-six point four. It is not for Bedrock Edition. Create a new world in Creative, with Allow Commands on. Press T to open chat. Commands in chat start with a slash. Type each one in chat, one at a time, in order."
     },
     {
       "type": "code",
@@ -62,7 +62,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am using Minecraft Java Edition 26.4. I type commands in chat. No datapack.\nI want a coin counter on the sidebar.\nI typed these two commands in this order:\n/scoreboard objectives setdisplay sidebar coins\n/scoreboard players add @s coins 1\nI expected a scoreboard on the right of the screen.\nInstead both commands failed with this red message:\n(type the red message here, word for word)\nWhat did I forget to do first? Please give me the commands in the right order for my version.",
-      "narration": "With your grown-up, on their account, you can ask an AI helper. Say your Minecraft version and that you type commands in chat. Give the commands in order, and the red message word for word. Then ask what you forgot to do first."
+      "narration": "You can ask an AI helper too. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your Minecraft version and that you type commands in chat. Give the commands in order, and the red message word for word."
     },
     {
       "type": "code",
@@ -89,10 +89,10 @@
       "bullets": [
         "Only run commands in your own world",
         "Or where the owner says you may",
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Check the AI's commands for your version before you trust them"
       ],
-      "narration": "Only run commands in your own world, or where the owner says you may, because commands can change things for everyone. Use AI helpers together with a grown-up, on the grown-up's account. And test what the helper gives you, one command at a time."
+      "narration": "Only run commands in your own world, or where the owner says you may, because commands can change things for everyone. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. And test what the helper gives you, one command at a time."
     },
     {
       "type": "code",

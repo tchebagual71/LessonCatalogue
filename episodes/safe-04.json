@@ -2,11 +2,11 @@
   "id": "safe-04",
   "track": "roblox-safety",
   "title": "Slow Down! Server Cooldowns for a Coin Button (Roblox + AI)",
-  "description": "A coin button that pays every click can be clicked far too fast. A kid and a grown-up give the server a stopwatch for each player, so it pays one coin per second, and catch the AI helper putting the rule in the wrong script. Not affiliated with Roblox.",
+  "description": "A coin button that pays every click can be clicked far too fast. You give the server a stopwatch for each player, so it pays one coin per second, and catch the AI helper putting the rule in the wrong script. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "cooldown",
@@ -17,7 +17,7 @@
     {
       "type": "title",
       "heading": "Slow Down! Server Cooldowns",
-      "narration": "Sprocket clicks the coin button five hundred times a second. Robot fingers! The leaderboard goes wild. Time to give the referee a stopwatch. Grab a grown-up and open Roblox Studio."
+      "narration": "Sprocket clicks the coin button five hundred times a second. Robot fingers! The leaderboard goes wild. Time to give the referee a stopwatch. Open Roblox Studio and let's build it."
     },
     {
       "type": "explain",
@@ -48,9 +48,9 @@
     },
     {
       "type": "prompt",
-      "heading": "Ask Sprocket, with your grown-up",
+      "heading": "Ask Sprocket",
       "code": "In Roblox Studio my server Script gives 1 coin when a RemoteEvent called CoinEvent fires. I want a cooldown of 1 second for each player, checked on the server, using a table and os.clock(). I will test by clicking very fast for 5 seconds and counting the coins. Please write the server Script and explain why the cooldown must be on the server and why each player needs their own timer.",
-      "narration": "With your grown-up, on the grown-up's account, type this to the AI helper. Say that the cooldown must be checked on the server. Ask it to explain why, and why each player needs their own timer."
+      "narration": "Type this to the AI helper. Say that the cooldown must be checked on the server. Ask it to explain why, and why each player needs their own timer. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -89,9 +89,9 @@
         "The real rule always lives on the server",
         "Use a table, so one player cannot block the others",
         "A cooldown stops the server from getting tired",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "A cooldown keeps the game fair and also stops the server from getting tired. Use a table with the player as the key, so one player's click does not block everyone else. And we use AI helpers with a grown-up, on the grown-up's account."
+      "narration": "A cooldown keeps the game fair and also stops the server from getting tired. Use a table with the player as the key, so one player's click does not block everyone else. And if you are under an AI tool's age limit, use it with a parent or guardian."
     },
     {
       "type": "recap",

@@ -2,11 +2,11 @@
   "id": "safe-11",
   "track": "roblox-safety",
   "title": "Testing Like a Pro: Two-Player Tests in Roblox Studio",
-  "description": "A game can work for one player and still fail for two. A kid and a grown-up add detective messages to a coin pad, run a two-player test in Roblox Studio, and catch a bug made by Sprocket the robot helper. Not affiliated with Roblox.",
+  "description": "A game can work for one player and still fail for two. You add detective messages to a coin pad, run a two-player test in Roblox Studio, and catch a bug made by Sprocket the robot helper. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "testing",
@@ -17,7 +17,7 @@
     {
       "type": "title",
       "heading": "Testing Like a Pro",
-      "narration": "It works on my computer, says Sprocket the robot proudly. Then a second player joins, and the coin pad stops working for them. Pros test with more than one player. Grab a grown-up and let's test like a pro."
+      "narration": "It works on my computer, says Sprocket the robot proudly. Then a second player joins, and the coin pad stops working for them. Pros test with more than one player. Open Roblox Studio and let's test like a pro."
     },
     {
       "type": "explain",
@@ -58,7 +58,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "In Roblox Studio I have a part called CoinPad and a server Script that gives 1 coin on touch with a 2 second cooldown per player. I want to test it properly with the Server and Clients test mode using 2 players. Please give me a step-by-step test plan that says what I should see in each window's Output, and explain what kind of bug only shows up with two players.",
-      "narration": "With your grown-up, on the grown-up's account, you can ask an AI helper for a test plan. Ask what you should see in each window's Output, and what kind of bug only shows up with two players."
+      "narration": "Now ask an AI helper for a test plan. Ask what you should see in each window's Output, and what kind of bug only shows up with two players. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -97,9 +97,9 @@
         "Test with two players, not just yourself",
         "Red Output text is an error, yellow is a warning",
         "We only test and protect our own game",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Testing with two players is how you make sure your game is fair to friends, not just to you. The server decides the coins for every player. And use AI helpers together with a grown-up."
+      "narration": "Testing with two players is how you make sure your game is fair to friends, not just to you. The server decides the coins for every player. And if you are under an AI tool's age limit, use it with a parent or guardian."
     },
     {
       "type": "recap",

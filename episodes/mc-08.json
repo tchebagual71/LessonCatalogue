@@ -2,12 +2,12 @@
   "id": "mc-08",
   "track": "minecraft",
   "title": "Dirt to Diamond: A Custom Crafting Recipe (Minecraft Datapack)",
-  "description": "Write a small JSON file that teaches the crafting table a new recipe in a Minecraft Java Edition 26.4 datapack (pack format 129). A kid and a grown-up learn pattern, key, and result, ask an AI helper for a second recipe, catch three old-format mistakes, and test the fix. Not affiliated with Mojang or Microsoft.",
+  "description": "Write a small JSON file that teaches the crafting table a new recipe in a Minecraft Java Edition 26.4 datapack (pack format 129). Learn pattern, key, and result, ask an AI helper for a second recipe, catch three old-format mistakes, and test the fix. Not affiliated with Mojang or Microsoft.",
   "tags": [
     "minecraft java edition",
     "datapacks",
     "minecraft commands",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "crafting recipe",
     "json"
@@ -49,7 +49,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a shaped crafting recipe: a plus shape made of 5 cobblestone gives 1 iron ingot. Please give me the full file path and the JSON, using the recipe format for version 26.4 (plain item ID strings in the key, and \"id\" in the result). I will test with /reload and a crafting table. Please explain pattern, key, and result.",
-      "narration": "With your grown-up, on their account, ask an AI helper. Say your game version, the name of your pack, the recipe you want, and how you will test it. Ask for the full file path, and ask it to explain pattern, key, and result."
+      "narration": "Now ask an AI helper. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your game version, the name of your pack, the recipe you want, and how you will test it. Ask for the full file path, and ask it to explain pattern, key, and result."
     },
     {
       "type": "code",
@@ -84,10 +84,10 @@
       "bullets": [
         "Free-diamond recipes are great in your own test world",
         "On shared survival worlds, only if everyone agrees",
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Read and test what the AI writes"
       ],
-      "narration": "Free diamond recipes are great in your own test world. Do not add them to a shared survival world unless everyone agrees. And always use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "Free diamond recipes are great in your own test world. Do not add them to a shared survival world unless everyone agrees. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

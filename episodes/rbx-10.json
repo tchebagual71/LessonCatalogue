@@ -2,11 +2,11 @@
   "id": "rbx-10",
   "track": "roblox",
   "title": "Rain Everywhere: Random Numbers with math.random (Roblox + AI)",
-  "description": "Turn plain rain into rainbow rain in Roblox Studio: balls of random colors falling in random places all over the map. A kid and a grown-up learn how math.random picks a random number between two numbers, and fix a backwards mistake from Sprocket the robot helper. Not affiliated with Roblox.",
+  "description": "Turn plain rain into rainbow rain in Roblox Studio: balls of random colors falling in random places all over the map. You learn how math.random picks a random number between two numbers, and fix a backwards mistake from Sprocket the robot helper. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "beginner scripting",
     "math.random",
@@ -62,7 +62,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have a Script in ServerScriptService that makes ball parts in a while loop and uses math.random to give each one a random position and color. I want each ball to also be a random size between 1 and 4. I will test it by pressing Play and looking at the balls. Please show the code and explain what math.random gives back.",
-      "narration": "With your grown-up, on their account, ask Sprocket to give each ball a random size between one and four. Say what you have and how you will test it. Ask it to explain what math dot random gives back."
+      "narration": "Ask Sprocket to give each ball a random size between one and four. Say what you have and how you will test it, and ask it to explain what math dot random gives back. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -97,9 +97,9 @@
       "bullets": [
         "Random is fair to everyone",
         "Nobody, not even you, knows where the next drop lands",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Random is fair to everyone. Nobody, not even you, knows where the next drop lands. And use AI helpers together with a grown-up, on their account."
+      "narration": "Random is fair to everyone. Nobody, not even you, knows where the next drop lands. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

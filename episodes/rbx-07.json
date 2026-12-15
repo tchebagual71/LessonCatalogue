@@ -2,11 +2,11 @@
   "id": "rbx-07",
   "track": "roblox",
   "title": "Disco Floor: Your First While Loop (Roblox + AI)",
-  "description": "Build a glowing disco floor in Roblox Studio that changes color forever. A kid and a grown-up learn how a while loop repeats the same lines, why every forever-loop needs a pause, and how to catch an old habit in Sprocket the robot helper's code. Not affiliated with Roblox.",
+  "description": "Build a glowing disco floor in Roblox Studio that changes color forever. You learn how a while loop repeats the same lines, why every forever-loop needs a pause, and how to catch an old habit in Sprocket the robot helper's code. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "beginner scripting",
     "while loop",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Disco Floor",
-      "narration": "One floor. Three colors. It never, ever stops. Time to dance. Grab a grown-up, open Roblox Studio, and let's build a disco floor."
+      "narration": "One floor. Three colors. It never, ever stops. Time to dance. Open Roblox Studio and let's build a disco floor."
     },
     {
       "type": "explain",
@@ -62,7 +62,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have an anchored neon Part named DiscoFloor with a Script inside it. The script uses a while true do loop with task.wait to switch between three colors. I want to add yellow and purple and make it change faster. I will test it by pressing Play and watching the floor. Please show the code and explain how the loop repeats.",
-      "narration": "With your grown-up, on their account, ask Sprocket to add yellow and purple and make the floor change faster. Say what you have and how you will test it. Ask it to explain how the loop repeats."
+      "narration": "Ask Sprocket to add yellow and purple and make the floor change faster. Say what you have and how you will test it, and ask it to explain how the loop repeats. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -98,9 +98,9 @@
         "Fast flashing lights can make some people feel sick",
         "Keep the wait at 0.3 seconds or longer",
         "Never test a forever-loop with no wait on purpose",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Fast flashing lights can make some people feel sick. So keep the wait at zero point three seconds or longer. A forever loop with no wait can freeze Studio, so do not test that on purpose. And use AI helpers together with a grown-up."
+      "narration": "Fast flashing lights can make some people feel sick. So keep the wait at zero point three seconds or longer. A forever loop with no wait can freeze Studio, so do not test that on purpose. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

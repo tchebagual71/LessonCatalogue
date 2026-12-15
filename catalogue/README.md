@@ -1,6 +1,6 @@
 # Lesson catalogue
 
-58 lessons for ages 8-12 (watching with a grown-up), in five tracks. Every lesson has a hook, one concept, full code, an "Ask Sprocket" AI prompt, a "Sprocket Slip" (an AI mistake the kid catches), test steps, a challenge and a quiz question.
+58 lessons for beginners of any age, from about 8 up through teens and young adults, in five tracks. Younger learners should work with a parent or guardian. Every lesson has a hook, one concept, full code, an "Ask Sprocket" AI prompt, a "Sprocket Slip" (an AI mistake you catch), test steps, a challenge and a quiz question.
 
 **Status: written and hand-traced, not yet run in Roblox Studio or Minecraft.** Each track file ends with verification notes listing what to test before recording.
 

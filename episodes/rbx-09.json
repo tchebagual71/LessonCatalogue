@@ -2,11 +2,11 @@
   "id": "rbx-09",
   "track": "roblox",
   "title": "Make It Rain: Scripts That Build Parts (Roblox + AI)",
-  "description": "Build a machine in Roblox Studio that drops blue balls from the sky and cleans them up after 5 seconds. A kid and a grown-up learn how Instance.new lets a script create new objects while the game runs, and catch a made-up name from Sprocket the robot helper. Not affiliated with Roblox.",
+  "description": "Build a machine in Roblox Studio that drops blue balls from the sky and cleans them up after 5 seconds. You learn how Instance.new lets a script create new objects while the game runs, and catch a made-up name from Sprocket the robot helper. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "beginner scripting",
     "instance.new",
@@ -62,7 +62,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have a Script in ServerScriptService that uses Instance.new(\"Part\") in a while loop to drop a ball from the sky every half second, and uses the Debris service to remove each ball after 5 seconds. I want the drops to be glowing cubes instead of balls. I will test it by pressing Play and watching them fall. Please show the code, set Parent last, and explain each property you set.",
-      "narration": "With your grown-up, on their account, ask Sprocket to turn the drops into glowing cubes. Say what you have and how you will test it. Ask it to set Parent last and explain each property it sets."
+      "narration": "Ask Sprocket to turn the drops into glowing cubes. Say what you have and how you will test it, and ask it to set Parent last and explain each property it sets. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -97,9 +97,9 @@
       "bullets": [
         "Always clean up parts you create",
         "Thousands of leftover parts make a game slow for everyone",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Always clean up parts you create. Thousands of leftover parts make a game slow for everyone. And use AI helpers together with a grown-up, on their account."
+      "narration": "Always clean up parts you create. Thousands of leftover parts make a game slow for everyone. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

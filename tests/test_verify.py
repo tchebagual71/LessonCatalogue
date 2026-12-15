@@ -376,12 +376,12 @@ def test_narration_length_and_tts_characters():
 
 def test_grown_up_framing_is_required():
     ep = edit(episode(), 4, narration="Type this to the AI.")
-    assert has(errors(ep), "scene 4: the prompt scene must say to ask the AI with a grown-up")
+    assert has(errors(ep), "scene 4: the prompt scene must say that viewers under the AI tool's age limit ask with a parent or guardian")
     ep = copy.deepcopy(episode())
     for sc in ep["scenes"]:
         sc["narration"] = sc["narration"].replace("grown-up", "friend")
         sc["bullets"] = [b.replace("grown-up", "friend") for b in sc.get("bullets", [])]
-    assert has(errors(ep), "no scene says to work with a grown-up")
+    assert has(errors(ep), "no scene says that viewers under an AI tool's age limit use it with a parent or guardian")
 
 
 def test_check_the_ai_scene_is_required():

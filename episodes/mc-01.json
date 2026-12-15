@@ -2,11 +2,11 @@
   "id": "mc-01",
   "track": "minecraft",
   "title": "Minecraft Commands Are Code: Your First Five Commands",
-  "description": "Type five commands in Minecraft Java Edition 26.4 and learn the parts of a command: the name, who it is for, and the details. A kid and a grown-up also ask an AI helper for a named sword, spot its old-style mistake, and fix it. Not affiliated with Mojang or Microsoft.",
+  "description": "Type five commands in Minecraft Java Edition 26.4 and learn the parts of a command: the name, who it is for, and the details. Then ask an AI helper for a named sword, spot its old-style mistake, and fix it. Not affiliated with Mojang or Microsoft.",
   "tags": [
     "minecraft java edition",
     "minecraft commands",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "give command",
     "teleport command",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Commands Are Code",
-      "narration": "What if you could type one line and fly twenty blocks into the sky? You can. That line is code. Grab a grown-up and open a Creative world with commands on. This lesson is for Minecraft Java Edition 26.4."
+      "narration": "What if you could type one line and fly twenty blocks into the sky? You can. That line is code. Open a Creative world with commands on. This lesson is for Minecraft Java Edition 26.4."
     },
     {
       "type": "explain",
@@ -63,7 +63,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I have a Creative world with commands on. I want one /give command that gives me a diamond sword named \"Dragon Blade\" in gold text. Please use the item component syntax with square brackets, not the old NBT curly-bracket syntax. I will test it by typing it in chat and reading the item name. Please explain each part of the command.",
-      "narration": "Now let's ask Sprocket, our robot helper, for a named sword. Type this with your grown-up, on their account. We say our game version, what we want, how we will test it, and we ask for each part to be explained."
+      "narration": "Now let's ask Sprocket, our robot helper, for a named sword. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. We say our game version, what we want, how we will test it, and we ask for each part to be explained."
     },
     {
       "type": "code",
@@ -98,9 +98,9 @@
       "bullets": [
         "Only run commands in your own world",
         "On a shared world or server, ask the owner first",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Only run commands in your own world. On a shared world or a server, ask the owner first. And when you ask an AI helper, do it together with a grown-up, on the grown-up's account."
+      "narration": "Only run commands in your own world. On a shared world or a server, ask the owner first. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

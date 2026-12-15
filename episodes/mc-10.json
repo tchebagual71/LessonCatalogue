@@ -8,7 +8,7 @@
     "datapack",
     "advancements",
     "mcfunction",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "minecraft commands"
   ],
@@ -57,7 +57,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket for carrot eyes",
       "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a hidden advancement (no display) that runs a function every time a player eats a golden carrot. The function should give night vision for 30 seconds. It must work every time, not just the first time. Please give full file paths for version 26.4. I will test by eating 3 golden carrots in a row. Please explain how it repeats.",
-      "narration": "Now try a new one with Sprocket. Do this with your grown-up, on their account. Ask for a hidden advancement for golden carrots. Say it must work every time, not just the first time. And say how you will test it: three golden carrots in a row."
+      "narration": "Now try a new one with Sprocket. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Ask for a hidden advancement for golden carrots. Say it must work every time, not just the first time. And say how you will test it: three golden carrots in a row."
     },
     {
       "type": "code",
@@ -92,9 +92,9 @@
       "bullets": [
         "Secret triggers should be nice surprises",
         "Tell friends what your pack does before they play",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Secret triggers should be nice surprises. Tell friends what your pack does before they play in your world. And always use AI together with a grown-up, on the grown-up's account."
+      "narration": "Secret triggers should be nice surprises. Tell friends what your pack does before they play in your world. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

@@ -6,7 +6,7 @@
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "debugging",
     "bug hunting",
     "learn to code with ai",
@@ -22,12 +22,12 @@
       "type": "explain",
       "heading": "Set up the case, and save first",
       "bullets": [
-        "Grown-up: save the place first (File, then Save to File)",
+        "Save the place first (File, then Save to File)",
         "You can just watch, and skip running the broken code",
         "A Part in Workspace named exactly DiscoBrick, Anchored on",
         "A Script in ServerScriptService"
       ],
-      "narration": "This bug makes Studio stop answering for a while, so ask your grown-up to save the place first. You can also just watch, and skip running the broken code. On a new Baseplate, add a part named Disco Brick, with a capital D, a capital B, and no space. Turn Anchored on, and add a Script in Server Script Service."
+      "narration": "This bug makes Studio stop answering for a while, so save the place first. You can also just watch, and skip running the broken code. On a new Baseplate, add a part named Disco Brick, with a capital D, a capital B, and no space. Turn Anchored on, and add a Script in Server Script Service."
     },
     {
       "type": "code",
@@ -71,7 +71,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "My Roblox Luau script should make a part change colour again and again.\nInstead Roblox Studio froze when I pressed Play.\nAfter a while the Output window showed this red error:\n(paste the error here)\nHere is my whole script:\n(paste the script here)\nWhy did it freeze? Please explain it simply and show the smallest fix.",
-      "narration": "You can ask an AI helper too, with your grown-up, on their account. Say what you wanted and what happened instead. Paste in the red error and your whole script. Then ask why it froze, and ask for the smallest fix."
+      "narration": "You can ask an AI helper too. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say what you wanted and what happened. Paste in the red error and your whole script. Then ask why it froze, and ask for the smallest fix."
     },
     {
       "type": "explain",
@@ -90,9 +90,9 @@
       "bullets": [
         "Save your work before you test",
         "Then a freeze never costs you more than a minute",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Save your work before you test, so a freeze never costs you more than a minute. And remember, AI tools are for using together with a grown-up, on the grown-up's account."
+      "narration": "Save your work before you test, so a freeze never costs you more than a minute. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",

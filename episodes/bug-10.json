@@ -2,12 +2,12 @@
   "id": "bug-10",
   "track": "bug-hunt",
   "title": "Bug Hunters: The Glowing Everything (Minecraft Selectors)",
-  "description": "Sprocket wanted glowing sheep in Minecraft Java Edition 26.4, but the cows, a slime and the player glow too. A kid and a grown-up count the targets in chat and add a filter so the command picks only sheep. Not affiliated with Mojang or Microsoft.",
+  "description": "Sprocket wanted glowing sheep in Minecraft Java Edition 26.4, but the cows, a slime and the player glow too. Count the targets in chat with us and add a filter so the command picks only sheep. Not affiliated with Mojang or Microsoft.",
   "tags": [
     "minecraft java edition",
     "minecraft commands",
     "target selectors",
-    "coding for kids",
+    "coding for beginners",
     "debugging",
     "learn to code with ai"
   ],
@@ -48,7 +48,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am using Minecraft Java Edition 26.4. I type commands in chat. No datapack.\nI typed this command:\n/effect give @e minecraft:glowing 30\nI expected only the sheep to glow.\nInstead the cows, the other mobs and my own player all glow too.\nThere was no red error. The chat message was:\n(type the chat message here, word for word)\nHow do I change the target selector so it only picks sheep? Please explain each part.",
-      "narration": "With your grown-up, on their account, you can ask an AI helper. Say your Minecraft version, the command you typed, what you expected, and what happened instead. Give the chat message word for word. Then ask how to change the selector so it only picks sheep."
+      "narration": "You can ask an AI helper too. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your Minecraft version, the command you typed, and what happened. Give the chat message word for word. Ask how to pick only sheep."
     },
     {
       "type": "code",
@@ -87,9 +87,9 @@
         "Try a wide selector with something harmless first",
         "@e with a stronger command could wreck a world",
         "That world may be one you or a friend worked hard on",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Try a wide selector with something harmless like glowing first. At e with a stronger command could wreck a world you or a friend worked hard on. And use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "Try a wide selector with something harmless like glowing first. At e with a stronger command could wreck a world you or a friend worked hard on. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",

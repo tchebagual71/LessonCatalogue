@@ -2,11 +2,11 @@
   "id": "safe-10",
   "track": "roblox-safety",
   "title": "Keeping Secrets: A Secret Code Door in Roblox (with AI)",
-  "description": "Where can a Roblox game keep a secret? A kid and a grown-up build a code door where only the server knows the code, and catch Sprocket the robot helper hiding it in the wrong place. Not affiliated with Roblox.",
+  "description": "Where can a Roblox game keep a secret? You build a code door where only the server knows the code, and catch Sprocket the robot helper hiding it in the wrong place. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "remote events",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Keeping Secrets",
-      "narration": "Sprocket the robot hides the secret door code on a sticky note, taped to the door. Nobody will look there, says Sprocket. Everybody looks there. Grab a grown-up and let's learn where secrets really belong."
+      "narration": "Sprocket the robot hides the secret door code on a sticky note, taped to the door. Nobody will look there, says Sprocket. Everybody looks there. Open Roblox Studio and let's learn where secrets really belong."
     },
     {
       "type": "explain",
@@ -57,7 +57,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "In Roblox Studio I want a door that opens when a player types the right code. I have a part called SecretDoor, a RemoteEvent called CodeEvent, and a TextBox and TextButton in a ScreenGui. The secret code must stay on the server only. The server checks the guess, has a 2 second cooldown per player, opens the door for 5 seconds, and uses FireClient to tell the player true or false. I will test with a wrong code and then the right one. Please write both scripts and explain where secrets are safe and where they are not.",
-      "narration": "With your grown-up, on the grown-up's account, you can ask an AI helper. Tell it what you have and that the secret must stay on the server only. Ask it to explain where secrets are safe and where they are not."
+      "narration": "Now ask an AI helper. Tell it what you have and that the secret must stay on the server only. Ask it to explain where secrets are safe and where they are not. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -95,10 +95,10 @@
       "bullets": [
         "Never put a secret where clients get a copy",
         "The server sends back only yes or no",
-        "Never share passwords, except with your grown-up",
-        "Use AI with a grown-up, on the grown-up's account"
+        "In real life, never share your passwords",
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Here is the rule to remember. Keep secrets on the server, and send back only yes or no. In real life, never share passwords with anyone except your grown-up. And use AI helpers together with a grown-up."
+      "narration": "Here is the rule to remember. Keep secrets on the server, and send back only yes or no. In real life, never share your passwords. And if you are under an AI tool's age limit, use it with a parent or guardian."
     },
     {
       "type": "recap",

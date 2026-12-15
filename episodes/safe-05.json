@@ -2,11 +2,11 @@
   "id": "safe-05",
   "track": "roblox-safety",
   "title": "Are You Really There? Server Distance Checks (Roblox + AI)",
-  "description": "A treasure chest should only pay coins to a player who is standing next to it. In this lesson a kid and a grown-up ask an AI for help, spot its mistake, and write a server script that measures the distance itself. Not affiliated with Roblox.",
+  "description": "A treasure chest should only pay coins to a player who is standing next to it. In this lesson you ask an AI for help, spot its mistake, and write a server script that measures the distance itself. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "sanity check",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Are You Really There?",
-      "narration": "Sprocket opens the treasure chest from the other side of the map. Long robot arms? No. The referee forgot to look where Sprocket was standing. Grab a grown-up, open Roblox Studio, and let's fix it together."
+      "narration": "Sprocket opens the treasure chest from the other side of the map. Long robot arms? No. The referee forgot to look where Sprocket was standing. Open Roblox Studio and let's fix it."
     },
     {
       "type": "explain",
@@ -65,7 +65,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "In Roblox Studio I have an anchored part called TreasureChest in Workspace and a RemoteEvent called ChestEvent. When a player clicks a button, the server should give 5 coins only if that player's character is within 12 studs of the chest. The server must measure the distance itself. I will test by clicking far away and then close up. Please write the server Script and explain how Magnitude works.",
-      "narration": "With your grown-up, on the grown-up's account, type this to the AI. It says what you have, what the server must do, and how you will test. It also asks the AI to explain how magnitude works."
+      "narration": "Type this to the AI helper. It says what you have, what the server must do, and how you will test. It also asks the AI to explain how magnitude works. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "explain",
@@ -85,7 +85,7 @@
         "The server looks up the position itself",
         "Never ask the client: where are you?",
         "Sanity checks protect honest players",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
       "narration": "Here is the rule. The server looks up the position itself. It never asks the client where it is. Sanity checks protect the honest players who really walked all the way there."
     },

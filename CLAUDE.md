@@ -1,6 +1,8 @@
 # Working in this repo
 
-Kids' coding curriculum (ages 8-12) in `catalogue/`, and a Python pipeline that
+Beginners' coding curriculum in `catalogue/` (audience: about age 8 up through teens
+and young adults; write so a 9-year-old can follow and a 19-year-old is not talked
+down to; say "you", not "kids" or "grown-up"), and a Python pipeline that
 turns lessons into videos (`run.py`, `pipeline/`).
 
 - Lessons are the product. Correct, workable code matters more than volume.
@@ -13,8 +15,9 @@ turns lessons into videos (`run.py`, `pipeline/`).
   Java Edition, pinned to the version stated at the top of the Minecraft track.
 - Do not mark a lesson as tested unless it was run in Roblox Studio or Minecraft.
   Record what was and was not confirmed in that track's "Verification notes".
-- Kid safety: no links in lessons, no asking viewers for personal details, no
-  free-Robux or cheat-tool content, AI use always with a grown-up.
+- Safety (children are in the audience): no links in lessons, no asking viewers for
+  personal details, no free-Robux or cheat-tool content. AI tools have age limits:
+  anyone under the limit uses one with a parent or guardian, on their account.
 - Never commit keys. `secrets/` and `.env` are ignored.
 - Smoke test: `python run.py render episodes/rbx-safe-coins.json`
 - Tests: `python -m pytest tests -q` and `python run.py verify --all`. Episode code

@@ -577,10 +577,10 @@ def _end_scene(ep, cfg, short=False):
     channel = str(cfg.get("channel_name", "the channel"))
     if short:
         main = thumbnail_text(ep)[0]
-        return {"type": "end", "heading": "Want the full lesson?", "lines": [main, f"Watch it on {channel} with a grown-up"],
-                "narration": "Watch the full lesson on the channel, together with a grown-up."}
-    return {"type": "end", "heading": "Great job!", "lines": ["Now build it yourself with a grown-up.", f"More lessons on {channel}"],
-            "narration": "Great job! Now try building it yourself, together with a grown-up."}
+        return {"type": "end", "heading": "Want the full lesson?", "lines": [main, f"Watch it on {channel}"],
+                "narration": "Watch the full lesson on the channel."}
+    return {"type": "end", "heading": "Great job!", "lines": ["Now build it yourself.", f"More lessons on {channel}"],
+            "narration": "Great job! Now try building it yourself."}
 
 
 def _voiced(cfg, tl):

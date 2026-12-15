@@ -12,7 +12,7 @@ TITLE_MAX = 100
 DESCRIPTION_MAX_BYTES = 5000
 TAGS_MAX = 500
 SHORTS_TAG = "#Shorts"
-DEFAULT_FOOTER = ("Watch and code together with a grown-up.\n"
+DEFAULT_FOOTER = ("For beginners of all ages. Younger learners: watch and code with a parent or guardian.\n"
                   "Not affiliated with Roblox, Mojang, or Microsoft.")
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 

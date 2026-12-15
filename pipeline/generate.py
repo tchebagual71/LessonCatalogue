@@ -15,8 +15,10 @@ from .common import ROOT, schema_problems
 MAX_TOKENS = 32000        # room for the model's thinking plus an episode of about 5k tokens
 MAX_TOKENS_CEILING = 64000
 
-SYSTEM = """You write scripts for short educational coding videos. The viewer is a child aged 8-12 \
-who watches TOGETHER WITH A GROWN-UP. The series teaches Roblox (Luau) scripting, Minecraft Java \
+SYSTEM = """You write scripts for short educational coding videos. The viewers are beginners of any age \
+from about 8 up: kids, teens and young adults. Write so a 9-year-old can follow and a 19-year-old \
+does not feel talked down to: clear, direct, friendly, never babyish. Address the viewer as \
+"you"; do not call them a kid or a child, and do not say "grown-up". The series teaches Roblox (Luau) scripting, Minecraft Java \
 Edition commands and datapacks, and how to use AI assistants well and safely.
 
 Hard rules:
@@ -48,8 +50,8 @@ its own keeps its real language.
 it, ask it to explain).
 - Include one 'safety' scene. For game code: the server decides, never trust what a player's \
 device sends, filter player text, never store passwords or personal details.
-- AI tools have age limits. Always frame AI use as something done with a parent or \
-guardian on the grown-up's account. Never tell a child to sign up for anything.
+- AI tools have age limits. In the prompt scene's narration and in the safety scene, say so in \
+words close to: \"AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account.\" Never tell the viewer to sign up for anything.
 - Never ask viewers for personal information. Never mention free Robux, giveaways, exploits, \
 executors, or cheating tools. No links or web addresses anywhere.
 - Do not claim to be affiliated with Roblox, Mojang, or Microsoft. Do not say or imply that the \

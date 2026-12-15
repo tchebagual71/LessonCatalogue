@@ -2,11 +2,11 @@
   "id": "safe-02",
   "track": "roblox-safety",
   "title": "The Walkie-Talkie Button: RemoteEvents (Roblox + AI)",
-  "description": "A screen button lives on the player's device, but only the server can change things for everyone. A kid and a grown-up build a RemoteEvent so the client asks and the server does, then catch a slip in what the AI helper wrote. Not affiliated with Roblox.",
+  "description": "A screen button lives on the player's device, but only the server can change things for everyone. You build a RemoteEvent so the client asks and the server does, then catch a slip in what the AI helper wrote. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "remote events",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "The Walkie-Talkie Button",
-      "narration": "Your screen button wants to change a brick for everyone. But a button lives on the client, and only the server can change things for everyone. They need a walkie-talkie. Grab a grown-up and open Roblox Studio."
+      "narration": "Your screen button wants to change a brick for everyone. But a button lives on the client, and only the server can change things for everyone. They need a walkie-talkie. Open Roblox Studio and let's build one."
     },
     {
       "type": "explain",
@@ -47,9 +47,9 @@
     },
     {
       "type": "prompt",
-      "heading": "Ask Sprocket, with your grown-up",
+      "heading": "Ask Sprocket",
       "code": "In Roblox Studio I have a RemoteEvent called ChangeColorEvent in ReplicatedStorage, a TextButton called ColorButton inside a ScreenGui, and an anchored part called ServerBrick in Workspace. I want a LocalScript in the button that asks the server to change the brick color, and a Script in ServerScriptService that does it. I will test by clicking the button and checking the Server view. Please write both scripts and explain what the first argument of OnServerEvent is.",
-      "narration": "With your grown-up, on the grown-up's account, type this to the AI helper. Name every object you have, say what you want, and say how you will test it. Ask it to explain the first argument."
+      "narration": "Type this to the AI helper. Name every object you have, say what you want, and say how you will test it. Ask it to explain the first argument. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -85,9 +85,9 @@
         "Asking the referee keeps a game fair",
         "The server gets the player from Roblox, not the client",
         "Check what a client sends before you use it",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Asking the referee instead of doing it yourself is what keeps a game fair. The server checks what a client sends before using it. And we use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "Asking the referee instead of doing it yourself is what keeps a game fair. The server checks what a client sends before using it. And if you are under an AI tool's age limit, use it with a parent or guardian."
     },
     {
       "type": "recap",

@@ -4,7 +4,9 @@
 
 This track is for **Java Edition**, not Bedrock Edition. Bedrock (phones, tablets, consoles, and the Windows "Bedrock" app) uses different commands and different add-on files. The lessons here will not work there.
 
-**On another version?** Type `/version` in chat. If it does not say 26.4, check three things with your grown-up before you copy code: the pack format number for your version, the folder names inside `data`, and the loot table field names (they changed in 26.3).
+**Who it is for:** beginners of any age, from about 8 up. Kids, teens and adults who play Minecraft Java Edition and want to bend it with commands and datapacks. Younger learners: work through this with a parent or guardian, for example for finding the world folder and editing files.
+
+**On another version?** Type `/version` in chat. If it does not say 26.4, check three things before you copy code: the pack format number for your version, the folder names inside `data`, and the loot table field names (they changed in 26.3).
 
 No Java programming here and no mods. Just commands, function files, and small JSON files.
 
@@ -12,7 +14,7 @@ No Java programming here and no mods. Just commands, function files, and small J
 
 - Minecraft Java Edition 26.4.
 - A world just for coding. Make a new world: Game Mode **Creative**, **Allow Commands: ON**. A Superflat world is best (lots of open space).
-- A plain text editor. Notepad on Windows works. TextEdit on Mac works if you choose Format > Make Plain Text. A code editor is nicer, and a grown-up can help set one up.
+- A plain text editor. Notepad on Windows works. TextEdit on Mac works if you choose Format > Make Plain Text. A code editor is nicer, if you want to set one up.
 - Turn on file extensions on your computer, so `hello.mcfunction` does not secretly become `hello.mcfunction.txt`.
 
 ## Where the datapacks folder is
@@ -30,7 +32,7 @@ Each world has its own `datapacks` folder.
 - Lesson mc-12 makes a second datapack called `coin_rush`.
 - In chat, commands start with `/`. Inside function files they do NOT.
 - Sprocket is our robot sidekick. Sprocket is friendly and fast, but not always right. Every lesson has a **Sprocket Slip** for you to catch.
-- Asking an AI helper is always done **together with a grown-up, on the grown-up's account**.
+- **AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account.**
 
 ---
 
@@ -72,7 +74,7 @@ A "super start" set of five commands: a hello message, a stack of cookies, a sky
 - The square brackets after `minecraft:stick` hold **item components**. They are extra facts about the item, like its name.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). I have a Creative world with commands on. I want one /give command that gives me a diamond sword named "Dragon Blade" in gold text. Please use the item component syntax with square brackets, not the old NBT curly-bracket syntax. I will test it by typing it in chat and reading the item name. Please explain each part of the command.
 
@@ -155,7 +157,7 @@ A pig party: summon pigs, make the near ones glow, make two random ones float, a
 - `@e` with no filters means EVERYTHING, so always add filters to `@e`.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). I have a Creative world with some cows and pigs near me. I want one command that gives the glowing effect to only the 3 cows closest to me, and only if they are within 15 blocks. Please use Java target selector arguments. I will test it by standing near the animals and counting how many glow. Please explain each selector argument.
 
@@ -250,7 +252,7 @@ datapacks/
 - `/reload` tells the game to read every datapack again. `/datapack list` shows which packs are on.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). I am making my first datapack in a folder called kidcode_pack. Please write the pack.mcmeta file for this exact version. I know newer versions use min_format and max_format, so please tell me which fields you are using and why. I will test it by typing /reload and then /datapack list. Please explain each line.
 
@@ -291,7 +293,7 @@ The correct version for 26.4:
 Putting a folder inside a folder by accident, like `datapacks/kidcode_pack/kidcode_pack/pack.mcmeta`. The `pack.mcmeta` file must sit directly inside `kidcode_pack`.
 
 ### Safety and kindness note
-Only add datapacks to your own worlds, and only packs you made or a grown-up checked.
+Only add datapacks to your own worlds, and only packs you made yourself or packs from someone you trust. Younger learners: have a parent or guardian check any pack you did not make.
 
 ### Challenge
 Change the description to your own pack slogan and make it show in the list. Hint: you need to save the file and do one command again.
@@ -353,7 +355,7 @@ effect give @s minecraft:speed 10 1
 - `@s` inside the function is whoever ran it. When you type `/function`, that is you.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). I have a working datapack called kidcode_pack with the namespace kidcode. I want a function called party that gives me 5 firework rockets and the night vision effect for 30 seconds. Please tell me the full path where the file goes, using the folder names for version 26.4. I will test it with /reload and /function kidcode:party. Please explain each line.
 
@@ -378,7 +380,7 @@ kidcode_pack/data/kidcode/function/party.mcfunction
 Leaving the `/` in front of a line in the function file. The game then refuses to load that function. Delete the slashes, save, and `/reload`.
 
 ### Safety and kindness note
-Read every line of a function before you run it, even one Sprocket wrote. You are the boss of your world.
+Read every line of a function before you run it, even one Sprocket wrote. It is your world, so you decide what runs in it.
 
 ### Challenge
 Add a line so the function also teleports you 10 blocks up. Hint: you did this in mc-01 with `~`.
@@ -471,7 +473,7 @@ xp add @a 1 points
 - `xp add @a 1 points` gives 1 XP point. At 20 times a second, that is 20 points every second.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want one function to run once when the pack loads and one function to run every tick. Please give me the full paths of the two tag files and their JSON, using the folder names for version 26.4. I will test with /reload and watch chat and my XP bar. Please explain why the tag files go where they go.
 
@@ -579,7 +581,7 @@ tellraw @s {text:"Ka-ching! +1 coin",color:"gold"}
 - The objective is made in `load`, so it exists before any other function uses it. If it already exists, that line just does nothing.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has a scoreboard objective called coins (type dummy), created in my load function. I want a command that says "You are rich!" only when my coins score is 10 or more. I will test it by setting my score to 9 and then to 10. Please use current Java syntax and explain each part.
 
@@ -684,7 +686,7 @@ execute as @a at @s if block ~ ~-1 ~ minecraft:gold_block run effect give @s min
 - `as` changes WHO. `at` changes WHERE. They are different, so we often use both.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has a tick function at data/kidcode/function/tick.mcfunction. I want one line for that file: any player standing on a minecraft:emerald_block gets the speed effect for 2 seconds. Please use the modern Java /execute syntax with as, at, if block, and run. I will test by placing an emerald block and walking onto it. Please explain each part of the line.
 
@@ -789,7 +791,7 @@ datapacks/
 - JSON is picky. Every quote, comma, and bracket has to be right or the file will not load.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a shaped crafting recipe: a plus shape made of 5 cobblestone gives 1 iron ingot. Please give me the full file path and the JSON, using the recipe format for version 26.4 (plain item ID strings in the key, and "id" in the result). I will test with /reload and a crafting table. Please explain pattern, key, and result.
 
@@ -953,7 +955,7 @@ datapacks/
 - `uniform` with `min` and `max` means "any whole number from min to max, all equally likely".
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a loot table called pet_snacks that gives 1 roll: usually 1 to 4 carrots, sometimes 1 golden carrot. Loot table JSON changed in version 26.3, so please use the 26.3 and later names ("modifier" on entries, "type" inside each modifier, and a "type" on the count). Give me the full file path too. I will test with /reload and /loot give @s loot kidcode:pet_snacks about 10 times. Please explain weight and rolls.
 
@@ -1100,7 +1102,7 @@ tellraw @s {text:"Cookie power!",color:"gold"}
 - This advancement has no `display` part, so there is no pop-up. It is a secret helper.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a hidden advancement (no display) that runs a function every time a player eats a golden carrot. The function should give night vision for 30 seconds. It must work every time, not just the first time. Please give full file paths for version 26.4. I will test by eating 3 golden carrots in a row. Please explain how it repeats.
 
@@ -1243,7 +1245,7 @@ scoreboard players set @s cooldown 100
 - All three objectives are made in `load`, before tick ever uses them.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has load and tick functions in the kidcode namespace. I want to detect a right-click with a carrot on a stick using a scoreboard objective, and add an 8 second cooldown using a second scoreboard objective that counts down each tick. Please use the current Java criterion name for "used carrot on a stick" and tell me how many ticks 8 seconds is. I will test by clicking twice fast, then waiting 8 seconds. Please explain each line.
 
@@ -1273,7 +1275,7 @@ scoreboard objectives add wand_use minecraft.used:minecraft.carrot_on_a_stick
 Setting the cooldown to `5` and thinking it means 5 seconds. Scores count ticks, so 5 is only a quarter of a second. Seconds times 20 gives ticks: 5 x 20 = 100.
 
 ### Safety and kindness note
-Do not zap other players into the air without asking. Powers are for fun, not for bugging people.
+Do not zap other players into the air without asking. Powers are for fun, not for annoying people.
 
 ### Challenge
 Run the `hello` function from mc-04 five seconds after the zap, with no scoreboard at all. Hint: look up the `schedule function` command. It understands times like `5s`.
@@ -1448,7 +1450,7 @@ tag @a remove cr_player
 - `stop` runs when `#time` hits 0. It sets `#running` to 0, removes leftover coins, and tells you your score.
 
 ### Ask Sprocket
-Type this with your grown-up, on their account:
+AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). I built a datapack called coin_rush with namespace coinrush. It has a scoreboard objective cr_game (dummy) and a fake player called #spot. In my spawn_coin function I want to put a random whole number from 1 to 6 into #spot on cr_game. Please use Java commands only. I will test by running the function many times and checking the score with /scoreboard players get #spot cr_game. Please explain how the random number gets into the score.
 

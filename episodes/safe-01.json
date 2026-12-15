@@ -2,11 +2,11 @@
   "id": "safe-01",
   "track": "roblox-safety",
   "title": "Two Computers, One Game: Server and Client (Roblox + AI)",
-  "description": "A Roblox game runs on two kinds of computers: the server, which is the referee, and each player's own device, the client. A kid and a grown-up build two bricks to see the difference, and catch a slip in what the AI helper wrote. Not affiliated with Roblox.",
+  "description": "A Roblox game runs on two kinds of computers: the server, which is the referee, and each player's own device, the client. You build two bricks to see the difference, and catch a slip in what the AI helper wrote. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "server and client",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Two Computers, One Game",
-      "narration": "Sprocket paints a brick bright green. But your friend's screen shows a plain grey brick. Who is right? Both. Grab a grown-up, open Roblox Studio, and let's find out why."
+      "narration": "Sprocket paints a brick bright green. But your friend's screen shows a plain grey brick. Who is right? Both. Open Roblox Studio and let's find out why."
     },
     {
       "type": "explain",
@@ -58,9 +58,9 @@
     },
     {
       "type": "prompt",
-      "heading": "Ask Sprocket, with your grown-up",
+      "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio with Luau. I have two anchored parts in Workspace called ServerBrick and ClientBrick. I want a Script in ServerScriptService that changes ServerBrick to a random color every 2 seconds, and a LocalScript in StarterPlayerScripts that makes ClientBrick green and bigger. I will test by pressing Test and switching between Client view and Server view. Please write both scripts and explain which computer each one runs on.",
-      "narration": "With your grown-up, on the grown-up's account, type this to the AI helper. Say what you have, what you want, and how you will test it. Ask it to explain which computer each script runs on."
+      "narration": "Type this to the AI helper. Say what you have, what you want, and how you will test it. Ask it to explain which computer each script runs on. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -98,9 +98,9 @@
         "The server is the referee, so it keeps the game fair",
         "A LocalScript only changes one player's screen",
         "We only defend our own game",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Knowing who is the referee is how you keep your game fair for every player. We only defend our own game. And we use AI helpers together with a grown-up, on the grown-up's account."
+      "narration": "Knowing who is the referee is how you keep your game fair for every player. We only defend our own game. And if you are under an AI tool's age limit, use it with a parent or guardian."
     },
     {
       "type": "recap",

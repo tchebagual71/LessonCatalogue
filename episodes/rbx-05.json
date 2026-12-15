@@ -2,11 +2,11 @@
   "id": "rbx-05",
   "track": "roblox",
   "title": "Touch and Go: The Touched Event in Roblox Studio",
-  "description": "Step on a brick and it turns green and prints the name of whatever touched it. A kid and a grown-up learn how to connect a function to an event, ask an AI helper for one more change, and catch the mistake it makes. Not affiliated with Roblox.",
+  "description": "Step on a brick and it turns green and prints the name of whatever touched it. You learn how to connect a function to an event, ask an AI helper for one more change, and catch the mistake it makes. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "events",
     "touched event",
     "learn to code with ai",
@@ -16,7 +16,7 @@
     {
       "type": "title",
       "heading": "Touch and Go",
-      "narration": "So far our scripts only run at the start. Now the game will listen for something to happen. Step on the brick and see who gets caught. Grab a grown-up and let's build it."
+      "narration": "So far our scripts only run at the start. Now the game will listen for something to happen. Step on the brick and see who gets caught. Open Roblox Studio and let's build it."
     },
     {
       "type": "explain",
@@ -63,7 +63,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have an anchored Part named TouchBrick with a Script inside it. The script connects a function called onTouch to the Touched event. I want the brick to also become half see-through when touched. I will test it by pressing Play and walking onto the brick. Please show the code and explain how Connect works.",
-      "narration": "Now let's ask Sprocket, our robot AI sidekick. With your grown-up, on their account, type this. It says what we have, what we want, and how we will test it. It also asks Sprocket to explain how Connect works."
+      "narration": "Now let's ask Sprocket, our robot AI sidekick. This prompt says what we have, what we want, and how we will test it, and it asks Sprocket to explain how Connect works. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "code",
@@ -99,9 +99,9 @@
         "A touch brick that surprises players is fun",
         "One that traps them is not",
         "Build games you would enjoy playing",
-        "Ask an AI helper only with a grown-up, on their account"
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "A touch brick that surprises players is fun. One that traps them is not. Build games you would enjoy playing. And asking an AI helper is something you do together with a grown-up, on the grown-up's account."
+      "narration": "A touch brick that surprises players is fun. One that traps them is not. Build games you would enjoy playing. One more thing. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "recap",

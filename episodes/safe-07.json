@@ -2,11 +2,11 @@
   "id": "safe-07",
   "track": "roblox-safety",
   "title": "Save My Coins! Data Stores and pcall (Roblox + AI)",
-  "description": "Coins that vanish when you leave are no fun. In this lesson a kid and a grown-up use DataStoreService to load coins when a player joins and save them when the player leaves, with pcall around every call so a failure never wipes good data. Not affiliated with Roblox.",
+  "description": "Coins that vanish when you leave are no fun. In this lesson you use DataStoreService to load coins when a player joins and save them when the player leaves, with pcall around every call so a failure never wipes good data. Not affiliated with Roblox.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "game safety",
     "datastore",
@@ -17,7 +17,7 @@
     {
       "type": "title",
       "heading": "Save My Coins!",
-      "narration": "You collect fifty coins. You leave. You come back. Zero coins! Sprocket forgot to write anything in the notebook. Grab a grown-up, open Roblox Studio, and let's save those coins."
+      "narration": "You collect fifty coins. You leave. You come back. Zero coins! Sprocket forgot to write anything in the notebook. Open Roblox Studio and let's save those coins."
     },
     {
       "type": "explain",
@@ -26,9 +26,9 @@
         "DataStoreService is the game's notebook in the cloud",
         "Reading and writing it can fail",
         "pcall means: try this, and tell me if it worked",
-        "Grown-up steps: publish, turn on Studio API access"
+        "Account steps: publish, turn on Studio API access"
       ],
-      "narration": "Data Store Service is the game's notebook in the cloud. Reading and writing travel over the internet, so they can fail. We wrap each try in p call. First, your grown-up publishes the place and turns on Studio access to A P I services. The written lesson lists every setup step."
+      "narration": "Data Store Service is the game's notebook in the cloud. Reading and writing travel over the internet, so they can fail. We wrap each try in p call. First, publish the place and turn on Studio access to A P I services. The written lesson lists every setup step."
     },
     {
       "type": "code",
@@ -74,7 +74,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "In Roblox Studio I want to save one number, a player's Coins from leaderstats, with DataStoreService. Load with GetAsync when the player joins and save with SetAsync when they leave, using the player's UserId in the key. Wrap every data store call in pcall, do not save if loading failed, and use BindToClose so saving finishes when the server closes. I will test by earning coins, pressing Stop, and pressing Test again. Please write the server code and explain why data store calls can fail.",
-      "narration": "With your grown-up, on the grown-up's account, type this to the AI. It asks for p call around every data store call, and for no saving if loading failed. It also asks why data store calls can fail."
+      "narration": "Type this to the AI helper. It asks for p call around every data store call, and for no saving if loading failed. It also asks why data store calls can fail. AI tools have age limits, so if you are under the limit, use one with a parent or guardian, on their account."
     },
     {
       "type": "explain",
@@ -93,10 +93,10 @@
       "bullets": [
         "Only server Scripts can use data stores",
         "Never save over good data with bad data",
-        "Publishing is a grown-up step, on their account",
-        "Use AI with a grown-up, on the grown-up's account"
+        "Younger learners: publish with a parent or guardian",
+        "Under the AI tool's age limit? Use it with a parent or guardian"
       ],
-      "narration": "Players trust you with their progress, so save carefully and never wipe it by accident. Only server scripts can use data stores. Publishing and the Studio setting are grown-up steps."
+      "narration": "Players trust you with their progress, so save carefully and never wipe it by accident. Only server scripts can use data stores. Younger learners, do the publishing steps with a parent or guardian."
     },
     {
       "type": "recap",

@@ -43,14 +43,19 @@ max_code_lines_per_scene: 22
 video:
   width: 1920
   height: 1080
+  fps: 30
+  shorts: false                        # true = also make short.mp4, a vertical 1080x1920 teaser under 60 s
+  end_card: true                       # closing "Great job!" card with Sprocket
+  fade_seconds: 0.2                    # gentle fade between scenes; 0 = hard cuts
+  strict_layout: true                  # refuse to render when text would be clipped or too small to read
 
 tts:
-  engine: none                         # none (captions only, silent) | piper (free local voice)
+  engine: auto                         # auto (piper if installed, else espeak, else silent + warning) | piper | espeak | none
   require_voice: false                 # true = stop with an error rather than make a silent video
   piper_model: voices/en_US-libritts-high.onnx   # install with: bash tools/install_voice.sh
-  piper_speaker: 0                     # this voice has 904 speakers (0-903); try: python -m pipeline.tts "Hello" out.wav --speaker 12
-  rate: 0.92                           # 1.0 = the voice's normal speed; lower is slower (kids follow along)
-  sentence_pause: 0.35                 # seconds of quiet between sentences
+  piper_speaker: 22                    # this voice has 904 speakers (0-903); try: python -m pipeline.tts "Hello" out.wav --speaker 325
+  rate: 0.85                           # 1.0 = the voice's normal speed; lower is slower (kids follow along)
+  sentence_pause: 0.4                  # seconds of quiet between sentences
   lead_silence: 0.25                   # seconds of quiet before the first word of a scene
   loudness_lufs: -16                   # every scene is levelled to this loudness
   cache: true                          # reuse finished audio from build/tts-cache/ when text and settings match

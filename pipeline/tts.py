@@ -33,11 +33,11 @@ DEFAULTS = {
     "engine": "auto",
     "require_voice": False,            # true: fail instead of rendering a silent video
     "piper_model": "voices/en_US-libritts-high.onnx",
-    "piper_speaker": 0,                # only used by voices with more than one speaker
+    "piper_speaker": 22,               # only used by voices with more than one speaker
     "espeak_voice": "en-us",
     "espeak_wpm": 165,                 # espeak words per minute at rate 1.0
-    "rate": 0.92,                      # 1.0 = the voice's normal speed; lower is slower
-    "sentence_pause": 0.35,            # seconds of quiet between sentences
+    "rate": 0.85,                      # 1.0 = the voice's normal speed; lower is slower
+    "sentence_pause": 0.4,             # seconds of quiet between sentences
     "lead_silence": 0.25,              # seconds of quiet before the first word
     "tail_silence": 0.15,
     "loudness_lufs": -16.0,            # target loudness; null turns levelling off
@@ -275,6 +275,9 @@ def _synth_piper(parts, tts):
     model = model_path(tts)
     key = (str(model), model.stat().st_mtime_ns)
     if key not in _voices:
+        import logging
+        for name in ("piper_tts", "piper"):     # older voices log a harmless "Missing phoneme" line per word
+            logging.getLogger(name).setLevel(logging.ERROR)
         _voices[key] = mod.PiperVoice.load(str(model))
     voice = _voices[key]
     kwargs = {"length_scale": float(getattr(voice.config, "length_scale", None) or 1.0) / float(tts["rate"])}

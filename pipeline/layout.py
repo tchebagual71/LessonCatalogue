@@ -28,6 +28,7 @@ SIZES = {"title": (96, 56), "heading": (60, 40), "bullet": (48, 34), "prompt": (
          "code": (36, 22), "caption": (40, 32), "where": (28, 22)}
 # a heading gives up size only while the body under it is smaller than this
 COMFORT = {"bullet": 42, "prompt": 36, "code": 27}
+WRAP_BELOW = 30                 # code that would be smaller than this wraps its long lines instead
 TAGS = {"safety": "SAFETY CHECK", "prompt": "ASK THE AI", "recap": "RECAP"}
 CAPTION_WORDS, CAPTION_CHARS = 13, 84
 PROMPT_HEADER = "You type this to the AI:"
@@ -84,19 +85,44 @@ def wrap(text, fnt, width):
     return lines
 
 
+def words_fit(text, fnt, width):
+    """True when no single word is wider than the line (so wrap() will not have to split one)."""
+    return all(fnt.getlength(w) <= width for w in text.split())
+
+
+def _greedy(words, max_words, max_chars):
+    chunks, cur = [], []
+    for word in words:
+        if cur and (len(cur) >= max_words or len(" ".join(cur + [word])) > max_chars):
+            chunks.append(cur)
+            cur = []
+        cur.append(word)
+    return chunks + ([cur] if cur else [])
+
+
 def caption_chunks(narration, max_words=CAPTION_WORDS, max_chars=CAPTION_CHARS):
-    """Split narration into caption chunks of at most two 42-character lines, at sentence ends where possible."""
-    chunks = []
+    """Split narration into caption chunks of at most two 42-character lines.
+
+    Breaks at sentence ends; a long sentence is cut into even pieces so no caption is one orphan word.
+    """
+    out = []
     for sentence in re.split(r"(?<=[.!?])\s+", narration.strip()):
-        cur = []
-        for word in sentence.split():
-            if cur and (len(cur) >= max_words or len(" ".join(cur + [word])) > max_chars):
-                chunks.append(" ".join(cur))
-                cur = []
-            cur.append(word)
-        if cur:
-            chunks.append(" ".join(cur))
-    return chunks
+        words = sentence.split()
+        chunks = _greedy(words, max_words, max_chars)
+        if len(chunks) > 1:
+            n, total = len(chunks), len(sentence)
+            even, cur, seen = [], [], 0
+            for word in words:
+                cur.append(word)
+                seen += len(word) + 1
+                if len(even) < n - 1 and seen >= total * (len(even) + 1) / n:
+                    even.append(cur)
+                    cur = []
+            even += [cur] if cur else []
+            if all(len(c) <= max_words and len(" ".join(c)) <= max_chars for c in even):
+                chunks = even
+        out += [" ".join(c) for c in chunks]
+    return out
 
 
 def missing_glyphs(text, kind="regular"):
@@ -194,24 +220,63 @@ def _prompt(scene, G, top, size):
                                     "body_top": body_top, "bottom": bottom, "items": len(lines)}
 
 
-def _code(scene, G, top, size):
+def code_rows(lines, max_cols):
+    """Screen rows for code: [(line index, from, to, indent, is first row)]. Long lines continue on the next row."""
+    rows, max_cols = [], max(8, max_cols)
+    for n, line in enumerate(lines):
+        start, ind, first = 0, 0, True
+        while True:
+            rest, room = line[start:], max_cols - ind
+            if len(rest) <= room:
+                rows.append((n, start, len(line), ind, first))
+                break
+            cut = rest.rfind(" ", 1, room + 1)
+            if cut <= len(rest) - len(rest.lstrip()):       # no space to break at (or only the indent)
+                cut = room
+            rows.append((n, start, start + cut, ind, first))
+            start += cut
+            while start < len(line) and line[start] == " ":
+                start += 1
+            if first:
+                ind, first = min(len(line) - len(line.lstrip()) + 4, max_cols // 2), False
+            if start >= len(line):
+                break
+    return rows
+
+
+def _code(scene, G, top, size, soft_wrap=False):
     p = G.p
     lines = (scene.get("code") or "").replace("\t", "    ").split("\n")
     fnt = font("mono", p(size))
     cw, lh, pad = fnt.getlength("M"), max(1, p(size * 1.28)), p(34)
     body_top = top + p(60)
-    cols = max(len(l) for l in lines) + 4          # 4 = line number gutter
-    max_cols, max_rows = int((G.x1 - G.x0 - 2 * pad) // cw), int((G.body_bottom - p(14) - body_top) // lh)
-    bottom = body_top + len(lines) * lh + p(14)
-    return cols <= max_cols and len(lines) <= max_rows, {
-        "size": size, "lines": lines, "lh": lh, "cw": cw, "pad": pad, "top": top, "body_top": body_top,
-        "bottom": bottom, "items": len(lines), "max_cols": max_cols - 4, "max_rows": max_rows}
+    max_cols = int((G.x1 - G.x0 - 2 * pad) // cw) - 4          # 4 = line number gutter
+    max_rows = int((G.body_bottom - p(14) - body_top) // lh)
+    rows = code_rows(lines, max_cols) if soft_wrap else [(n, 0, len(l), 0, True) for n, l in enumerate(lines)]
+    bottom = body_top + len(rows) * lh + p(14)
+    fits = len(rows) <= max_rows and (soft_wrap or max(len(l) for l in lines) <= max_cols)
+    return fits, {"size": size, "lines": lines, "rows": rows, "lh": lh, "cw": cw, "pad": pad, "top": top,
+                  "body_top": body_top, "bottom": bottom, "items": len(lines), "max_rows": max_rows}
 
 
-_BODY = {"bullet": _bullets, "prompt": _prompt, "code": _code}
+def _fit_code(scene, G, top):
+    """Biggest code font that fits. Long lines wrap onto a second row rather than shrink everything."""
+    hi, lo = SIZES["code"]
+    plain = next(((s, pl) for s in range(hi, lo - 1, -1) for ok, pl in [_code(scene, G, top, s)] if ok), None)
+    if plain and plain[0] >= WRAP_BELOW:
+        return plain
+    wrapped = next(((s, pl) for s in range(WRAP_BELOW, lo - 1, -1) for ok, pl in [_code(scene, G, top, s, True)] if ok), None)
+    if wrapped and (not plain or wrapped[0] > plain[0] + 1):
+        return wrapped
+    return plain or (0, _code(scene, G, top, lo, True)[1])
+
+
+_BODY = {"bullet": _bullets, "prompt": _prompt}
 
 
 def _fit_body(kind, scene, G, top):
+    if kind == "code":
+        return _fit_code(scene, G, top)
     hi, lo = SIZES[kind]
     for size in range(hi, lo - 1, -1):
         ok, plan = _BODY[kind](scene, G, top, size)
@@ -235,7 +300,7 @@ def _plan_title(ep, scene, G):
     for size in range(hi, lo - 1, -4):
         lines = wrap(text, font("bold", p(size)), tw)
         block = len(lines) * p(size * 1.2) + extra
-        if block <= bottom - top:
+        if block <= bottom - top and (size == lo or words_fit(text, font("bold", p(size)), tw)):
             break
     problems = []
     if block > bottom - top:
@@ -272,10 +337,10 @@ def plan_scene(ep, scene, G):
     if not bsize:
         small = SIZES[body][1]
         if body == "code":
-            n, widest = len(bplan["lines"]), max(len(l) for l in bplan["lines"])
-            why = [f"{n} lines (room for {bplan['max_rows']})"] if n > bplan["max_rows"] else []
-            why += [f"longest line is {widest} characters (room for {bplan['max_cols']})"] if widest > bplan["max_cols"] else []
-            problems.append(f"code would need a font under {small}px: " + " and ".join(why) + "; split the scene or shorten lines")
+            n, rows = len(bplan["lines"]), len(bplan["rows"])
+            wrapped = f" ({rows} rows once long lines wrap)" if rows > n else ""
+            problems.append(f"code would need a font under {small}px: {n} lines{wrapped}, room for {bplan['max_rows']} rows; "
+                            "split the scene or shorten it")
         elif body == "prompt":
             room = max(0, (G.body_bottom - bplan["body_top"] - G.p(22)) // bplan["lh"])
             problems.append(f"prompt wraps to {len(bplan['lines'])} lines at the smallest size ({small}px), "

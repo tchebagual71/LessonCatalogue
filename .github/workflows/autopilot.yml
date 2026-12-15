@@ -1,0 +1,118 @@
+# The unattended loop: script -> machine checks -> AI review -> render -> approve gate -> upload.
+# Needs repository secrets ANTHROPIC_API_KEY, YOUTUBE_TOKEN_JSON and YOUTUBE_CLIENT_SECRET_JSON
+# (Settings > Secrets and variables > Actions). With none of them set it still checks and
+# renders the scripts already in episodes/ and holds them for a person.
+name: Autopilot
+
+on:
+  schedule:
+    - cron: "23 14 * * 1,3,5"        # Mon/Wed/Fri 14:23 UTC
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Topics to work on (blank = autopilot.count in config.yaml)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Script, check and render only: approve, upload and commit nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write                    # to commit topics.yaml, episodes/ and the review/ records back
+
+concurrency:
+  group: autopilot
+  cancel-in-progress: false
+
+jobs:
+  autopilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg, fonts and Python packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-dejavu-core unzip
+          python -m pip install -q -r requirements.txt
+
+      - name: Install the Luau compiler (syntax check for Roblox code)
+        run: |
+          if [ -f tools/install_luau.sh ]; then
+            bash tools/install_luau.sh || echo "::warning::luau-compile could not be installed; Luau syntax will be reported as unchecked"
+          fi
+
+      - name: Voice model cache
+        uses: actions/cache@v4
+        with:
+          path: voices
+          key: voices-${{ hashFiles('tools/install_voice.sh', 'config.yaml') }}
+
+      - name: Install the narration voice (only when config.yaml asks for one)
+        run: |
+          engine="$(python -c "import yaml; print((yaml.safe_load(open('config.yaml')).get('tts') or {}).get('engine', 'none'))")"
+          if [ "$engine" != "none" ] && [ -f tools/install_voice.sh ]; then
+            bash tools/install_voice.sh || echo "::warning::voice install failed; see the tts settings in config.yaml"
+          fi
+
+      - name: Run autopilot
+        id: run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_CLIENT_SECRET_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRET_JSON }}
+          COUNT: ${{ inputs.count }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [[ "$COUNT" =~ ^[0-9]+$ ]]; then args+=(--count "$COUNT"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          set +e
+          python run.py autopilot "${args[@]}"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      # The videos are not committed; they travel as an artifact for the person who reviews them.
+      - name: Keep the videos that need a person
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: needs-review-${{ github.run_id }}
+          path: |
+            review/pending/
+            review/needs_fix/
+            review/runs/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # State the next run needs: done flags, scripts, and the small JSON records of each stage
+      # (never video, audio, images or secrets). -f because .gitignore hides the review folders.
+      - name: Commit pipeline state
+        if: always() && inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- topics.yaml episodes review
+          git add -- topics.yaml episodes
+          find review -type f \( -name '*.json' -o -name 'upload_log.jsonl' \) -print0 | xargs -0 -r git add -f --
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -q -m "autopilot: pipeline state after run ${GITHUB_RUN_ID}"
+          git pull -q --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Fail the run when something needs a person
+        if: steps.run.outputs.code != '0'
+        env:
+          CODE: ${{ steps.run.outputs.code }}
+        run: |
+          echo "Autopilot finished with exit code ${CODE:-unknown}: see the summary above for what needs a human."
+          exit 1

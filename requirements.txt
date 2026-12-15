@@ -1,4 +1,4 @@
-anthropic
+anthropic>=2.21
 pyyaml
 pillow
 google-api-python-client

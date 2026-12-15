@@ -52,6 +52,8 @@ def cmd_render(args, cfg):
     files = sorted(C.EPISODES.glob("*.json")) if args.all else [Path(args.file)] if args.file else []
     if not files:
         sys.exit("Nothing to render. Give a FILE or --all.")
+    if not args.all and not files[0].is_file():
+        sys.exit(f"No such file: {files[0]}")
     results = []
     if args.jobs > 1 and len(files) > 1:
         with ProcessPoolExecutor(max_workers=args.jobs) as pool:

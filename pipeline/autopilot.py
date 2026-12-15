@@ -10,8 +10,8 @@ Honesty rule: nothing here plays a lesson in Roblox Studio or Minecraft. An
 episode the gate lets through "passed the machine checks", and that is all the
 gate file and the run summary ever say about it.
 """
+import copy
 import inspect
-import json
 import os
 import re
 import shutil
@@ -67,7 +67,7 @@ def check(ep, cfg):
     errors, warnings, unchecked, layout = [], [], [], []
     try:
         from . import verify as V
-        got = V.verify(ep, cfg) or {}
+        got = V.verify(copy.deepcopy(ep), cfg) or {}
         errors += [str(x) for x in got.get("errors", [])]
         warnings += [str(x) for x in got.get("warnings", [])]
         if "unchecked" in got:
@@ -82,7 +82,7 @@ def check(ep, cfg):
         if layout_problems is None:
             unchecked.append("layout not checked: this renderer has no layout_problems()")
         else:
-            layout += [str(x) for x in layout_problems(ep, cfg) or []]
+            layout += [str(x) for x in layout_problems(copy.deepcopy(ep), cfg) or []]
     except (Exception, SystemExit) as err:  # noqa: BLE001
         unchecked.append(f"layout not checked: {_why(err)}")
     return {"errors": errors, "warnings": warnings, "unchecked": unchecked, "layout": layout}
@@ -219,18 +219,19 @@ def render_into(folder, ep, cfg, report=None):
 
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    for stale in ("episode.json", "gate.json"):  # episode.json is written last: it marks a finished render
-        (folder / stale).unlink(missing_ok=True)
+    if C.read_json(folder / "episode.json") != ep:
+        (folder / "gate.json").unlink(missing_ok=True)  # a decision about an older script
+    (folder / "episode.json").unlink(missing_ok=True)   # written last: it marks a finished render
     notes = []
     try:
-        video, seconds = R.render(ep, cfg, folder)
+        video, seconds = R.render(copy.deepcopy(ep), cfg, folder)  # a copy: the saved script must stay as written
     except (Exception, SystemExit) as err:  # noqa: BLE001
         raise RuntimeError(f"render failed: {_why(err)}") from err
     if not (folder / "video.mp4").is_file() and video and Path(video).is_file():
         shutil.copyfile(video, folder / "video.mp4")
     if (cfg.get("video") or {}).get("shorts") and hasattr(R, "render_short"):
         try:
-            R.render_short(ep, cfg, folder)
+            R.render_short(copy.deepcopy(ep), cfg, folder)
         except (Exception, SystemExit) as err:  # noqa: BLE001
             notes.append(f"Shorts cut not made: {_why(err)}")
     if report is not None:

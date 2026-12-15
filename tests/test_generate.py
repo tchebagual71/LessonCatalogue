@@ -40,7 +40,7 @@ class FakeClient:
         item = self.replies.pop(0)
         if isinstance(item, Exception):
             raise item
-        return SimpleNamespace(__enter__=None, get_final_message=lambda: item) if False else _Stream(item)
+        return _Stream(item)
 
 
 class _Stream:

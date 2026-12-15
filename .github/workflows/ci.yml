@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg, fonts and Python packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-dejavu-core unzip
+          python -m pip install -q -r requirements.txt pytest
+
+      - name: Install the Luau compiler
+        run: |
+          if [ -f tools/install_luau.sh ]; then
+            bash tools/install_luau.sh || echo "::warning::luau-compile could not be installed; Luau syntax will be reported as unchecked"
+          fi
+
+      - name: Tests
+        run: python -m pytest tests -q
+
+      - name: Check every episode script
+        run: python run.py verify --all

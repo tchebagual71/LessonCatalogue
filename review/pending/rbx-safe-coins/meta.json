@@ -1,0 +1,23 @@
+{
+  "id": "rbx-safe-coins",
+  "title": "Stop Coin Cheaters: Never Trust the Client (Roblox + AI)",
+  "track": "roblox-safety",
+  "duration": 98.133,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "has_audio": true,
+  "scenes": 8,
+  "end_card": true,
+  "captions": 33,
+  "chapters": 7,
+  "chapters_text": "0:00 Two computers are in every Roblox game\n0:23 The unsafe version\n0:33 Ask for help the smart way\n0:45 The safe version\n0:58 Check what the AI wrote\n1:11 The server decides\n1:22 What we learned",
+  "layout_problems": [],
+  "files": {
+    "video": "video.mp4",
+    "captions": "captions.srt",
+    "thumbnail": "thumbnail.jpg",
+    "chapters": "chapters.json",
+    "short": null
+  }
+}

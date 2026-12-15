@@ -7,7 +7,7 @@ review/**/*.mp4
 review/**/*.png
 review/**/*.srt
 *.log
-review/pending/*/
-review/needs_fix/*/
 tools/bin/
 .pytest_cache/
+review/**/*.jpg
+review/**/*.wav

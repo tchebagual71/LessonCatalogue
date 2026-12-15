@@ -1,0 +1,10 @@
+{
+  "errors": [],
+  "warnings": [
+    "no catalogue lesson '## rbx-safe-coins: ...'; the code was not compared with a vetted lesson"
+  ],
+  "unchecked": [
+    "lesson fidelity (no catalogue lesson for 'rbx-safe-coins')"
+  ],
+  "layout": []
+}

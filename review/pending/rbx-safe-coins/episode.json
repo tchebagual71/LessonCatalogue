@@ -1,0 +1,86 @@
+{
+  "id": "rbx-safe-coins",
+  "track": "roblox-safety",
+  "title": "Stop Coin Cheaters: Never Trust the Client (Roblox + AI)",
+  "description": "A coin button that lets the player's device choose the amount is easy to cheat. In this lesson a kid and a grown-up ask an AI for help, read what it wrote, and fix the script so the server decides. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "remote events"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Stop Coin Cheaters: Never Trust the Client",
+      "narration": "Today we fix a coin button that cheaters love. Grab a grown-up, open Roblox Studio, and let's build it together."
+    },
+    {
+      "type": "explain",
+      "heading": "Two computers are in every Roblox game",
+      "bullets": [
+        "The client is the player's own device",
+        "The server is Roblox's computer that runs the game for everyone",
+        "A player can change what their own device sends",
+        "So the server must make the important decisions"
+      ],
+      "narration": "Every Roblox game has two sides. The client is the player's own device. The server runs the game for everyone. A player can change what their device sends, so the server has to make the important choices."
+    },
+    {
+      "type": "code",
+      "heading": "The unsafe version",
+      "language": "luau",
+      "where": "Script in ServerScriptService (do not use this one)",
+      "code": "local ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal giveCoin = ReplicatedStorage:WaitForChild(\"GiveCoin\")\n\n-- The player's device sends the amount. Uh oh.\ngiveCoin.OnServerEvent:Connect(function(player, amount)\n\tlocal coins = player.leaderstats.Coins\n\tcoins.Value += amount\nend)",
+      "narration": "Here is the unsafe version. Look at line five. The amount comes from the player's device. A cheater can send one million, and the server just adds it."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask for help the smart way",
+      "code": "I have a Roblox server Script that gives coins when a RemoteEvent called GiveCoin fires. Right now the client sends the amount. Rewrite it so the server decides the amount, and add a one second cooldown per player. Explain each line in simple words.",
+      "narration": "With your grown-up, ask the AI for help. Say what you have, what is wrong, and what you want. Always ask it to explain each line, so you learn instead of just copying."
+    },
+    {
+      "type": "code",
+      "heading": "The safe version",
+      "language": "luau",
+      "where": "Script in ServerScriptService",
+      "code": "local Players = game:GetService(\"Players\")\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal giveCoin = ReplicatedStorage:WaitForChild(\"GiveCoin\")\n\nlocal COOLDOWN = 1\nlocal lastClaim = {}\n\ngiveCoin.OnServerEvent:Connect(function(player)\n\tlocal now = os.clock()\n\tlocal last = lastClaim[player] or 0\n\tif now - last < COOLDOWN then\n\t\treturn -- too fast, ignore it\n\tend\n\tlastClaim[player] = now\n\n\tlocal coins = player.leaderstats.Coins\n\tcoins.Value += 1 -- the server picks the amount\nend)\n\nPlayers.PlayerRemoving:Connect(function(player)\n\tlastClaim[player] = nil\nend)",
+      "narration": "Here is the safe version. The server ignores any amount the player sends and always adds one. It also remembers the last time each player claimed, and says no if they ask again too fast."
+    },
+    {
+      "type": "explain",
+      "heading": "Check what the AI wrote",
+      "bullets": [
+        "Read every line out loud. Can you say what it does?",
+        "Test it: press Play and click the button fast",
+        "Ask the AI: what could still go wrong?",
+        "This script needs a leaderstats folder with a Coins value"
+      ],
+      "narration": "AI can make mistakes, so we check its work. Read each line out loud. Press Play and click the button as fast as you can. Then ask the AI what could still go wrong."
+    },
+    {
+      "type": "safety",
+      "heading": "The server decides",
+      "bullets": [
+        "Never let the player's device choose coins, damage, or prices",
+        "Check every request on the server before you act on it",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Here is the rule to remember. The server decides. Never let a player's device choose coins, damage, or prices. And use AI tools together with a grown-up."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "Client is the player's device, server is in charge",
+        "Do not accept amounts from the client",
+        "Add a cooldown so nobody can spam",
+        "Read, test, and question AI code"
+      ],
+      "narration": "Great work. You learned the difference between client and server, fixed a cheat, and added a cooldown. Next time, we make a part change color when you touch it."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "mc-10",
+  "track": "minecraft",
+  "title": "Cookie Power: Advancements as Triggers (Minecraft Java 26.4)",
+  "description": "Make a hidden advancement in a Minecraft Java Edition 26.4 datapack (pack format 129) that gives a speed boost every time you eat a cookie. Learn how an advancement can run a function, then catch Sprocket the robot forgetting the line that makes it work more than once. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "datapack",
+    "advancements",
+    "mcfunction",
+    "coding for kids",
+    "learn to code with ai",
+    "minecraft commands"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Advancements as Triggers: Cookie Power",
+      "narration": "Eat a cookie. Zoom. You are suddenly super fast. You did not type a command. The game was watching and waiting. Today we build that, for Minecraft Java Edition 26.4."
+    },
+    {
+      "type": "explain",
+      "heading": "The game can watch for you",
+      "bullets": [
+        "An advancement can watch for something a player does",
+        "Its reward can run a function",
+        "An advancement can only be earned once",
+        "So the function takes it back, ready for next time"
+      ],
+      "narration": "An advancement can watch for something a player does, and then run a function as a reward. But an advancement can only be earned once. So our function will take it back, ready for the next cookie."
+    },
+    {
+      "type": "code",
+      "heading": "The advancement file",
+      "language": "json",
+      "where": "datapacks/kidcode_pack/data/kidcode/advancement/eat_cookie.json",
+      "code": "{\n  \"criteria\": {\n    \"ate_cookie\": {\n      \"trigger\": \"minecraft:consume_item\",\n      \"conditions\": {\n        \"item\": {\n          \"items\": \"minecraft:cookie\"\n        }\n      }\n    }\n  },\n  \"rewards\": {\n    \"function\": \"kidcode:cookie_power\"\n  }\n}",
+      "narration": "In your kidcode pack, add a new folder called advancement, with no letter s on the end. Criteria is the list of things the game watches for. The trigger fires when a player finishes eating or drinking. Conditions narrow it down to cookies only. Rewards runs our function."
+    },
+    {
+      "type": "code",
+      "heading": "The reward function",
+      "language": "mcfunction",
+      "where": "datapacks/kidcode_pack/data/kidcode/function/cookie_power.mcfunction",
+      "code": "# Runs when a player eats a cookie. @s is that player.\n# Take the advancement away again, so it can fire next time too.\nadvancement revoke @s only kidcode:eat_cookie\neffect give @s minecraft:speed 10 2\ntellraw @s {text:\"Cookie power!\",color:\"gold\"}",
+      "narration": "This function runs when a player eats a cookie. Inside it, at s is the player who ate. The first command takes the advancement away again, so it can fire next time too. Then the player gets the speed effect and a gold message."
+    },
+    {
+      "type": "code",
+      "heading": "Test it",
+      "language": "mcfunction",
+      "where": "Type in chat",
+      "code": "/reload\n/give @s minecraft:cookie 8",
+      "narration": "Save both files and type reload. Give yourself cookies, then hold right click until you finish eating one. You should see gold text that says Cookie power, and the Speed effect for ten seconds. Now eat a second cookie. It should work again."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket for carrot eyes",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a hidden advancement (no display) that runs a function every time a player eats a golden carrot. The function should give night vision for 30 seconds. It must work every time, not just the first time. Please give full file paths for version 26.4. I will test by eating 3 golden carrots in a row. Please explain how it repeats.\n\n### Sprocket Slip\nSprocket writes this reward function:\n\n```mcfunction\neffect give @s minecraft:night_vision 30 0\ntellraw @s {text:\"Carrot eyes!\",color:\"yellow\"}\n```\n\nHow to notice: test it the way the prompt said, 3 carrots in a row. The first carrot works. The second and third do nothing. Sprocket forgot that an advancement only happens once per player.\n\nThe correct version (the advancement is called `kidcode:eat_golden_carrot` here):\n\n```mcfunction\nadvancement revoke @s only kidcode:eat_golden_carrot\neffect give @s minecraft:night_vision 30 0\ntellraw @s {text:\"Carrot eyes!\",color:\"yellow\"}\n```\n\n### Test it\n1. Save both files and type `/reload`.\n2. Hold a cookie and hold right-click until you finish eating it. In Creative mode you can eat even when you are not hungry.\n3. Expected: gold text \"Cookie power!\" and the Speed effect for 10 seconds.\n4. Eat a second cookie. Expected: it works again.\n5. If you cannot eat, type `/gamemode survival`, sprint and jump until your food bar drops a little, then eat.\n\n### Common mistake\nThe name in `advancement revoke` does not match the file. The file `advancement/eat_cookie.json` in namespace `kidcode` is called `kidcode:eat_cookie`. Spell it exactly the same, with no `.json`.\n\n### Safety and kindness note\nSecret triggers should be nice surprises. Tell friends what your pack does before they play in your world.\n\n### Challenge\nMake eating an apple give jump boost. Hint: you need a second advancement file and a second function, and each needs its own name.\n\n### Quick quiz\n**Q:** Why does the function start with `advancement revoke`?\n**A:** So the advancement can be earned again next time.\n\n---\n\n",
+      "narration": "Now try a new one with Sprocket. Do this with your grown-up, on their account. Ask for a hidden advancement for golden carrots. Say it must work every time, not just the first time. And say how you will test it: three golden carrots in a row."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "mcfunction",
+      "where": "Sprocket's reward function (something is missing)",
+      "code": "effect give @s minecraft:night_vision 30 0\ntellraw @s {text:\"Carrot eyes!\",color:\"yellow\"}",
+      "narration": "Here is the reward function Sprocket wrote. Test it the way the prompt said, with three carrots in a row. The first carrot works. The second and third do nothing. Can you see what is missing?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "mcfunction",
+      "where": "The correct reward function (the advancement is called kidcode:eat_golden_carrot here)",
+      "code": "advancement revoke @s only kidcode:eat_golden_carrot\neffect give @s minecraft:night_vision 30 0\ntellraw @s {text:\"Carrot eyes!\",color:\"yellow\"}",
+      "narration": "Sprocket forgot that an advancement only happens once per player. The fix is a new first line. It takes the advancement away again, so it is ready for the next carrot."
+    },
+    {
+      "type": "explain",
+      "heading": "Check Sprocket's work",
+      "bullets": [
+        "Read every line. Can you say what it does?",
+        "Test the way your prompt said: 3 carrots in a row",
+        "The name after revoke must match the file, with no .json",
+        "eat_cookie.json in kidcode is called kidcode:eat_cookie"
+      ],
+      "narration": "Always check what the AI wrote. Read every line, then test it the way your prompt said. A common mistake is a name after revoke that does not match the file. Spell it exactly the same, without the dot json on the end."
+    },
+    {
+      "type": "safety",
+      "heading": "Nice surprises only",
+      "bullets": [
+        "Secret triggers should be nice surprises",
+        "Tell friends what your pack does before they play",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Secret triggers should be nice surprises. Tell friends what your pack does before they play in your world. And always use AI together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "An advancement can run a function as a reward",
+        "It can only be earned once, so revoke it each time",
+        "Test more than once to catch a missing revoke",
+        "Challenge: an apple that gives jump boost"
+      ],
+      "narration": "You made the game watch for a cookie and run your function. Here is your challenge. Make eating an apple give jump boost. A hint: you need a second advancement file and a second function, and each needs its own name."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "mc-11",
+  "track": "minecraft",
+  "title": "Zap Wand: Timers and Cooldowns (Minecraft Java 26.4 Datapack)",
+  "description": "Build a Zap Wand in a Minecraft Java Edition 26.4 datapack (pack format 129): right-click to float up, then wait 5 seconds before it works again. Learn how a score that counts down every tick makes a cooldown, then catch Sprocket the robot using a criterion name from a very old version. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "datapack",
+    "scoreboard",
+    "cooldown",
+    "mcfunction",
+    "coding for kids",
+    "learn to code with ai"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Timers and Cooldowns: The Zap Wand",
+      "narration": "A wand that shoots you into the air every time you click would be too strong. Real games make you wait. Today we build the recharging part, for Minecraft Java Edition 26.4."
+    },
+    {
+      "type": "code",
+      "heading": "load: two new scoreboards",
+      "language": "mcfunction",
+      "where": "datapacks/kidcode_pack/data/kidcode/function/load.mcfunction (whole file, replace the old one)",
+      "code": "# Runs one time, when datapacks load.\nscoreboard objectives add coins dummy {text:\"Coins\",color:\"gold\"}\nscoreboard objectives setdisplay sidebar coins\nscoreboard objectives add wand_use minecraft.used:minecraft.carrot_on_a_stick\nscoreboard objectives add cooldown dummy\ntellraw @a {text:\"Kidcode pack loaded!\",color:\"green\"}",
+      "narration": "A cooldown is a score that counts down by one every tick. Replace your load file with this one. Wand use is a special objective. The game adds one to it by itself each time you right click with a carrot on a stick. Cooldown is our countdown score."
+    },
+    {
+      "type": "code",
+      "heading": "tick: count down and watch",
+      "language": "mcfunction",
+      "where": "datapacks/kidcode_pack/data/kidcode/function/tick.mcfunction (whole file, replace the old one)",
+      "code": "# Runs 20 times every second.\n# Launch pad: any player standing on a gold block gets a big jump.\nexecute as @a at @s if block ~ ~-1 ~ minecraft:gold_block run effect give @s minecraft:jump_boost 1 5 true\n# Cooldown: count down by 1 each tick, but only while it is above 0.\nscoreboard players remove @a[scores={cooldown=1..}] cooldown 1\n# Wand: anyone who just used the wand runs the wand function.\nexecute as @a[scores={wand_use=1..}] run function kidcode:wand",
+      "narration": "Now replace your tick file. It runs twenty times every second. The first command is the launch pad. The next one takes one away from cooldown, but only while it is above zero. The last one runs the wand function as anyone who just used the wand."
+    },
+    {
+      "type": "code",
+      "heading": "wand: recharging or ready?",
+      "language": "mcfunction",
+      "where": "datapacks/kidcode_pack/data/kidcode/function/wand.mcfunction",
+      "code": "# @s just right-clicked with the wand.\nscoreboard players set @s wand_use 0\nexecute if score @s cooldown matches 1.. run tellraw @s {text:\"Wand is recharging...\",color:\"gray\"}\nexecute unless score @s cooldown matches 1.. run function kidcode:wand_zap",
+      "narration": "This new file runs as the player who just right clicked. First it sets wand use back to zero, so one click counts only once. If cooldown is one or more, you get the recharging message. Otherwise, the wand zap function runs."
+    },
+    {
+      "type": "code",
+      "heading": "wand_zap: the power",
+      "language": "mcfunction",
+      "where": "datapacks/kidcode_pack/data/kidcode/function/wand_zap.mcfunction",
+      "code": "# The wand works! Float up, then start a 5 second cooldown.\n# 5 seconds x 20 ticks = 100 ticks.\neffect give @s minecraft:levitation 2 3\ntellraw @s {text:\"ZAP!\",color:\"aqua\"}\nscoreboard players set @s cooldown 100",
+      "narration": "The wand works. You float up, you see the word zap, and cooldown is set to one hundred. Scores count ticks, not seconds. Seconds times twenty gives ticks, so five seconds is one hundred ticks."
+    },
+    {
+      "type": "code",
+      "heading": "Test it",
+      "language": "mcfunction",
+      "where": "Type in chat",
+      "code": "/reload\n/give @s minecraft:carrot_on_a_stick[minecraft:custom_name={text:\"Zap Wand\",color:\"aqua\",italic:false}]",
+      "narration": "Save all four files and type reload. Give yourself the Zap Wand and hold it. Right click once. You should see zap and float up for two seconds. Click again right away. It should say the wand is recharging. Count to five, then click, and it should zap again."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket for a longer cooldown",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has load and tick functions in the kidcode namespace. I want to detect a right-click with a carrot on a stick using a scoreboard objective, and add an 8 second cooldown using a second scoreboard objective that counts down each tick. Please use the current Java criterion name for \"used carrot on a stick\" and tell me how many ticks 8 seconds is. I will test by clicking twice fast, then waiting 8 seconds. Please explain each line.\n\n### Sprocket Slip\nSprocket writes:\n\n```mcfunction\nscoreboard objectives add wand_use stat.useItem.minecraft.carrot_on_a_stick\n```\n\nHow to notice: the criterion starts with `stat.useItem`. That is the Java 1.12 name. In 26.4 it is not a real criterion, so the objective is never made. Then every line that uses `wand_use` fails too, and the wand does nothing.\n\nThe correct version for 26.4:\n\n```mcfunction\nscoreboard objectives add wand_use minecraft.used:minecraft.carrot_on_a_stick\n```\n\n### Test it\n1. Save all four files and type `/reload`.\n2. Give yourself the Zap Wand and hold it.\n3. Right-click once. Expected: \"ZAP!\" and you float up for 2 seconds.\n4. Right-click again right away. Expected: \"Wand is recharging...\" and no float.\n5. Count to 5, then right-click. Expected: \"ZAP!\" again.\n\n### Common mistake\nSetting the cooldown to `5` and thinking it means 5 seconds. Scores count ticks, so 5 is only a quarter of a second. Seconds times 20 gives ticks: 5 x 20 = 100.\n\n### Safety and kindness note\nDo not zap other players into the air without asking. Powers are for fun, not for bugging people.\n\n### Challenge\nRun the `hello` function from mc-04 five seconds after the zap, with no scoreboard at all. Hint: look up the `schedule function` command. It understands times like `5s`.\n\n### Quick quiz\n**Q:** How many ticks is a 3 second cooldown?\n**A:** 60\n\n---\n\n",
+      "narration": "Now ask Sprocket, together with your grown-up, on their account. Say your version and what your pack already has. Ask for the current Java criterion name, and how many ticks eight seconds is. And say how you will test: click twice fast, then wait eight seconds."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "mcfunction",
+      "where": "Sprocket's line for load.mcfunction (something is wrong)",
+      "code": "scoreboard objectives add wand_use stat.useItem.minecraft.carrot_on_a_stick",
+      "narration": "Here is the line Sprocket wrote to make the wand use objective. Look closely at the last part. That part is called the criterion. Compare it with the same line in our load file. What is different?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "mcfunction",
+      "where": "The correct line for 26.4, in load.mcfunction",
+      "code": "scoreboard objectives add wand_use minecraft.used:minecraft.carrot_on_a_stick",
+      "narration": "Sprocket's criterion starts with the words stat and use item. That is the Java 1.12 name. In 26.4 it is not a real criterion, so the objective is never made, and the wand does nothing. Here is the correct line for 26.4."
+    },
+    {
+      "type": "safety",
+      "heading": "Ask before you zap",
+      "bullets": [
+        "Do not zap other players into the air without asking",
+        "Powers are for fun, not for bugging people",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Do not zap other players into the air without asking. Powers are for fun, not for bugging people. And always use AI together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A cooldown is a score that counts down every tick",
+        "Seconds times 20 gives ticks: 5 x 20 = 100",
+        "Check AI code for very old criterion names",
+        "Challenge: say hello 5 seconds after the zap"
+      ],
+      "narration": "You built a wand that has to recharge. Here is your challenge. Run the hello function from lesson four, five seconds after the zap, with no scoreboard at all. A hint: look up the schedule function command. It understands times like five seconds."
+    }
+  ]
+}

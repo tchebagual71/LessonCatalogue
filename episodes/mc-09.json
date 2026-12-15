@@ -1,0 +1,109 @@
+{
+  "id": "mc-09",
+  "track": "minecraft",
+  "title": "Minecraft Loot Table: Build a Luck Machine (Java 26.4 Datapack)",
+  "description": "Build a treasure loot table for a Minecraft Java Edition 26.4 datapack (pack format 129): mostly cookies, sometimes gold, rarely a diamond. Learn how weight and rolls work, then catch Sprocket the robot using loot table words from an older version. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "datapack",
+    "loot table",
+    "coding for kids",
+    "learn to code with ai",
+    "json",
+    "minecraft commands"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "A Loot Table: Build the Luck Machine",
+      "narration": "Open a treasure chest and you never know what you will get. Maybe cookies. Maybe gold. Maybe, just maybe, a diamond. Today we build the luck machine, for Minecraft Java Edition 26.4."
+    },
+    {
+      "type": "explain",
+      "heading": "A bag of tickets",
+      "bullets": [
+        "A loot table is a JSON file that picks random items",
+        "A pool is a bag of tickets. Rolls is how many you pull",
+        "Weight is how many tickets each item has in the bag",
+        "Our bag: 6 cookie tickets, 3 gold tickets, 1 diamond ticket"
+      ],
+      "narration": "A loot table is a file that picks random items. Think of a bag of tickets. Rolls is how many tickets you pull. Weight is how many tickets each item has in the bag. Out of ten tickets, only one is a diamond. Rare!"
+    },
+    {
+      "type": "code",
+      "heading": "treasure.json, part 1: the cookie",
+      "language": "text",
+      "where": "datapacks/kidcode_pack/data/kidcode/loot_table/treasure.json (part 1 of 3)",
+      "code": "{\n  \"pools\": [\n    {\n      \"rolls\": 2,\n      \"entries\": [\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"minecraft:cookie\",\n          \"weight\": 6,\n          \"modifier\": [\n            {\n              \"type\": \"minecraft:set_count\",\n              \"count\": {\n                \"type\": \"minecraft:uniform\",\n                \"min\": 2,\n                \"max\": 5\n              }\n            }\n          ]",
+      "narration": "In your kidcode pack, add a new folder called loot table, with no letter s on the end. Inside it, make the file treasure dot json. It has one pool with two rolls. The first entry is the cookie, with weight six. Its modifier sets the count, from two to five."
+    },
+    {
+      "type": "code",
+      "heading": "treasure.json, part 2: the gold",
+      "language": "text",
+      "where": "datapacks/kidcode_pack/data/kidcode/loot_table/treasure.json (part 2 of 3)",
+      "code": "        },\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"minecraft:gold_ingot\",\n          \"weight\": 3,\n          \"modifier\": [\n            {\n              \"type\": \"minecraft:set_count\",\n              \"count\": {\n                \"type\": \"minecraft:uniform\",\n                \"min\": 1,\n                \"max\": 3\n              }\n            }\n          ]",
+      "narration": "The same file keeps going. Next is the gold ingot. Its weight is three, and its count goes from one to three. Uniform means any whole number from the smallest to the biggest, all equally likely."
+    },
+    {
+      "type": "code",
+      "heading": "treasure.json, part 3: the diamond",
+      "language": "text",
+      "where": "datapacks/kidcode_pack/data/kidcode/loot_table/treasure.json (part 3 of 3)",
+      "code": "        },\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"minecraft:diamond\",\n          \"weight\": 1\n        }\n      ]\n    }\n  ]\n}",
+      "narration": "Last is the diamond, with weight one. Then the file closes every bracket it opened. This pack is for Java Edition 26.4, pack format 129. On another version, check the loot table field names with your grown-up, because they changed in 26.3."
+    },
+    {
+      "type": "code",
+      "heading": "Test it ten times",
+      "language": "mcfunction",
+      "where": "Type in chat",
+      "code": "/reload\n/loot give @s loot kidcode:treasure",
+      "narration": "Save the file and type reload. Empty your inventory, then run the loot command ten times. Each run gives two picks. Expect lots of cookies, some gold ingots, and a diamond only once in a while. If you get nothing at all, the JSON has a mistake. Check commas and brackets."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket for pet snacks",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a loot table called pet_snacks that gives 1 roll: usually 1 to 4 carrots, sometimes 1 golden carrot. Loot table JSON changed in version 26.3, so please use the 26.3 and later names (\"modifier\" on entries, \"type\" inside each modifier, and a \"type\" on the count). Give me the full file path too. I will test with /reload and /loot give @s loot kidcode:pet_snacks about 10 times. Please explain weight and rolls.\n\n### Sprocket Slip\nSprocket writes this entry for the carrots:\n\n```json\n{\n  \"type\": \"minecraft:item\",\n  \"name\": \"minecraft:carrot\",\n  \"weight\": 5,\n  \"functions\": [\n    {\n      \"function\": \"minecraft:set_count\",\n      \"count\": {\n        \"min\": 1,\n        \"max\": 4\n      }\n    }\n  ]\n}\n```\n\nHow to notice: the words `functions` and `function`, and a `count` with no `type`. That was correct for years, right up to version 26.2. Version 26.3 renamed them. In 26.4 the old words do not work, so the table will not give the right loot.\n\nThe correct entry for 26.4:\n\n```json\n{\n  \"type\": \"minecraft:item\",\n  \"name\": \"minecraft:carrot\",\n  \"weight\": 5,\n  \"modifier\": [\n    {\n      \"type\": \"minecraft:set_count\",\n      \"count\": {\n        \"type\": \"minecraft:uniform\",\n        \"min\": 1,\n        \"max\": 4\n      }\n    }\n  ]\n}\n```\n\n### Test it\n1. Save the file and type `/reload`.\n2. Empty your inventory so it is easy to see new items.\n3. Type `/loot give @s loot kidcode:treasure`. Press Up arrow and Enter to run it 10 times.\n4. Expected: each run gives 2 picks. Lots of cookies (2 to 5 at a time), some gold ingots (1 to 3), and a diamond only once in a while.\n5. If you get nothing at all, the JSON has a mistake. Check commas and brackets.\n\n### Common mistake\nThinking `weight` is a percent. It is not. It is a share. Weights 6, 3, and 1 add up to 10, so the diamond is 1 out of 10.\n\n### Safety and kindness note\nRandom prizes are for fun in your own world. Never use them to trick someone into trading real things.\n\n### Challenge\nMake the diamond even rarer without touching the diamond entry. Hint: what happens to 1 ticket when the other piles get bigger?\n\n### Quick quiz\n**Q:** Weights are cookie 6, gold 3, diamond 1. Out of 10 picks, about how many are gold?\n**A:** About 3.\n\n---\n\n",
+      "narration": "Now ask Sprocket for a new loot table. Do this with your grown-up, on their account. Say your version, your pack name, and what you want. Say that the loot table names changed in 26.3. And say how you will test it."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "text",
+      "where": "Sprocket's carrot entry (something is wrong)",
+      "code": "{\n  \"type\": \"minecraft:item\",\n  \"name\": \"minecraft:carrot\",\n  \"weight\": 5,\n  \"functions\": [\n    {\n      \"function\": \"minecraft:set_count\",\n      \"count\": {\n        \"min\": 1,\n        \"max\": 4\n      }\n    }\n  ]\n}",
+      "narration": "Here is the carrot entry Sprocket wrote. Read it slowly, and compare it with the entries in our treasure file. Which words are different? And what is missing inside count?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "text",
+      "where": "The correct carrot entry for 26.4",
+      "code": "{\n  \"type\": \"minecraft:item\",\n  \"name\": \"minecraft:carrot\",\n  \"weight\": 5,\n  \"modifier\": [\n    {\n      \"type\": \"minecraft:set_count\",\n      \"count\": {\n        \"type\": \"minecraft:uniform\",\n        \"min\": 1,\n        \"max\": 4\n      }\n    }\n  ]\n}",
+      "narration": "Did you catch it? Sprocket used the words functions and function, and a count with no type. That was correct for years, right up to version 26.2. Version 26.3 renamed them. Here is the correct entry for 26.4, with modifier and type."
+    },
+    {
+      "type": "safety",
+      "heading": "Luck is for fun",
+      "bullets": [
+        "Random prizes are for fun in your own world",
+        "Never use them to trick someone into trading real things",
+        "Use AI with a grown-up, on the grown-up's account",
+        "Test what the AI wrote before you trust it"
+      ],
+      "narration": "Random prizes are for fun in your own world. Never use them to trick someone into trading real things. And always use AI together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A loot table picks random items",
+        "Weight is a share, not a percent",
+        "Watch for old loot table words from before 26.3",
+        "Challenge: make the diamond even rarer"
+      ],
+      "narration": "You built a luck machine. Remember, weight is a share, not a percent. Here is your challenge. Make the diamond even rarer without touching the diamond entry. A hint: what happens to one ticket when the other piles get bigger?"
+    }
+  ]
+}

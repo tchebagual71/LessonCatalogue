@@ -1,0 +1,106 @@
+{
+  "id": "mc-12",
+  "track": "minecraft",
+  "title": "Capstone: Build the Coin Rush Minigame (Minecraft Java 26.4)",
+  "description": "Build Coin Rush, a one-minute minigame datapack for Minecraft Java Edition 26.4 (pack format 129), with a countdown, coins that appear around you, and a final score. This video shows the main functions; every file is in the written lesson. Along the way, catch Sprocket the robot using a Bedrock Edition command. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "datapack",
+    "minigame",
+    "scoreboard",
+    "mcfunction",
+    "coding for kids",
+    "learn to code with ai"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Capstone: Coin Rush",
+      "narration": "Sixty seconds on the clock. Gold coins popping up all around you. Grab as many as you can before time runs out. And you built the whole game. This is for Minecraft Java Edition 26.4, pack format 129."
+    },
+    {
+      "type": "code",
+      "heading": "A new datapack",
+      "language": "text",
+      "where": "Inside your world's datapacks folder",
+      "code": "datapacks/\n  kidcode_pack/                         (from earlier lessons, no change)\n  coin_rush/\n    pack.mcmeta                         (new)\n    data/\n      minecraft/\n        tags/\n          function/\n            load.json                   (new)\n            tick.json                   (new)\n      coinrush/\n        function/\n          load.mcfunction               (new)\n          tick.mcfunction               (new)\n          start.mcfunction              (new)\n          game_tick.mcfunction          (new)\n          spawn_coin.mcfunction         (new)\n          stop.mcfunction               (new)",
+      "narration": "Coin Rush is a new datapack, next to your kidcode pack. A game is small pieces working together: a start function, a tick loop, a timer, a score, and an ending. There are nine files. We will look at three of them here. All nine are in the written lesson."
+    },
+    {
+      "type": "code",
+      "heading": "start: begin a new game",
+      "language": "mcfunction",
+      "where": "datapacks/coin_rush/data/coinrush/function/start.mcfunction",
+      "code": "# Start a new 60 second game for everyone.\nclear @a minecraft:gold_nugget\ntag @a add cr_player\nscoreboard players set @a cr_coins 0\n# 60 seconds x 20 ticks = 1200 ticks.\nscoreboard players set #time cr_game 1200\nscoreboard players set #spawn cr_game 0\nscoreboard players set #running cr_game 1\nscoreboard objectives setdisplay sidebar cr_coins\ntitle @a subtitle {text:\"Grab the gold nuggets. 60 seconds!\"}\ntitle @a title {text:\"Coin Rush!\",color:\"gold\"}",
+      "narration": "Start begins a new sixty second game for everyone. Sixty seconds times twenty ticks is twelve hundred ticks. Names like time and running are not real players. They are pretend names that hold a number for the game."
+    },
+    {
+      "type": "code",
+      "heading": "game_tick: the game loop",
+      "language": "mcfunction",
+      "where": "datapacks/coin_rush/data/coinrush/function/game_tick.mcfunction",
+      "code": "# Runs every tick while the game is on.\nscoreboard players remove #time cr_game 1\nscoreboard players remove #spawn cr_game 1\nexecute if score #spawn cr_game matches ..0 run function coinrush:spawn_coin\n# Count the nuggets each player is holding. The 0 means \"count, do not take\".\nexecute as @a[tag=cr_player] store result score @s cr_coins run clear @s minecraft:gold_nugget 0\n# Turn ticks into seconds for the display.\nscoreboard players operation #seconds cr_game = #time cr_game\nscoreboard players operation #seconds cr_game /= #twenty cr_game\ntitle @a[tag=cr_player] actionbar [{text:\"Time left: \",color:\"yellow\"},{score:{name:\"#seconds\",objective:\"cr_game\"}}]\nexecute if score #time cr_game matches ..0 run function coinrush:stop",
+      "narration": "Game tick runs every tick while the game is on. It counts the time down, drops a coin once a second, and counts your nuggets. Then it turns ticks into seconds and shows the seconds left. When time hits zero, it runs stop."
+    },
+    {
+      "type": "code",
+      "heading": "spawn_coin: roll a dice",
+      "language": "mcfunction",
+      "where": "datapacks/coin_rush/data/coinrush/function/spawn_coin.mcfunction",
+      "code": "# Wait 20 ticks (1 second) until the next coin.\nscoreboard players set #spawn cr_game 20\n# Roll a dice from 1 to 6 to pick a spot.\nexecute store result score #spot cr_game run random value 1..6\nexecute if score #spot cr_game matches 1 at @a[tag=cr_player] run summon minecraft:item ~5 ~1 ~ {Item:{id:\"minecraft:gold_nugget\",count:1},Tags:[\"cr_coin\"]}\nexecute if score #spot cr_game matches 2 at @a[tag=cr_player] run summon minecraft:item ~-5 ~1 ~ {Item:{id:\"minecraft:gold_nugget\",count:1},Tags:[\"cr_coin\"]}\nexecute if score #spot cr_game matches 3 at @a[tag=cr_player] run summon minecraft:item ~ ~1 ~5 {Item:{id:\"minecraft:gold_nugget\",count:1},Tags:[\"cr_coin\"]}\nexecute if score #spot cr_game matches 4 at @a[tag=cr_player] run summon minecraft:item ~ ~1 ~-5 {Item:{id:\"minecraft:gold_nugget\",count:1},Tags:[\"cr_coin\"]}\nexecute if score #spot cr_game matches 5 at @a[tag=cr_player] run summon minecraft:item ~3 ~1 ~3 {Item:{id:\"minecraft:gold_nugget\",count:1},Tags:[\"cr_coin\"]}\nexecute if score #spot cr_game matches 6 at @a[tag=cr_player] run summon minecraft:item ~-3 ~1 ~-3 {Item:{id:\"minecraft:gold_nugget\",count:1},Tags:[\"cr_coin\"]}",
+      "narration": "Spawn coin first waits twenty ticks until the next coin. Then it rolls a random number from one to six, and drops a nugget at one of six spots near each player. Use a flat, open place. Coins can get stuck inside hills."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket about random numbers",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I built a datapack called coin_rush with namespace coinrush. It has a scoreboard objective cr_game (dummy) and a fake player called #spot. In my spawn_coin function I want to put a random whole number from 1 to 6 into #spot on cr_game. Please use Java commands only. I will test by running the function many times and checking the score with /scoreboard players get #spot cr_game. Please explain how the random number gets into the score.\n\n### Sprocket Slip\nSprocket writes:\n\n```mcfunction\nscoreboard players random #spot cr_game 1 6\n```\n\nHow to notice: `scoreboard players random` is a Bedrock Edition command. Java does not have it, so the function will not load, and the whole game stops spawning coins.\n\nThe correct version for Java 26.4:\n\n```mcfunction\nexecute store result score #spot cr_game run random value 1..6\n```\n\n### Test it\n1. Save all files. Check `/datapack list` shows `[file/coin_rush]` after `/reload`.\n2. Expected on reload: yellow text \"Coin Rush loaded!\".\n3. Stand in an open flat area and type `/function coinrush:start`.\n4. Expected: a big \"Coin Rush!\" title, \"Time left: 59\" counting down above your hotbar, and a gold nugget dropping near you every second.\n5. Run over nuggets to pick them up. Expected: the Coins number on the sidebar goes up.\n6. When time hits 0. Expected: \"Time's up!\", a chat line with your score, leftover nuggets vanish, and the nuggets leave your inventory.\n7. Type `/function coinrush:start` again. Expected: a fresh game starting from 0.\n\n### Common mistake\nRunning `/function coinrush:start` before `/reload` has made the objectives. You see \"Unknown scoreboard objective\" errors. Fix: `/reload` first, look for the yellow loaded message, then start.\n\n### Safety and kindness note\nIf friends join your world, tell them the rules first and cheer for every score, not just the top one.\n\n### Challenge\nAdd a rare bonus coin: a gold ingot worth 5 nuggets. Hint: you need a second kind of item to spawn, a second count, and a way to multiply by 5 (remember the `#twenty` helper trick).\n\n### Quick quiz\n**Q:** What does the pretend player `#running` do in this game?\n**A:** It remembers if a game is on (1) or off (0), so the tick loop knows when to run.\n\n---\n\n",
+      "narration": "Here is a question for Sprocket. Ask it with your grown-up, on their account. Say your version, and that it is not Bedrock. Say exactly what you want: a random whole number from one to six in a score. And say how you will test it."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "mcfunction",
+      "where": "Sprocket's line for spawn_coin.mcfunction (something is wrong)",
+      "code": "scoreboard players random #spot cr_game 1 6",
+      "narration": "Here is what Sprocket wrote. Compare it with the dice line in our spawn coin file. Is it the same command? Which edition of Minecraft do you think it comes from?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "mcfunction",
+      "where": "The correct line for Java 26.4, in spawn_coin.mcfunction",
+      "code": "execute store result score #spot cr_game run random value 1..6",
+      "narration": "Scoreboard players random is a Bedrock Edition command. Java does not have it, so the function will not load, and the whole game stops spawning coins. Here is the correct version for Java 26.4."
+    },
+    {
+      "type": "code",
+      "heading": "Test it",
+      "language": "mcfunction",
+      "where": "Type in chat",
+      "code": "/reload\n/function coinrush:start",
+      "narration": "Save all files and type reload. Look for the yellow text, Coin Rush loaded. Then stand in an open flat area and start the game. You should see a big title, the time counting down above your hotbar, and a gold nugget dropping near you every second."
+    },
+    {
+      "type": "safety",
+      "heading": "Play fair, play kind",
+      "bullets": [
+        "If friends join your world, tell them the rules first",
+        "Cheer for every score, not just the top one",
+        "Use AI with a grown-up, on the grown-up's account",
+        "Check AI commands are for Java Edition, not Bedrock"
+      ],
+      "narration": "If friends join your world, tell them the rules first, and cheer for every score, not just the top one. And always use AI together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A game is small pieces working together",
+        "Pretend players hold the game's numbers",
+        "Reload first, then start the game",
+        "Challenge: add a rare bonus coin"
+      ],
+      "narration": "You built a whole game from small pieces. Here is your challenge. Add a rare bonus coin: a gold ingot worth five nuggets. A hint: you need a second kind of item to spawn, a second count, and a way to multiply by five. Remember the twenty helper trick."
+    }
+  ]
+}

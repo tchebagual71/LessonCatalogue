@@ -1,0 +1,107 @@
+{
+  "id": "ai-01",
+  "track": "ai-basics",
+  "title": "What Is an AI Sidekick? AI Says It, You Test It",
+  "description": "Meet Sprocket, a robot sidekick who stands in for any AI assistant. A kid and a grown-up learn that an AI guesses likely words, can sound sure and still be wrong, and that pressing Play in Roblox Studio is how you find out. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "tags": [
+    "coding for kids",
+    "learn to code with ai",
+    "roblox studio",
+    "luau",
+    "ai basics",
+    "beginner coding",
+    "ai safety for kids"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "What Is an AI Sidekick?",
+      "narration": "Sprocket can write a script in three seconds. Sprocket has also never seen your game. Not once. So how does it know what to write? Grab a grown-up and let's find out."
+    },
+    {
+      "type": "explain",
+      "heading": "How an AI sidekick writes",
+      "bullets": [
+        "It learned from a huge pile of text",
+        "It predicts which words are likely to come next",
+        "A chat assistant only knows what you type or paste",
+        "It sounds just as sure when it is wrong"
+      ],
+      "narration": "An AI assistant learned from a huge pile of text. When you ask it something, it predicts which words are likely to come next. It does not look inside your game. And it uses the same sure voice when it is right and when it is wrong."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up your block",
+      "bullets": [
+        "New Baseplate place, then add a Part to Workspace",
+        "Rename the part MyBlock, big M and big B",
+        "In Properties, tick Anchored",
+        "Add a Script named Hello in ServerScriptService"
+      ],
+      "narration": "Open Roblox Studio with a grown-up and make a new Baseplate place. Add a Part to Workspace and rename it MyBlock, with a big M and a big B. Tick Anchored. Then add a Script in ServerScriptService, name it Hello, and open the Output window."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have a Part in Workspace named MyBlock. Write a short Script for ServerScriptService that prints a hello message and turns MyBlock blue. Keep it under 6 lines.",
+      "narration": "With your grown-up, type this. Notice that we told Sprocket the name of the part. That name is the only way Sprocket can know it."
+    },
+    {
+      "type": "code",
+      "heading": "The script",
+      "language": "luau",
+      "where": "Script named Hello in ServerScriptService",
+      "code": "local block = workspace.MyBlock\n\nprint(\"Hello from my game!\")\nblock.Color = Color3.fromRGB(0, 170, 255)\nprint(\"MyBlock is now blue.\")",
+      "narration": "Here is the script. The first line finds the part named MyBlock in Workspace. Then it prints a hello message, turns the block blue, and prints one more message."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "luau",
+      "where": "Sprocket's answer when you leave out the name (do not use this one)",
+      "code": "local block = workspace.Part\nblock.Color = Color3.fromRGB(0, 170, 255)",
+      "narration": "Now ask again, but do not say the name. Sprocket answers, very sure. Look at the first line. What name did Sprocket use? Press Play. The block stays grey, and the Output window shows a red error about that name."
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "luau",
+      "where": "Script named Hello in ServerScriptService",
+      "code": "local block = workspace.MyBlock\nblock.Color = Color3.fromRGB(0, 170, 255)",
+      "narration": "Sprocket guessed the name Part, because new parts are often called that. Your part is called MyBlock. Sprocket never saw it. The fix is to use the real name."
+    },
+    {
+      "type": "explain",
+      "heading": "Test it",
+      "bullets": [
+        "Type the script into Hello and press Play",
+        "Output: Hello from my game!",
+        "Output: MyBlock is now blue.",
+        "The block should be blue. Then press Stop"
+      ],
+      "narration": "Now check the work. Type the full script into the Hello script and press Play. The Output window should show two messages, and the block should be blue. Names must match exactly, capital letters too."
+    },
+    {
+      "type": "safety",
+      "heading": "AI says it, you test it",
+      "bullets": [
+        "A sure voice is not proof. The Output window is the judge",
+        "Use AI with a grown-up, on the grown-up's account",
+        "Sprocket is not being sneaky when it is wrong",
+        "No need to be mad at it. Just test and fix"
+      ],
+      "narration": "Here is the rule. The AI says it, and you test it. A sure voice is not proof. Use AI together with a grown-up, on the grown-up's account. And when Sprocket is wrong, it is not being sneaky. Just test and fix."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "An AI guesses likely words",
+        "It only knows what you type or paste",
+        "Sounding sure does not mean being right",
+        "Challenge: two truths and a glitch"
+      ],
+      "narration": "You learned that an AI guesses likely words, and that you find out by testing. Your challenge is two truths and a glitch. Write three lines of code about MyBlock. Two are real and one is made up. Can your grown-up find the glitch by pressing Play?"
+    }
+  ]
+}

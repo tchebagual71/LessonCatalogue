@@ -1,0 +1,112 @@
+{
+  "id": "rbx-14",
+  "track": "roblox",
+  "title": "Capstone: Build a Checkpoint Obby (Roblox + AI)",
+  "description": "A small obby with a start, jumping platforms, lava that sends you back, and checkpoints that save your place. A kid and a grown-up put earlier ideas together, catch Sprocket the robot being fooled by the word location, and test the fix in Roblox Studio. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "beginner scripting",
+    "obby",
+    "checkpoints",
+    "RespawnLocation"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Capstone: Checkpoint Obby",
+      "narration": "Thirteen lessons. One game. Lava below, jumps ahead, and checkpoints so one slip does not send you back to the start. Grab a grown-up and open Roblox Studio."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the course",
+      "bullets": [
+        "Rename the SpawnLocation in Workspace to Start",
+        "Folder named Lava: anchored parts, kept away from Start",
+        "Build 6 to 10 anchored platforms above the lava",
+        "Checkpoint1 is a SpawnLocation: Anchored and Neutral ticked"
+      ],
+      "narration": "Start a new Baseplate place. Rename the spawn to Start, fill a folder named Lava with anchored parts, and build platforms above it. Each checkpoint is a Spawn Location with a script inside. Finish that script before you duplicate the checkpoint."
+    },
+    {
+      "type": "code",
+      "heading": "StartScript: everyone begins at Start",
+      "language": "luau",
+      "where": "Script StartScript in ServerScriptService",
+      "code": "local Players = game:GetService(\"Players\")\nlocal start = workspace.Start\n\n-- Everyone begins at Start, not at a random checkpoint.\nlocal function onPlayerAdded(player)\n\tplayer.RespawnLocation = start\nend\n\nPlayers.PlayerAdded:Connect(onPlayerAdded)\n\nfor _, player in Players:GetPlayers() do\n\tonPlayerAdded(player)\nend",
+      "narration": "This is the one small new thing. A player's Respawn Location is where they come back. Using the Player Added pattern from the coin lesson, this script sets each new player's Respawn Location to Start."
+    },
+    {
+      "type": "code",
+      "heading": "LavaScript: one function, every lava part",
+      "language": "luau",
+      "where": "Script LavaScript in ServerScriptService",
+      "code": "local lavaFolder = workspace.Lava\n\nlocal function onLavaTouch(hit)\n\tlocal humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n\tif humanoid then\n\t\thumanoid.Health = 0 -- back to your checkpoint!\n\tend\nend\n\n-- Paint every lava part and make it deadly.\nfor _, brick in lavaFolder:GetChildren() do\n\tbrick.Color = Color3.fromRGB(255, 80, 0)\n\tbrick.Material = Enum.Material.Neon\n\tbrick.Touched:Connect(onLavaTouch)\nend",
+      "narration": "This script uses a for loop to connect one function to every part in the Lava folder. It paints each part orange and makes it glow. Touch one, and your health goes to zero. A few seconds later, Roblox brings you back at your Respawn Location."
+    },
+    {
+      "type": "code",
+      "heading": "CheckpointScript: save your place",
+      "language": "luau",
+      "where": "Script CheckpointScript inside each checkpoint SpawnLocation",
+      "code": "local Players = game:GetService(\"Players\")\nlocal checkpoint = script.Parent\n\nlocal function onTouch(hit)\n\tlocal player = Players:GetPlayerFromCharacter(hit.Parent)\n\tlocal humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n\n\t-- Must be a player, and must still be alive.\n\tif player and humanoid and humanoid.Health > 0 then\n\t\tif player.RespawnLocation ~= checkpoint then\n\t\t\tplayer.RespawnLocation = checkpoint\n\t\t\tcheckpoint.Color = Color3.fromRGB(0, 255, 0)\n\t\t\tprint(player.Name .. \" reached \" .. checkpoint.Name)\n\t\tend\n\tend\nend\n\ncheckpoint.Touched:Connect(onTouch)",
+      "narration": "The touch must come from a player who is still alive. Then the script checks that this checkpoint is not already your Respawn Location. So the inside lines only run the first time you reach a new checkpoint. It saves your place, turns green, and prints a message."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "luau",
+      "where": "Script CheckpointScript inside each checkpoint SpawnLocation (Sprocket's version, do not use)",
+      "code": "player.RespawnLocation = checkpoint.Position",
+      "narration": "We asked Sprocket, our robot helper, to write the checkpoint line. Sprocket is fast, but not always right. Read this line carefully. Can you spot the mistake?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: give it the SpawnLocation itself",
+      "language": "luau",
+      "where": "Script CheckpointScript inside each checkpoint SpawnLocation",
+      "code": "player.RespawnLocation = checkpoint",
+      "narration": "With Sprocket's version, the checkpoint does not turn green and a red error shows in the Output window. The word location fooled Sprocket. Respawn Location does not want a position, which is three numbers. It wants the Spawn Location object itself."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I built an obby. It has a SpawnLocation named Start, a Folder named Lava with parts that set Humanoid.Health to 0 on touch, and SpawnLocation checkpoints with a Script inside each one that sets player.RespawnLocation on touch. I want a finish pad at the end that prints the player's name and \"finished!\" once per player visit. I will test it by pressing Play and running the course. Please show a normal Script that goes inside the finish part, and explain each check you use.",
+      "narration": "With your grown-up, on their account, you can ask an AI helper for a finish pad. Say what you built, what you want, and how you will test it. Ask it to explain each check it uses."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "Play: you appear at Start, lava glows orange",
+        "Touch lava: you fall over and come back at Start",
+        "Reach Checkpoint1: it turns green, message prints once",
+        "Touch lava again: you come back at Checkpoint1"
+      ],
+      "narration": "Never just trust the answer. Read every line, then press Play. Touch the lava on purpose, reach a checkpoint, and touch the lava again. You should come back at the checkpoint. Then press Stop and Play three more times, and expect to begin at Start every time."
+    },
+    {
+      "type": "safety",
+      "heading": "A fair game is a fun game",
+      "bullets": [
+        "Ask a friend or grown-up to try your obby",
+        "If a jump is too hard after a few tries, make it easier",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Ask a friend or a grown-up to try your obby. If they cannot pass a jump after a few tries, make it easier. A fair game is a fun game. And always use AI helpers together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "RespawnLocation is where a player comes back",
+        "It must be set to a SpawnLocation object",
+        "One for loop can connect a function to every part",
+        "Challenge: a warning platform that only hurts while red"
+      ],
+      "narration": "You put your ideas together into one working game. Now your challenge. Add a warning platform that turns red for two seconds, and only hurts while it is red. Here is a hint. A while loop changes the color, and a true or false variable can tell the touch function when to hurt."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "safe-08",
+  "track": "roblox-safety",
+  "title": "Clean Words Only: Filter Player Text on the Server (Roblox + AI)",
+  "description": "A sign that anyone can write on needs a word filter. In this lesson a kid and a grown-up build a name sign where the server checks the text and runs it through Roblox's text filter before other players see it. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "text filter",
+    "remote events",
+    "kindness online"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Clean Words Only",
+      "narration": "Your game has a sign that anyone can write on. Awesome! Until someone writes something mean on it. The referee needs a word filter. Grab a grown-up, open Roblox Studio, and let's build one."
+    },
+    {
+      "type": "explain",
+      "heading": "Filter before anyone sees it",
+      "bullets": [
+        "Player text goes through Roblox's text filter",
+        "The filter runs on the server",
+        "It runs before other players see the text",
+        "We build a name sign for a pet name"
+      ],
+      "narration": "Text typed by a player must go through Roblox's text filter on the server before other players see it. We will build a name sign. Type a pet name, click send, and the server filters it and shows it on a sign in the world."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "luau",
+      "where": "Sprocket's version (has a mistake! do not use this one)",
+      "code": "-- Sprocket's version (has a mistake!)\n-- LocalScript\nlocal badWords = { \"meanword\" }\nfor _, word in badWords do\n\tif string.find(box.Text, word) then return end\nend\nsignEvent:FireServer(box.Text)\n-- server\nsignEvent.OnServerEvent:Connect(function(player, text)\n\tlabel.Text = text\nend)",
+      "narration": "Sprocket built its own filter in the local script. Can you spot the mistake? Search the server code for Text Service. It is not there! The server puts the raw text straight on the sign. A tiny home-made word list is not a real filter, and client checks are only wishes."
+    },
+    {
+      "type": "code",
+      "heading": "The client sends the words",
+      "language": "luau",
+      "where": "LocalScript: StarterGui > SignGui > SignClient",
+      "code": "-- LocalScript: StarterGui > SignGui > SignClient\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal signEvent = ReplicatedStorage:WaitForChild(\"SignEvent\")\nlocal gui = script.Parent\nlocal box = gui:WaitForChild(\"NameBox\")\nlocal button = gui:WaitForChild(\"SendButton\")\n\nbutton.Activated:Connect(function()\n\tsignEvent:FireServer(box.Text)\nend)",
+      "narration": "Here is the correct version. This time the client really must send something: the words. The local script sends the text from the box when you click the button. So the server has to check them hard."
+    },
+    {
+      "type": "code",
+      "heading": "The server script, part 1 of 2",
+      "language": "luau",
+      "where": "Script: ServerScriptService > SignServer",
+      "code": "-- Script: ServerScriptService > SignServer\nlocal Players = game:GetService(\"Players\")\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal TextService = game:GetService(\"TextService\")\nlocal signEvent = ReplicatedStorage:WaitForChild(\"SignEvent\")\nlocal sign = workspace:WaitForChild(\"NameSign\")\nlocal label = sign:WaitForChild(\"SurfaceGui\"):WaitForChild(\"SignText\")\nlocal MAX_LENGTH = 20\nlocal lastUse = {}",
+      "narration": "The server script gets Text Service, the sign event, and the label on the sign. The longest name allowed is twenty. It also keeps a table of when each player last used the sign."
+    },
+    {
+      "type": "code",
+      "heading": "The server script, part 2 of 2",
+      "language": "luau",
+      "where": "Script: ServerScriptService > SignServer",
+      "code": "signEvent.OnServerEvent:Connect(function(player, text)\n\tif typeof(text) ~= \"string\" then return end\n\tif #text == 0 or #text > MAX_LENGTH then return end\n\tlocal now = os.clock()\n\tif lastUse[player] and now - lastUse[player] < 3 then return end\n\tlastUse[player] = now\n\tlocal ok, result = pcall(function()\n\t\tlocal filterResult = TextService:FilterStringAsync(text, player.UserId)\n\t\treturn filterResult:GetNonChatStringForBroadcastAsync()\n\tend)\n\tif ok then\n\t\tlabel.Text = result\n\telse\n\t\twarn(\"Filter failed, so the sign did not change: \" .. tostring(result))\n\tend\nend)\n\nPlayers.PlayerRemoving:Connect(function(player)\n\tlastUse[player] = nil\nend)",
+      "narration": "Check one: is it a string? Check two: is it between one and twenty long? Check three: the cooldown. Then the two filter calls sit inside p call, because they go over the internet. If the filter fails, the sign keeps its old text."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "In Roblox Studio a player types a short name in a TextBox and a RemoteEvent called SignEvent sends it to the server. The server should check it is a string of 1 to 20 characters, filter it with TextService:FilterStringAsync and GetNonChatStringForBroadcastAsync inside a pcall, and then show it on a TextLabel in a SurfaceGui. If filtering fails, show nothing new. I will test in Studio and later in a published game. Please write the server Script and explain why filtering has to happen on the server.",
+      "narration": "With your grown-up, on the grown-up's account, type this to the AI. It names the two filter calls and asks for them inside p call. It also asks why filtering has to happen on the server."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the AI's work",
+      "bullets": [
+        "Search the server code for TextService and pcall",
+        "Type Fluffy and click Send: the sign shows Fluffy",
+        "A name over 20 letters: the sign does not change",
+        "Send twice quickly: only the first one shows"
+      ],
+      "narration": "Now check the work. Search the server code for Text Service and p call. Press Test and send a short name, a name that is too long, and two names quickly. Inside Studio, the filter may let text through unchanged. The real filter test is in the published game, with your grown-up."
+    },
+    {
+      "type": "safety",
+      "heading": "Words can hurt",
+      "bullets": [
+        "Filter player text on the server, every time",
+        "If the filter fails, never show unfiltered words",
+        "Never type your real name, school or address",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Words can hurt, so we filter them. We never show unfiltered words. And we never type our real name, school or address into any game."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "The server checks type, length and cooldown",
+        "Roblox's filter runs on the server, inside pcall",
+        "Filter fails? The sign keeps its old text",
+        "Challenge: show who named the pet"
+      ],
+      "narration": "You learned that player text is filtered on the server before other players see it. Your challenge: show who named the pet, like Fluffy, named by Player One. Here is a hint. The player's display name comes from Roblox, so add it on the server after filtering."
+    }
+  ]
+}

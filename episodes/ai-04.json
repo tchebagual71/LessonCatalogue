@@ -1,0 +1,107 @@
+{
+  "id": "ai-04",
+  "track": "ai-basics",
+  "title": "Spot the Made-Up Answer: Is That Property Real?",
+  "description": "AI assistants sometimes invent a property that sounds right but is not real. A kid and a grown-up learn four ways to check a name in Roblox Studio before trusting it, then make a lantern block glow with a real property. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "tags": [
+    "coding for kids",
+    "learn to code with ai",
+    "roblox studio",
+    "luau",
+    "ai basics",
+    "checking ai answers",
+    "beginner coding"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Spot the Made-Up Answer",
+      "narration": "Sprocket says there is a magic switch called Glow. It sounds real. It sounds great. It does not exist. Today you learn how to check."
+    },
+    {
+      "type": "explain",
+      "heading": "Why an AI invents things",
+      "bullets": [
+        "It predicts likely words",
+        "Glow is a very likely word for a glowing part",
+        "Likely is not the same as real",
+        "It uses the same sure voice as always"
+      ],
+      "narration": "AI assistants sometimes invent things. They write a property or a function that sounds right but is not real. This happens because the AI predicts likely words. Glow is a very likely word for a glowing part. But likely is not the same as real."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I have a Part named Lantern in Roblox Studio with a Script inside it. I want the part to look like it glows. Which real Part property should I change? Tell me where I can see that property in Studio so I can check it exists.",
+      "narration": "With a grown-up, add a Part named Lantern, tick Anchored, and add a Script inside it. Then type this together. Notice the last sentence. We ask where we can see the property, so we can check that it exists."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "luau",
+      "where": "Sprocket's answer (do not use this one)",
+      "code": "local lantern = script.Parent\nlantern.Glow = true",
+      "narration": "Sprocket writes this, and adds that it turns on the built-in glow effect. It looks like real code. But is every name in it real? Click the Lantern and read the Properties window. What is missing?"
+    },
+    {
+      "type": "explain",
+      "heading": "Four ways to check a name",
+      "bullets": [
+        "Properties window: is there a box with that name?",
+        "Autocomplete: type lantern and a dot, read the list",
+        "Output window: press Play, look for a red error",
+        "Official docs, with your grown-up"
+      ],
+      "narration": "Here are four checks. Read the Properties window. Type the part's name and a dot in the script, and read the list Studio shows. Press Play and look for a red error saying the name is not a valid member. Or look the name up in the official docs with your grown-up."
+    },
+    {
+      "type": "code",
+      "heading": "The fix: a real property",
+      "language": "luau",
+      "where": "Script inside the Part named Lantern in Workspace",
+      "code": "local lantern = script.Parent\nlantern.Material = Enum.Material.Neon",
+      "narration": "A Part has no property called Glow. The correct version uses a real property, called Material, set to the real material called Neon. You can find Material in the Properties window."
+    },
+    {
+      "type": "code",
+      "heading": "The lantern script",
+      "language": "luau",
+      "where": "Script inside the Part named Lantern in Workspace",
+      "code": "local lantern = script.Parent\n\nlantern.Material = Enum.Material.Neon\nlantern.Color = Color3.fromRGB(255, 200, 0)\nprint(\"The lantern is glowing!\")",
+      "narration": "Here is the full lantern script. It sets the material to Neon, sets a colour, and prints a message. Watch the capital letters. Neon starts with a big N."
+    },
+    {
+      "type": "explain",
+      "heading": "Test it",
+      "bullets": [
+        "Press Play",
+        "The lantern turns bright yellow-orange, looks lit up",
+        "Output: The lantern is glowing!",
+        "Then try the slip on purpose and read the red error"
+      ],
+      "narration": "Press Play. The lantern should turn bright yellow-orange and look lit up, and the Output window should show the message. Press Stop. Now try the slip version on purpose, and read the red error."
+    },
+    {
+      "type": "safety",
+      "heading": "Check before you trust",
+      "bullets": [
+        "Use AI with a grown-up, on the grown-up's account",
+        "Look things up in the official docs, with your grown-up",
+        "Not on random websites",
+        "Asking the AI if it is sure is not proof"
+      ],
+      "narration": "Use AI together with a grown-up, on the grown-up's account. When you look things up, use the official docs with your grown-up, not random websites. You can ask Sprocket if it is sure, but that is not proof. The four checks are the proof."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "An AI can invent names that sound real",
+        "New word? Check it before you trust it",
+        "Four checks: Properties, autocomplete, Output, docs",
+        "Challenge: light up the floor with a PointLight"
+      ],
+      "narration": "New word? Check it. Your challenge is to make the lantern light up the floor around it. Hint: there is a real object called PointLight. You can make one with Instance new, and then set its Parent. Check in Studio that PointLight is real before you use it."
+    }
+  ]
+}

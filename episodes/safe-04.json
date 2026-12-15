@@ -1,0 +1,108 @@
+{
+  "id": "safe-04",
+  "track": "roblox-safety",
+  "title": "Slow Down! Server Cooldowns for a Coin Button (Roblox + AI)",
+  "description": "A coin button that pays every click can be clicked far too fast. A kid and a grown-up give the server a stopwatch for each player, so it pays one coin per second, and catch the AI helper putting the rule in the wrong script. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "cooldown",
+    "remote events",
+    "tables"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Slow Down! Server Cooldowns",
+      "narration": "Sprocket clicks the coin button five hundred times a second. Robot fingers! The leaderboard goes wild. Time to give the referee a stopwatch. Grab a grown-up and open Roblox Studio."
+    },
+    {
+      "type": "explain",
+      "heading": "A stopwatch for each player",
+      "bullets": [
+        "A cooldown is a waiting time, also called a rate limit",
+        "The server keeps a separate stopwatch for each player",
+        "Keep everything from safe-03. Do not change it",
+        "Open CoinServer, delete its code, type the new code"
+      ],
+      "narration": "A cooldown is a waiting time. The server keeps a separate stopwatch for each player. Keep everything from the last lesson, safe three. Then open the CoinServer Script in ServerScriptService, delete all its code, and type the new code."
+    },
+    {
+      "type": "code",
+      "heading": "CoinServer, part 1 of 2: the setup",
+      "language": "luau",
+      "where": "Script: ServerScriptService > CoinServer (delete the old code first)",
+      "code": "-- Script: ServerScriptService > CoinServer\nlocal Players = game:GetService(\"Players\")\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal coinEvent = ReplicatedStorage:WaitForChild(\"CoinEvent\")\nlocal COINS_PER_CLICK = 1\nlocal COOLDOWN = 1\nlocal lastClaim = {}",
+      "narration": "This is the top of the new Script. Cooldown is one, for one second. Last claim is a table. Each player is a key, and the value is the time of their last paid click."
+    },
+    {
+      "type": "code",
+      "heading": "CoinServer, part 2 of 2: the stopwatch",
+      "language": "luau",
+      "where": "Script: ServerScriptService > CoinServer (leave one blank line after part 1)",
+      "code": "coinEvent.OnServerEvent:Connect(function(player)\n\tlocal now = os.clock()\n\tlocal last = lastClaim[player]\n\tif last and now - last < COOLDOWN then\n\t\treturn\n\tend\n\tlastClaim[player] = now\n\n\tlocal leaderstats = player:FindFirstChild(\"leaderstats\")\n\tlocal coins = leaderstats and leaderstats:FindFirstChild(\"Coins\")\n\tif coins then\n\t\tcoins.Value += COINS_PER_CLICK\n\tend\nend)\n\nPlayers.PlayerRemoving:Connect(function(player)\n\tlastClaim[player] = nil\nend)",
+      "narration": "The clock line reads the server's stopwatch, in seconds. If less than one second has passed for this player, return stops the function. No coin. Otherwise the server saves the time and pays. When a player leaves, we erase their entry so the table stays tidy."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket, with your grown-up",
+      "code": "In Roblox Studio my server Script gives 1 coin when a RemoteEvent called CoinEvent fires. I want a cooldown of 1 second for each player, checked on the server, using a table and os.clock(). I will test by clicking very fast for 5 seconds and counting the coins. Please write the server Script and explain why the cooldown must be on the server and why each player needs their own timer.",
+      "narration": "With your grown-up, on the grown-up's account, type this to the AI helper. Say that the cooldown must be checked on the server. Ask it to explain why, and why each player needs their own timer."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: which script has the rule?",
+      "language": "luau",
+      "where": "Sprocket's version, in the LocalScript (not the real rule)",
+      "code": "-- Sprocket's version (has a mistake!)\n-- LocalScript\nlocal ready = true\nbutton.Activated:Connect(function()\n\tif not ready then return end\n\tready = false\n\tcoinEvent:FireServer()\n\ttask.wait(1)\n\tready = true\nend)",
+      "narration": "Sprocket put the cooldown here instead. In your own test it looks perfect. But look at which script has the rule. Pause and see if you can spot the problem."
+    },
+    {
+      "type": "explain",
+      "heading": "The fix: the stopwatch stays on the server",
+      "bullets": [
+        "Sprocket's rule lives on the client, in the LocalScript",
+        "That server Script has no stopwatch at all",
+        "Fix: keep the stopwatch in the server Script",
+        "A client cooldown is fine as an extra. Never the real rule"
+      ],
+      "narration": "The rule lives on the client, and the server Script has no stopwatch at all. The referee would pay every message it gets. The fix is to keep the stopwatch in the server Script. A client cooldown is fine as an extra, to make the button feel nice. It is never the real rule."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test it",
+      "bullets": [
+        "Press Test. Click Get coin fast for about 5 seconds",
+        "You should have about 5 or 6 coins, not 50",
+        "Better check: Server & Clients test with 2 players",
+        "Click fast in one window, once in the other"
+      ],
+      "narration": "Now check the work. Press Test and click as fast as you can for about five seconds. You should have about five or six coins, not fifty. For a better check, run a two player test. Click fast in one window, then once in the other. The second player still gets a coin right away."
+    },
+    {
+      "type": "safety",
+      "heading": "Fair for every player",
+      "bullets": [
+        "The real rule always lives on the server",
+        "Use a table, so one player cannot block the others",
+        "A cooldown stops the server from getting tired",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "A cooldown keeps the game fair and also stops the server from getting tired. Use a table with the player as the key, so one player's click does not block everyone else. And we use AI helpers with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned, and your challenge",
+      "bullets": [
+        "A cooldown is a waiting time checked by the server",
+        "Each player gets their own stopwatch in a table",
+        "Erase a player's entry when they leave",
+        "Challenge: tell the player when they must wait"
+      ],
+      "narration": "The server keeps a stopwatch for each player, and the real rule never lives on the client. Your challenge: tell the player when they must wait. Here is a hint. A second RemoteEvent and FireClient let the server talk back. You will see this in safe ten."
+    }
+  ]
+}

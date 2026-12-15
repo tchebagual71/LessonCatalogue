@@ -1,0 +1,105 @@
+{
+  "id": "rbx-11",
+  "track": "roblox",
+  "title": "Color List Disco: Your First Table (Roblox + AI)",
+  "description": "A disco floor that picks a random color from your own list. A kid and a grown-up learn what a table is, catch Sprocket the robot counting from zero, and test the fix in Roblox Studio. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "beginner scripting",
+    "tables",
+    "math.random"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Color List Disco",
+      "narration": "Our disco floor only knew three colors, always in the same order. What if the floor had a list of your favorite colors and picked one by surprise? Grab a grown-up, open Roblox Studio, and let's build it."
+    },
+    {
+      "type": "explain",
+      "heading": "A table is a list",
+      "bullets": [
+        "A table holds many things under one name",
+        "Each thing in the list has a number",
+        "The numbers start at 1"
+      ],
+      "narration": "Today's one idea is the table. A table is a list. It holds many things under one name, and each thing has a number. In Roblox, those numbers start at one."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the floor",
+      "bullets": [
+        "Start a new Baseplate place",
+        "Insert a Part and rename it DiscoFloor",
+        "Tick Anchored, make it flat and wide, set Material to Neon",
+        "Add a Script inside DiscoFloor and rename it DiscoScript"
+      ],
+      "narration": "Start a new Baseplate place. Insert a part and rename it Disco Floor. Tick Anchored, make it flat and wide, and set its Material to Neon. Then add a Script inside it and rename it Disco Script."
+    },
+    {
+      "type": "code",
+      "heading": "The disco script",
+      "language": "luau",
+      "where": "Script DiscoScript inside the part DiscoFloor",
+      "code": "local floor = script.Parent\n\n-- A table: a list inside curly brackets, with commas between.\nlocal colors = {\n\tColor3.fromRGB(255, 0, 0), -- number 1: red\n\tColor3.fromRGB(255, 255, 0), -- number 2: yellow\n\tColor3.fromRGB(0, 255, 0), -- number 3: green\n\tColor3.fromRGB(0, 170, 255), -- number 4: blue\n\tColor3.fromRGB(170, 0, 255), -- number 5: purple\n}\n\nprint(\"My list has \" .. #colors .. \" colors\")\n\nwhile true do\n\tlocal pick = math.random(1, #colors) -- a number from 1 to 5\n\tfloor.Color = colors[pick] -- the color with that number\n\ttask.wait(0.5)\nend",
+      "narration": "The curly brackets make a table, with commas between the items. The hash mark in front of colors means how many items are in the list. The loop picks a number from one to that many, then sets the floor to the color with that number."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "luau",
+      "where": "Script DiscoScript inside the part DiscoFloor (Sprocket's version, do not use)",
+      "code": "local pick = math.random(0, #colors - 1)",
+      "narration": "We asked Sprocket, our robot helper, to write the pick line. Sprocket is fast, but not always right. Read this line carefully. Can you spot the mistake?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: lists start at 1",
+      "language": "luau",
+      "where": "Script DiscoScript inside the part DiscoFloor",
+      "code": "local pick = math.random(1, #colors)",
+      "narration": "In many other coding languages, lists start at zero. In Roblox, they start at one. When Sprocket's version rolls zero, there is no color with that number, so the floor freezes and a red error shows in the Output window. Purple also never gets picked."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have a neon Part named DiscoFloor with a Script inside it. The script has a table called colors with five Color3 values and a while loop that picks one with math.random(1, #colors). I want to add pink and orange to the list. I will test it by pressing Play and watching for the new colors. Please show the new table and explain how the script knows how long the list is.",
+      "narration": "With your grown-up, on their account, you can ask an AI helper to add more colors. Say what you have, what you want, and how you will test it. Ask it to explain, so you learn instead of just copying."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "Press Play: Output says My list has 5 colors",
+        "The floor jumps between colors every half second",
+        "The same color twice in a row is normal",
+        "Watch for 30 seconds: expect no red errors"
+      ],
+      "narration": "Never just trust the answer. Read every line, then press Play. The Output window should say my list has five colors, and the floor should jump between them in a random order. Watch for thirty seconds and expect no red errors."
+    },
+    {
+      "type": "safety",
+      "heading": "Be kind to eyes",
+      "bullets": [
+        "Fast color swaps can be hard on the eyes",
+        "Keep the wait at 0.3 seconds or longer",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Bright colors that swap quickly can be hard on the eyes. Keep the wait at zero point three seconds or longer. And always use AI helpers together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A table is a list inside curly brackets",
+        "Items are numbered starting at 1",
+        "The hash mark tells you how many items there are",
+        "Challenge: a messages table with three silly strings"
+      ],
+      "narration": "You built a table, counted its items, and picked one at random. Now your challenge. Make a second table called messages with three silly strings, and print a random one each time the color changes. It works just like colors."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "rbx-12",
+  "track": "roblox",
+  "title": "Runway Lights: One Loop for Every Light (Roblox + AI)",
+  "description": "A row of runway lights that light up one after another, go dark, and start again. A kid and a grown-up learn the for loop, catch Sprocket the robot treating a folder like a list, and test the fix in Roblox Studio. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "beginner scripting",
+    "for loops",
+    "GetChildren"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Runway Lights",
+      "narration": "Ten lights in a row. You could write ten scripts. Or you could write one tiny loop that says, do this to every one of them. Grab a grown-up and open Roblox Studio."
+    },
+    {
+      "type": "explain",
+      "heading": "The for loop",
+      "bullets": [
+        "A for loop goes through a list",
+        "It runs the same lines once for each item",
+        "A for loop always finishes"
+      ],
+      "narration": "Today's one idea is the for loop. A for loop goes through a list and runs the same lines once for each item. Eight lights in the list means the lines run eight times."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the lights",
+      "bullets": [
+        "Make a Folder in Workspace and rename it Lights",
+        "Put 6 to 10 anchored Parts in the folder, in a row",
+        "Only parts go in the Lights folder",
+        "Add a Script to ServerScriptService: LightScript"
+      ],
+      "narration": "Start a new Baseplate place. Make a Folder in Workspace and rename it Lights. Put six to ten anchored parts inside it and move them into a row. Then add a Script to Server Script Service and rename it Light Script."
+    },
+    {
+      "type": "code",
+      "heading": "The light script",
+      "language": "luau",
+      "where": "Script LightScript in ServerScriptService",
+      "code": "local lights = workspace.Lights\n\nwhile true do\n\t-- Turn them on, one at a time.\n\tfor _, light in lights:GetChildren() do\n\t\tlight.Material = Enum.Material.Neon\n\t\tlight.Color = Color3.fromRGB(255, 255, 0)\n\t\ttask.wait(0.2)\n\tend\n\n\ttask.wait(1)\n\n\t-- Turn them all off together.\n\tfor _, light in lights:GetChildren() do\n\t\tlight.Material = Enum.Material.SmoothPlastic\n\t\tlight.Color = Color3.fromRGB(80, 80, 80)\n\tend\n\n\ttask.wait(1)\nend",
+      "narration": "Get Children makes a table of everything inside the folder. The for loop goes through that table, and each time around, light is the next part. The first loop has a wait inside, so the lights come on one by one. The second has no wait, so they all go dark together."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "luau",
+      "where": "Script LightScript in ServerScriptService (Sprocket's version, do not use)",
+      "code": "for i = 1, #lights do\n\tlights[i].Material = Enum.Material.Neon\nend",
+      "narration": "We asked Sprocket, our robot helper, to write the loop. Sprocket is fast, but not always right. Read these three lines carefully. Can you spot the mistake?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: ask the folder for its children",
+      "language": "luau",
+      "where": "Script LightScript in ServerScriptService",
+      "code": "for _, light in lights:GetChildren() do\n\tlight.Material = Enum.Material.Neon\nend",
+      "narration": "With Sprocket's version, no lights come on, and the Output window shows a red error. Lights is a Folder, not a table, so you cannot ask how long it is. You have to ask the folder for a table of its children first."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have a Folder named Lights in Workspace with anchored Parts in it, and a Script in ServerScriptService that uses a for loop over lights:GetChildren() to light them up one at a time. I want the lights to also switch off one at a time. I will test it by pressing Play and watching the row. Please show the code and explain what GetChildren gives back.",
+      "narration": "With your grown-up, on their account, you can ask an AI helper to make the lights switch off one at a time too. Say what you have, what you want, and how you will test it. Ask it to explain what it wrote."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "Press Play: lights turn glowing yellow one at a time",
+        "One second later they all turn dark gray together",
+        "One second later the show starts again",
+        "A jumbled order is okay"
+      ],
+      "narration": "Never just trust the answer. Read every line, then press Play. The parts should turn glowing yellow one at a time, then all go dark gray together, then start again. If they come on in a jumbled order, that is okay."
+    },
+    {
+      "type": "safety",
+      "heading": "Keep it tidy",
+      "bullets": [
+        "Keep only parts in the Lights folder",
+        "Keep the script in ServerScriptService",
+        "A tidy project is easier to share with a helper",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Folders keep your Explorer tidy, and a tidy project is easier to share with a friend or a grown-up helper. Keep only parts in the Lights folder, or the loop breaks with an error. And use AI helpers together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A for loop runs once for each item in a list",
+        "GetChildren makes a table of what is in a folder",
+        "A wait inside the loop makes things go one by one",
+        "Challenge: a random color for every light"
+      ],
+      "narration": "You wrote one loop that handles every light, however many you add. Now your challenge. Give every light a random color from a table instead of yellow. You built that pick in the last lesson. Do it inside the first for loop."
+    }
+  ]
+}

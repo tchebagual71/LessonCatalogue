@@ -1,0 +1,104 @@
+{
+  "id": "safe-05",
+  "track": "roblox-safety",
+  "title": "Are You Really There? Server Distance Checks (Roblox + AI)",
+  "description": "A treasure chest should only pay coins to a player who is standing next to it. In this lesson a kid and a grown-up ask an AI for help, spot its mistake, and write a server script that measures the distance itself. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "sanity check",
+    "remote events"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Are You Really There?",
+      "narration": "Sprocket opens the treasure chest from the other side of the map. Long robot arms? No. The referee forgot to look where Sprocket was standing. Grab a grown-up, open Roblox Studio, and let's fix it together."
+    },
+    {
+      "type": "explain",
+      "heading": "A sanity check",
+      "bullets": [
+        "The server asks: does this make sense?",
+        "Here: is the player close enough to the chest?",
+        "We build a chest and an Open chest button",
+        "The server pays 5 coins only if you are near"
+      ],
+      "narration": "A sanity check is the server asking, does this make sense? Today the server checks that the player is close enough to the chest. If your character is near, the server pays five coins. If not, no coins."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: who measured?",
+      "language": "luau",
+      "where": "Sprocket's version (has a mistake! do not use this one)",
+      "code": "-- Sprocket's version (has a mistake!)\n-- client\nchestEvent:FireServer(root.Position)\n-- server\nchestEvent.OnServerEvent:Connect(function(player, position)\n\tif (position - chest.Position).Magnitude <= 12 then\n\t\tplayer.leaderstats.Coins.Value += 5\n\tend\nend)",
+      "narration": "Sprocket wrote this version. Can you spot the mistake? Ask, who measured? The position comes from the client's message. That is a wish, not a fact. A client could say it is standing next to the chest when it is far away."
+    },
+    {
+      "type": "code",
+      "heading": "The button script",
+      "language": "luau",
+      "where": "LocalScript: StarterGui > ChestGui > ChestButton > ChestClient",
+      "code": "-- LocalScript: StarterGui > ChestGui > ChestButton > ChestClient\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal chestEvent = ReplicatedStorage:WaitForChild(\"ChestEvent\")\nlocal button = script.Parent\n\nbutton.Activated:Connect(function()\n\tchestEvent:FireServer()\nend)",
+      "narration": "Here is the fix. The button's local script sends nothing at all. It only tells the server that the button was clicked. The server will find out where the player is by itself."
+    },
+    {
+      "type": "code",
+      "heading": "The server script, part 1 of 2",
+      "language": "text",
+      "where": "Script: ServerScriptService > ChestServer",
+      "code": "-- Script: ServerScriptService > ChestServer\nlocal Players = game:GetService(\"Players\")\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal chestEvent = ReplicatedStorage:WaitForChild(\"ChestEvent\")\nlocal chest = workspace:WaitForChild(\"TreasureChest\")\nlocal MAX_DISTANCE = 12\nlocal COOLDOWN = 3\nlocal lastOpen = {}\nchestEvent.OnServerEvent:Connect(function(player)\n\tlocal now = os.clock()\n\tif lastOpen[player] and now - lastOpen[player] < COOLDOWN then return end\n\tlocal character = player.Character\n\tlocal root = character and character:FindFirstChild(\"HumanoidRootPart\")\n\tif not root then return end\n\tlocal distance = (root.Position - chest.Position).Magnitude\n\tif distance > MAX_DISTANCE then\n\t\tprint(player.Name .. \" is too far away: \" .. math.floor(distance) .. \" studs\")\n\t\treturn\n\tend",
+      "narration": "This is the server script. It finds the middle of your character, called the humanoid root part. It subtracts the chest position and takes the magnitude. That gives the distance in studs. Too far? The server prints a note and stops."
+    },
+    {
+      "type": "code",
+      "heading": "The server script, part 2 of 2",
+      "language": "text",
+      "where": "Script: ServerScriptService > ChestServer",
+      "code": "\tlastOpen[player] = now\n\tlocal leaderstats = player:FindFirstChild(\"leaderstats\")\n\tlocal coins = leaderstats and leaderstats:FindFirstChild(\"Coins\")\n\tif coins then\n\t\tcoins.Value += 5\n\tend\nend)\n\nPlayers.PlayerRemoving:Connect(function(player)\n\tlastOpen[player] = nil\nend)",
+      "narration": "If you are close enough, the server remembers the time and adds five coins. The cooldown from the last lesson is still here, because every reward needs one. The last part cleans up when a player leaves."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "In Roblox Studio I have an anchored part called TreasureChest in Workspace and a RemoteEvent called ChestEvent. When a player clicks a button, the server should give 5 coins only if that player's character is within 12 studs of the chest. The server must measure the distance itself. I will test by clicking far away and then close up. Please write the server Script and explain how Magnitude works.",
+      "narration": "With your grown-up, on the grown-up's account, type this to the AI. It says what you have, what the server must do, and how you will test. It also asks the AI to explain how magnitude works."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the AI's work",
+      "bullets": [
+        "Press Test. Click Open chest at the spawn: no coins",
+        "Output shows you are too far, with the distance",
+        "Walk up to the chest and click: 5 coins",
+        "Click again at once: nothing. Wait 3 seconds"
+      ],
+      "narration": "Now check the work. Read the script and ask, who measured? Then press Test. Click from the spawn, and you should get no coins. Walk right up to the chest and click again. Then click at once to check the cooldown."
+    },
+    {
+      "type": "safety",
+      "heading": "The server measures",
+      "bullets": [
+        "The server looks up the position itself",
+        "Never ask the client: where are you?",
+        "Sanity checks protect honest players",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Here is the rule. The server looks up the position itself. It never asks the client where it is. Sanity checks protect the honest players who really walked all the way there."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A sanity check asks: does this make sense?",
+        "Magnitude gives the distance in studs",
+        "Chest too big? Pick a bigger MAX_DISTANCE",
+        "Challenge: turn the chest gold for 1 second"
+      ],
+      "narration": "You learned that the server should measure the distance. If the chest is big, read the distance in Output and pick a number a bit larger. Your challenge: make the chest turn gold for one second when it opens. Change the chest color on the server, wait one second, then change it back."
+    }
+  ]
+}

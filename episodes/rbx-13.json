@@ -1,0 +1,114 @@
+{
+  "id": "rbx-13",
+  "track": "roblox",
+  "title": "Coin Collector: Build a Scoreboard with leaderstats (Roblox + AI)",
+  "description": "A scoreboard with a Coins score, and coins that vanish when you grab them and come back three seconds later. A kid and a grown-up learn about leaderstats, catch Sprocket the robot mixing up two kinds of script, and test the fix in Roblox Studio. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "beginner scripting",
+    "leaderstats",
+    "scoreboard",
+    "debounce"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Coin Collector",
+      "narration": "A game feels real when it keeps score. Let's put your name on a scoreboard and fill the map with coins to grab. Grab a grown-up and open Roblox Studio."
+    },
+    {
+      "type": "explain",
+      "heading": "The leaderstats folder",
+      "bullets": [
+        "leaderstats is a specially named folder",
+        "Put a number in it and Roblox shows it on the scoreboard",
+        "The name must be exactly leaderstats, all lowercase"
+      ],
+      "narration": "Today's one idea is leader stats. It is a specially named folder. Put a number in it, and Roblox shows that number on the scoreboard. The name must be spelled exactly right, all lowercase."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the place",
+      "bullets": [
+        "Add a Script to ServerScriptService: Leaderboard",
+        "Insert a Part and rename it Coin",
+        "Tick Anchored, un-tick CanCollide, make it small and yellow",
+        "Add a Script inside Coin and rename it CoinScript"
+      ],
+      "narration": "Start a new Baseplate place. Add a Script to Server Script Service and rename it Leaderboard. Then make a small yellow part named Coin, with a Script inside named Coin Script. Finish that script before you duplicate the coin, so every copy gets it."
+    },
+    {
+      "type": "code",
+      "heading": "The Leaderboard script",
+      "language": "luau",
+      "where": "Script Leaderboard in ServerScriptService",
+      "code": "local Players = game:GetService(\"Players\")\n\nlocal function onPlayerAdded(player)\n\tlocal leaderstats = Instance.new(\"Folder\")\n\tleaderstats.Name = \"leaderstats\" -- must be spelled exactly like this\n\n\tlocal coins = Instance.new(\"IntValue\") -- holds a whole number\n\tcoins.Name = \"Coins\"\n\tcoins.Value = 0\n\tcoins.Parent = leaderstats\n\n\tleaderstats.Parent = player\nend\n\nPlayers.PlayerAdded:Connect(onPlayerAdded)\n\n-- Also set up anyone who got here before this script started.\nfor _, player in Players:GetPlayers() do\n\tonPlayerAdded(player)\nend",
+      "narration": "Player Added is an event that fires each time a player joins. Our function makes a folder named leader stats and puts it inside the player. Inside the folder is an Int Value, which holds one whole number. Its name, Coins, is the title on the scoreboard."
+    },
+    {
+      "type": "code",
+      "heading": "The coin script",
+      "language": "luau",
+      "where": "Script CoinScript inside the part Coin",
+      "code": "local Players = game:GetService(\"Players\")\nlocal coin = script.Parent\nlocal ready = true\n\nlocal function onTouch(hit)\n\t-- Which player owns the character that touched me?\n\tlocal player = Players:GetPlayerFromCharacter(hit.Parent)\n\n\tif player and ready then\n\t\tready = false\n\t\tlocal coins = player.leaderstats.Coins\n\t\tcoins.Value = coins.Value + 1\n\t\tcoin.Transparency = 1 -- hide the coin\n\t\ttask.wait(3)\n\t\tcoin.Transparency = 0 -- bring it back\n\t\tready = true\n\tend\nend\n\ncoin.Touched:Connect(onTouch)",
+      "narration": "This script asks which player owns the character that touched the coin. If the toucher is not a player, it gets nil, and nothing happens. Then it adds one to that player's Coins, hides the coin for three seconds, and brings it back. Ready is a debounce, so one grab counts once."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "luau",
+      "where": "Script CoinScript inside the part Coin (Sprocket's version, do not use)",
+      "code": "local function onTouch(hit)\n\tlocal player = game.Players.LocalPlayer\n\tplayer.leaderstats.Coins.Value = player.leaderstats.Coins.Value + 1\nend",
+      "narration": "We asked Sprocket, our robot helper, to write the coin function. Sprocket is fast, but not always right. Read it carefully, and remember where this script runs. Can you spot the mistake?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: find the player from the touch",
+      "language": "luau",
+      "where": "Script CoinScript inside the part Coin",
+      "code": "local player = Players:GetPlayerFromCharacter(hit.Parent)",
+      "narration": "With Sprocket's version, the score stays at zero and a red error shows in the Output window. Local Player only exists inside a Local Script, which runs on one player's own computer. Ours is a server Script, so we find the player from the thing that touched the coin."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Studio. I have a Script in ServerScriptService that creates a leaderstats folder with an IntValue named Coins for each player. I also have a Part named Coin with a Script inside it that adds 1 to the player's Coins on touch, with a debounce. I want a rare red coin that is worth 5. I will test it by pressing Play, touching the coin and reading the scoreboard. Please show the code for a normal Script (not a LocalScript) and explain how the script finds the right player.",
+      "narration": "With your grown-up, on their account, you can ask an AI helper for a rare red coin worth five. Say what you have, what you want, and how you will test it. Say you want a normal Script, and ask how it finds the right player."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "Press Play: scoreboard shows your name and Coins at 0",
+        "Walk into the coin: it vanishes, Coins goes to exactly 1",
+        "Wait 3 seconds: the coin comes back",
+        "Stop, duplicate the coin, Play: each coin works by itself"
+      ],
+      "narration": "Never just trust the answer. Read every line, then press Play. You should see a scoreboard with Coins at zero. Walk into the coin, and Coins should go to exactly one. After three seconds the coin comes back."
+    },
+    {
+      "type": "safety",
+      "heading": "Stay safe",
+      "bullets": [
+        "Real games never ask for your password",
+        "If a game or a person does, tell a grown-up",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Real games never ask for your password. If a game or a person does, tell a grown-up. And always use AI helpers together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A folder named leaderstats makes the scoreboard",
+        "An IntValue holds one whole number",
+        "Find the player from what touched the coin",
+        "Challenge: coins worth a random amount from 1 to 3"
+      ],
+      "narration": "You built a scoreboard and a coin that counts exactly once. Now your challenge. Make each coin worth a random amount from one to three. Here is a hint. Math random can replace the one."
+    }
+  ]
+}

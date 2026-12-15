@@ -1,0 +1,117 @@
+{
+  "id": "bug-09",
+  "track": "bug-hunt",
+  "title": "Bug Hunters: The Scoreboard That Was Never There (Minecraft)",
+  "description": "Sprocket wants a coin counter on the side of the screen in Minecraft Java Edition 26.4, but the chat turns red twice. A kid and a grown-up read the red message and learn that you have to make a thing before you can use it. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "minecraft commands",
+    "scoreboard",
+    "coding for kids",
+    "debugging",
+    "learn to code with ai"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Case of the Scoreboard That Was Never There",
+      "narration": "New game, new world. Sprocket wants a coin counter on the side of the screen in Minecraft. Sprocket types the commands. The chat turns red. Twice. Where is the scoreboard? Maybe it was never there."
+    },
+    {
+      "type": "explain",
+      "heading": "Set the scene",
+      "bullets": [
+        "Minecraft Java Edition 26.4. Not for Bedrock Edition",
+        "With your grown-up, create a new world",
+        "Game Mode Creative, Allow Commands ON",
+        "Press T for chat. No command blocks, no datapack"
+      ],
+      "narration": "This case is for Minecraft Java Edition twenty-six point four. It is not for Bedrock Edition. With your grown-up, create a new world in Creative, with Allow Commands on. Press T to open chat. Commands in chat start with a slash. Type each one in chat, one at a time, in order."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket's commands (the broken version)",
+      "language": "mcfunction",
+      "where": "Minecraft Java Edition 26.4 chat, one command at a time, in order (the broken version)",
+      "code": "/scoreboard objectives setdisplay sidebar coins\n/scoreboard players add @s coins 1",
+      "narration": "Here are Sprocket's two commands. Both fail. Each time, chat shows a red message that says the scoreboard objective named coins is unknown. No scoreboard shows up. Pause the video and hunt the bug."
+    },
+    {
+      "type": "explain",
+      "heading": "Read the clues",
+      "bullets": [
+        "Red message: the objective named coins is unknown",
+        "Chat shows your command again, with a marker at the problem",
+        "The word coins turns red as you type it",
+        "Like a runtime error: spelled right, but something is missing"
+      ],
+      "narration": "Read the red message. Which word does Minecraft not know? There is another clue before you even press Enter. The word coins turns red as you type it. Line one says show coins on the sidebar. Line two says add one to coins. Which line says make coins?"
+    },
+    {
+      "type": "explain",
+      "heading": "The bug: a line is missing",
+      "bullets": [
+        "No line is wrong. A line is missing",
+        "Sprocket used the objective coins but never created it",
+        "An objective is the list that holds the scores",
+        "dummy means the score only changes when a command changes it"
+      ],
+      "narration": "No line is wrong. A line is missing. Sprocket used the objective called coins but never created it. An objective is the list that holds the scores, and Minecraft cannot show or change a list that does not exist. You have to make a thing before you can use it."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am using Minecraft Java Edition 26.4. I type commands in chat. No datapack.\nI want a coin counter on the sidebar.\nI typed these two commands in this order:\n/scoreboard objectives setdisplay sidebar coins\n/scoreboard players add @s coins 1\nI expected a scoreboard on the right of the screen.\nInstead both commands failed with this red message:\n(type the red message here, word for word)\nWhat did I forget to do first? Please give me the commands in the right order for my version.",
+      "narration": "With your grown-up, on their account, you can ask an AI helper. Say your Minecraft version and that you type commands in chat. Give the commands in order, and the red message word for word. Then ask what you forgot to do first."
+    },
+    {
+      "type": "code",
+      "heading": "The fixed commands",
+      "language": "mcfunction",
+      "where": "Minecraft Java Edition 26.4 chat, one command at a time, in order",
+      "code": "/scoreboard objectives add coins dummy\n/scoreboard objectives setdisplay sidebar coins\n/scoreboard players add @s coins 1",
+      "narration": "Here is the fix. A new first command creates the objective called coins. The word dummy means this score only changes when a command changes it. After that, the other two commands have something to work with."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the fix yourself",
+      "bullets": [
+        "Command 1: a normal message says a new objective was created",
+        "Command 2: a message about the display slot. Nothing on screen yet",
+        "Command 3: the scoreboard shows your name and the number 1",
+        "Type command 3 again: the number goes up to 2"
+      ],
+      "narration": "Test each command. The first gives a normal message that a new objective was created. The second gives a message about the display slot, but nothing on the side of the screen yet. That is fine, the list is still empty. The third shows your player name and the number one. Type it again and it goes up to two."
+    },
+    {
+      "type": "safety",
+      "heading": "Commands change things for everyone",
+      "bullets": [
+        "Only run commands in your own world",
+        "Or where the owner says you may",
+        "Use AI with a grown-up, on the grown-up's account",
+        "Check the AI's commands for your version before you trust them"
+      ],
+      "narration": "Only run commands in your own world, or where the owner says you may, because commands can change things for everyone. Use AI helpers together with a grown-up, on the grown-up's account. And test what the helper gives you, one command at a time."
+    },
+    {
+      "type": "code",
+      "heading": "Challenge: the first works, the next two fail",
+      "language": "mcfunction",
+      "where": "Minecraft Java Edition 26.4 chat, one command at a time, in order (challenge: this one has a slip)",
+      "code": "/scoreboard objectives add coins dummy\n/scoreboard objectives setdisplay sidebar Coins\n/scoreboard players add @s Coins 1",
+      "narration": "Here is your challenge. You removed the old objective to start again. Then Sprocket typed these three commands. The first one works. The next two fail. Look closely at every letter."
+    },
+    {
+      "type": "recap",
+      "heading": "Case closed",
+      "bullets": [
+        "Make a thing before you use it",
+        "Create the objective first, then show it, then add to it",
+        "A word that turns red as you type is already a problem",
+        "Challenge: why do Sprocket's last two commands fail?"
+      ],
+      "narration": "Case closed, detective. Create the objective first, then show it, then add to it. Watch the colours while you type. If a word turns red before you press Enter, stop and fix it there. Now try the challenge. Why do Sprocket's last two commands fail?"
+    }
+  ]
+}

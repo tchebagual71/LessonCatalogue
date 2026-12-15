@@ -1,0 +1,116 @@
+{
+  "id": "bug-01",
+  "track": "bug-hunt",
+  "title": "Bug Hunters: The Brick With the Wrong Name (Roblox Luau)",
+  "description": "Sprocket the robot wrote a script to make a brick glow like lava, but the brick stays grey. Hunt the bug with us, read the red message in the Output window, and learn why capital letters matter in code. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "debugging",
+    "bug hunting",
+    "learn to code with ai",
+    "spelling bugs"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Case of the Brick With the Wrong Name",
+      "narration": "Sprocket wrote a script to make a brick glow like lava. Sprocket pressed Play. The brick stayed grey and boring. Who is to blame? One tiny letter."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the case",
+      "bullets": [
+        "New Baseplate, with the Output window open",
+        "Add a Part to Workspace, named exactly LavaBrick",
+        "Turn Anchored on",
+        "Add a Script, not a LocalScript, to ServerScriptService"
+      ],
+      "narration": "Grab a grown-up and open Roblox Studio with a new Baseplate. Add a part to Workspace and name it Lava Brick, with a capital L, a capital B, and no space. Turn Anchored on. Then put a Script in Server Script Service and leave its name as Script."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket's broken code",
+      "language": "luau",
+      "where": "Script in ServerScriptService (broken version)",
+      "code": "local brick = workspace.Lavabrick\nbrick.BrickColor = BrickColor.new(\"Bright red\")\nbrick.Material = Enum.Material.Neon\nprint(\"The brick is glowing!\")",
+      "narration": "Delete the starter line and type Sprocket's code. Line one finds the brick. Lines two and three turn it bright red and make it glow. Line four prints a message. It looks fine, but one bug is hiding in here."
+    },
+    {
+      "type": "explain",
+      "heading": "What goes wrong",
+      "bullets": [
+        "The brick stays grey",
+        "Red message: Lavabrick is not a valid member of Workspace",
+        "It names line 1, so lines 2, 3 and 4 never ran",
+        "This is a runtime error"
+      ],
+      "narration": "Press Play. The brick stays grey, and a red message shows up in Output. It names line one, and says something is not a valid member of Workspace. The script started, then crashed. This is called a runtime error."
+    },
+    {
+      "type": "explain",
+      "heading": "Pause and hunt the bug",
+      "bullets": [
+        "What number comes right after the word Script?",
+        "Look in the Explorer. What is in Workspace?",
+        "Check the name letter by letter. Look hard at the letter b"
+      ],
+      "narration": "Pause the video and hunt. Read the red message for the line number. Look in the Explorer to see what is really in Workspace. Then put the name in the code next to the name in the Explorer, and check each letter. Look hard at the letter b."
+    },
+    {
+      "type": "code",
+      "heading": "The fix: a capital B",
+      "language": "luau",
+      "where": "Script in ServerScriptService",
+      "code": "local brick = workspace.LavaBrick\nbrick.BrickColor = BrickColor.new(\"Bright red\")\nbrick.Material = Enum.Material.Neon\nprint(\"The brick is glowing!\")",
+      "narration": "Did you spot it? The part is named Lava Brick with a capital B. The code had a small b. To a computer, those are two different names. It looked for the wrong name, found nothing, and stopped. Here is the fixed code."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am learning Roblox Luau. My script should turn a part red and make it glow.\nInstead the part stays grey.\nThe Output window says:\nServerScriptService.Script:1: Lavabrick is not a valid member of Workspace \"Workspace\"\nMy part is in Workspace. Its name in the Explorer is LavaBrick.\nHere is my whole script:\n(paste the script here)\nWhat is wrong on line 1? Please explain it simply and change only what is needed.",
+      "narration": "You can ask an AI helper too, with your grown-up, on their account. Say what you expected and what happened instead. Copy in the exact red message and the name from the Explorer. Then ask it to explain simply and change only what is needed."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the fix yourself",
+      "bullets": [
+        "Stop the game, then change line 1 to workspace.LavaBrick",
+        "Press Play: the brick should be bright red and glowing",
+        "Output should print: The brick is glowing!",
+        "Tip: copy names from the Explorer, do not trust memory"
+      ],
+      "narration": "Never just trust the answer. Test it. Stop the game, fix line one, and press Play. You should expect a bright red glowing brick, the glowing message in Output, and no red message. Next time, copy the name from the Explorer and check it letter by letter."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "A spelling slip is the most common bug in the world",
+        "Never tease anyone for one. That includes robots",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "A spelling slip is the most common bug in the world, so never tease anyone for one. That includes robots. And remember, AI tools are for using together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "code",
+      "heading": "Challenge: Sprocket slipped again",
+      "language": "luau",
+      "where": "Script in ServerScriptService (broken version, find the slip)",
+      "code": "local brick = workspace.LavaBrick\nbrick.Brickcolor = BrickColor.new(\"Bright red\")\nbrick.Material = Enum.Material.Neon\nprint(\"The brick is glowing!\")",
+      "narration": "Here is your challenge. Sprocket fixed line one, then slipped somewhere new. The part is still named Lava Brick. Read each line slowly and look at the capital letters."
+    },
+    {
+      "type": "recap",
+      "heading": "Case closed",
+      "bullets": [
+        "Computers are picky about spelling and capitals",
+        "LavaBrick and Lavabrick are two different names",
+        "The red message tells you the line number",
+        "Challenge: find Sprocket's new slip"
+      ],
+      "narration": "Case closed. Computers are very picky about spelling and capital letters. The red message tells you which line to look at. Now pause, and find Sprocket's new slip in the challenge code."
+    }
+  ]
+}

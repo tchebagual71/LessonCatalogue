@@ -1,0 +1,118 @@
+{
+  "id": "bug-07",
+  "track": "bug-hunt",
+  "title": "Bug Hunters: The Missing Number Zero (Luau Lists Start at 1)",
+  "description": "Sprocket's traffic light brick should go red, yellow, green, but it crashes before it shows even one colour. A kid and a grown-up read the error, find the loop that starts in the wrong place, and fix it. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "debugging",
+    "for loops",
+    "lists",
+    "learn to code with ai"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Case of the Missing Number Zero",
+      "narration": "Sprocket made a traffic light brick. Red, yellow, green. It should count through three colours. It crashes before it shows even one. Sprocket started counting in the wrong place."
+    },
+    {
+      "type": "explain",
+      "heading": "Set the scene",
+      "bullets": [
+        "Start from a new Baseplate with the Output window open",
+        "Add a Part in Workspace named exactly TrafficBrick",
+        "Switch Anchored ON",
+        "Add a Script in ServerScriptService"
+      ],
+      "narration": "Start a new Baseplate and open the Output window. Add a part in Workspace named exactly Traffic Brick, written as one word. Switch Anchored on. Then add a Script in Server Script Service."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket's code (the broken version)",
+      "language": "luau",
+      "where": "Script in ServerScriptService (the broken version)",
+      "code": "local brick = workspace.TrafficBrick\nlocal colors = {\"Bright red\", \"Bright yellow\", \"Bright green\"}\n\nfor i = 0, #colors do\n    print(\"Color \" .. i .. \" is \" .. colors[i])\n    brick.BrickColor = BrickColor.new(colors[i])\n    task.wait(1)\nend",
+      "narration": "Here is Sprocket's code. Press Play. The brick does not change colour at all, and a red message shows up in the Output. It happens on the very first trip around the loop. Pause the video and hunt the bug."
+    },
+    {
+      "type": "explain",
+      "heading": "Read the red message",
+      "bullets": [
+        "Script:5: attempt to concatenate string with nil",
+        "Concatenate is a big word for glue together",
+        "This is a runtime error, on line 5",
+        "Something on line 5 is nil, which means nothing"
+      ],
+      "narration": "The message says attempt to concatenate string with nil, on line five. Concatenate is a big word for glue together. Nil means nothing. So something on line five is nothing. This is a runtime error. What is the counter on the first trip around the loop?"
+    },
+    {
+      "type": "explain",
+      "heading": "The bug: lists start at 1",
+      "bullets": [
+        "Line 4 starts the loop at 0",
+        "Luau lists start at 1. There is nothing at place 0",
+        "Red is 1, yellow is 2, green is 3",
+        "Many other languages start at 0, so AI helpers mix them up"
+      ],
+      "narration": "Line four starts the loop at zero. But Luau lists start at one. Red is one, yellow is two, green is three. There is nothing at place zero, so line five tries to glue nil onto some words and crashes. Many other coding languages do start at zero, and AI helpers sometimes mix them up."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "My Roblox Luau script should change a part to red, then yellow, then green.\nInstead the part does not change at all.\nThe Output window says:\nServerScriptService.Script:5: attempt to concatenate string with nil\nHere is my whole script:\n(paste the script here)\nWhat is nil on line 5, and why? Remember this is Luau, not another language.",
+      "narration": "With your grown-up, on their account, you can ask an AI helper. Say what the script should do, what happened instead, and copy the red message. Paste your whole script. Then remind the helper that this is Luau, not another language."
+    },
+    {
+      "type": "code",
+      "heading": "The fixed code",
+      "language": "luau",
+      "where": "Script in ServerScriptService",
+      "code": "local brick = workspace.TrafficBrick\nlocal colors = {\"Bright red\", \"Bright yellow\", \"Bright green\"}\n\nfor i = 1, #colors do\n    print(\"Color \" .. i .. \" is \" .. colors[i])\n    brick.BrickColor = BrickColor.new(colors[i])\n    task.wait(1)\nend",
+      "narration": "Here is the fix. Only one thing changed. The zero on line four is now a one. The loop starts at the first colour in the list and goes up to the last one."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the fix yourself",
+      "bullets": [
+        "Stop the game. Change the 0 on line 4 to 1. Press Play",
+        "The brick goes red, yellow, green, one second apart",
+        "Output prints Color 1, Color 2 and Color 3 lines",
+        "No red error. The brick stays green at the end"
+      ],
+      "narration": "Now test it. Press Play. The brick should go red, then yellow, then green, one second apart. The Output should print three lines, one for each colour, with no red error. The brick stays green at the end."
+    },
+    {
+      "type": "safety",
+      "heading": "Check the helper's work",
+      "bullets": [
+        "Wrong-language code is not the AI being sneaky",
+        "It just needs you to check its work",
+        "Use AI with a grown-up, on the grown-up's account",
+        "Check the first trip and the last trip of every loop"
+      ],
+      "narration": "If an AI helper gives you code from the wrong language, it is not being sneaky. It just needs you to check its work. Use AI helpers together with a grown-up, on the grown-up's account. For any loop, check the first trip and the last trip by hand."
+    },
+    {
+      "type": "code",
+      "heading": "Challenge: it never turns green",
+      "language": "luau",
+      "where": "Script in ServerScriptService (challenge: this one has a slip)",
+      "code": "local brick = workspace.TrafficBrick\nlocal colors = {\"Bright red\", \"Bright yellow\", \"Bright green\"}\n\nfor i = 1, #colors - 1 do\n    print(\"Color \" .. i .. \" is \" .. colors[i])\n    brick.BrickColor = BrickColor.new(colors[i])\n    task.wait(1)\nend",
+      "narration": "Here is your challenge. There is no red error this time. But the brick never turns green. Write down what the counter is on each trip around the loop, and look hard at the last trip."
+    },
+    {
+      "type": "recap",
+      "heading": "Case closed",
+      "bullets": [
+        "In Luau, a list starts at number 1",
+        "There is nothing at number 0. It is nil",
+        "Most loop bugs hide at the two ends",
+        "Challenge: why does the brick never turn green?"
+      ],
+      "narration": "Case closed, detective. In Luau, a list starts at number one, and there is nothing at number zero. Most loop bugs hide at the two ends, so check the first trip and the last trip. Now try the challenge. Why does the brick never turn green?"
+    }
+  ]
+}

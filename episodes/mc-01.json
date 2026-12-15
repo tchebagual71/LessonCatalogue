@@ -1,0 +1,117 @@
+{
+  "id": "mc-01",
+  "track": "minecraft",
+  "title": "Minecraft Commands Are Code: Your First Five Commands",
+  "description": "Type five commands in Minecraft Java Edition 26.4 and learn the parts of a command: the name, who it is for, and the details. A kid and a grown-up also ask an AI helper for a named sword, spot its old-style mistake, and fix it. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "minecraft commands",
+    "coding for kids",
+    "learn to code with ai",
+    "give command",
+    "teleport command",
+    "item components"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Commands Are Code",
+      "narration": "What if you could type one line and fly twenty blocks into the sky? You can. That line is code. Grab a grown-up and open a Creative world with commands on. This lesson is for Minecraft Java Edition 26.4."
+    },
+    {
+      "type": "explain",
+      "heading": "A command has parts",
+      "bullets": [
+        "The command name, like /give",
+        "Who it is for: @s means \"me\"",
+        "The details: what, and how many",
+        "Press T to open chat, F3 to see your XYZ"
+      ],
+      "narration": "A command is an instruction with parts. First comes the command name. Then who it is for. Then the details, like what item and how many. Press T to open chat, and press F3 to see your coordinates."
+    },
+    {
+      "type": "code",
+      "heading": "The super start commands",
+      "language": "mcfunction",
+      "where": "Type in chat (one line at a time)",
+      "code": "/say Hello! I am learning to code.\n/give @s minecraft:cookie 5\n/tp @s ~ ~20 ~\n/tp @s 0 100 0\n/give @s minecraft:stick[minecraft:custom_name={text:\"Magic Wand\",color:\"light_purple\",italic:false}]",
+      "narration": "Here are five commands. Type them in chat, one line at a time. You get a hello message, five cookies, a sky jump, a trip to an exact spot, and a stick named Magic Wand."
+    },
+    {
+      "type": "explain",
+      "heading": "Reading the numbers",
+      "bullets": [
+        "X is east and west, Y is up and down, Z is north and south",
+        "~ means \"from where I am now\"",
+        "~ ~20 ~ is same X, 20 blocks up, same Z",
+        "0 100 0 has no ~, so it is an exact spot"
+      ],
+      "narration": "Coordinates are three numbers. X is east and west, Y is up and down, and Z is north and south. The squiggle sign is called a tilde. It means, start from where I am now. Keep the tilde and its number stuck together, with no space."
+    },
+    {
+      "type": "explain",
+      "heading": "Square brackets hold item components",
+      "bullets": [
+        "Square brackets come right after the item name",
+        "They hold extra facts about the item",
+        "custom_name gives the stick its name",
+        "color makes the letters light purple"
+      ],
+      "narration": "Look at the last command again. The square brackets after the stick hold item components. They are extra facts about the item, like its name. That is how a plain stick becomes a Magic Wand in light purple letters."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I have a Creative world with commands on. I want one /give command that gives me a diamond sword named \"Dragon Blade\" in gold text. Please use the item component syntax with square brackets, not the old NBT curly-bracket syntax. I will test it by typing it in chat and reading the item name. Please explain each part of the command.",
+      "narration": "Now let's ask Sprocket, our robot helper, for a named sword. Type this with your grown-up, on their account. We say our game version, what we want, how we will test it, and we ask for each part to be explained."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "mcfunction",
+      "where": "Sprocket's answer (do not use this one)",
+      "code": "/give @p diamond_sword{display:{Name:'{\"text\":\"Dragon Blade\",\"color\":\"gold\"}'}} 1",
+      "narration": "Sprocket is friendly and fast, but not always right. Look closely at this answer. There are curly brackets right after the item name, and the word display. That is the old way. In version 26.4 the chat box turns the command red and it will not run."
+    },
+    {
+      "type": "code",
+      "heading": "The fix for 26.4",
+      "language": "mcfunction",
+      "where": "Type in chat",
+      "code": "/give @p minecraft:diamond_sword[minecraft:custom_name={text:\"Dragon Blade\",color:\"gold\",italic:false}] 1",
+      "narration": "Here is the correct version for 26.4. The item name is followed by square brackets, with a custom name inside. The name is Dragon Blade and the color is gold."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "/say: your message shows with your name in front",
+        "Cookie line: 5 cookies in your inventory",
+        "/tp @s 0 100 0: F3 shows XYZ close to 0 100 0",
+        "Wand line: a stick named Magic Wand in light purple"
+      ],
+      "narration": "Always check what a helper wrote. Read each part and ask what it does. Then test each line and compare it with what you expected. Five cookies. A jump of twenty blocks. Coordinates close to zero, one hundred, zero. A stick named Magic Wand."
+    },
+    {
+      "type": "safety",
+      "heading": "Your world, your rules",
+      "bullets": [
+        "Only run commands in your own world",
+        "On a shared world or server, ask the owner first",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Only run commands in your own world. On a shared world or a server, ask the owner first. And when you ask an AI helper, do it together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A command has a name, a who, and details",
+        "~ means \"from where I am now\"",
+        "Square brackets hold item components",
+        "Challenge: go 5 blocks east and 3 up in one command"
+      ],
+      "narration": "You learned that a command is code with parts, and you caught Sprocket using the old way. Here is your challenge. Teleport yourself five blocks east and three blocks up in one command. Hint: east is the X number getting bigger."
+    }
+  ]
+}

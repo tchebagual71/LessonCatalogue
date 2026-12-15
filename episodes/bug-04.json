@@ -1,0 +1,116 @@
+{
+  "id": "bug-04",
+  "track": "bug-hunt",
+  "title": "Bug Hunters: The Case of the Nil Surprise (Roblox Luau)",
+  "description": "Sprocket's lava brick works when you walk on it, but the Output window turns red when a ball rolls onto it. Hunt the bug with us and learn what nil means and why you check before you use something. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "debugging",
+    "bug hunting",
+    "learn to code with ai",
+    "nil errors"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Case of the Nil Surprise",
+      "narration": "The lava brick works great when you walk on it. Then a ball rolls onto it and the Output window turns red. What scared the script? A ball has no health."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the case",
+      "bullets": [
+        "New Baseplate, with the Output window open",
+        "A Part named exactly LavaBrick, Anchored on",
+        "A second Part named Ball, Anchored off, above the brick",
+        "A Script in ServerScriptService"
+      ],
+      "narration": "Grab a grown-up and open Roblox Studio with a new Baseplate. Add a part named Lava Brick, with Anchored on, sitting on the baseplate. Add a second part named Ball, with Anchored off. Move it up so it floats right above the brick. Then add a Script in Server Script Service."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket's broken code",
+      "language": "luau",
+      "where": "Script in ServerScriptService (broken version)",
+      "code": "local brick = workspace.LavaBrick\n\nbrick.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    humanoid.Health = 0\n    print(\"Ouch! Lava!\")\nend)",
+      "narration": "Here is Sprocket's code. When something touches the brick, line four looks for a humanoid. Line five sets its health to zero, and line six prints a message. One bug is hiding in here."
+    },
+    {
+      "type": "explain",
+      "heading": "What goes wrong",
+      "bullets": [
+        "Press Play: the ball drops onto the brick",
+        "Red message: attempt to index nil with 'Health'",
+        "It names line 5. You may see it more than once",
+        "This is a runtime error"
+      ],
+      "narration": "Press Play. The ball drops onto the brick, and a red message shows up in Output. It names line five, and says attempt to index nil with Health. This is a runtime error. The script ran fine until something touched the brick that was not a character."
+    },
+    {
+      "type": "explain",
+      "heading": "Pause and hunt the bug",
+      "bullets": [
+        "nil means nothing. What on line 5 could be nothing?",
+        "Line 4 looks for a Humanoid. Does a ball have one?",
+        "What question should we ask before line 5?"
+      ],
+      "narration": "Pause the video and hunt. Nil means nothing. What on line five could be nothing? A humanoid lives inside a character. Does a ball have one? And what question should we ask before line five?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: check before you use it",
+      "language": "luau",
+      "where": "Script in ServerScriptService",
+      "code": "local brick = workspace.LavaBrick\n\nbrick.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n        print(\"Ouch! Lava!\")\n    end\nend)",
+      "narration": "Line five used the humanoid without checking it first. When the ball touches the brick, there is no humanoid to find, so the search hands back nil. Changing the health of nothing crashes the script. The fix asks first. If there is a humanoid, then carry on."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "My Roblox Luau lava brick should reset a player who touches it.\nIt works when my character touches it.\nBut when a loose part named Ball falls on it, the Output window says:\nServerScriptService.Script:5: attempt to index nil with 'Health'\nHere is my whole script:\n(paste the script here)\nWhy is something nil on line 5? Please explain it simply and show the smallest fix.",
+      "narration": "You can ask an AI helper too, with your grown-up, on their account. Say what works and what does not. Copy in the exact red message and your whole script. Then ask why something is nil, and ask for the smallest fix."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the fix yourself",
+      "bullets": [
+        "Stop the game. Wrap lines 5 and 6 in if humanoid then, end",
+        "Press Play. Let the ball land: no red error",
+        "Walk onto the brick: your character resets",
+        "Output prints Ouch! Lava!"
+      ],
+      "narration": "Now test both cases. Let the ball land on the brick, and expect no red error. Then walk your character onto the brick, and expect it to reset. Here is a tip. When you see attempt to index nil, look at the thing just before the dot on that line. That thing is nil."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "Test your game with things other than yourself",
+        "Other players will do things you did not plan for",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Test your game with things other than yourself, because other players will do things you did not plan for. And remember, AI tools are for using together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "code",
+      "heading": "Challenge: who touched the lava?",
+      "language": "luau",
+      "where": "Script in ServerScriptService (broken version, find the slip)",
+      "code": "local Players = game:GetService(\"Players\")\nlocal brick = workspace.LavaBrick\n\nbrick.Touched:Connect(function(hit)\n    local player = Players:GetPlayerFromCharacter(hit.Parent)\n    print(player.Name .. \" touched the lava!\")\nend)",
+      "narration": "Here is your challenge. Sprocket wants to print the name of the player who touched the brick. It works for you. It crashes for the ball. Which line uses something that might be nothing?"
+    },
+    {
+      "type": "recap",
+      "heading": "Case closed",
+      "bullets": [
+        "nil means nothing here",
+        "A search can hand back nil",
+        "Check before you use it",
+        "Challenge: find the slip that crashes for the ball"
+      ],
+      "narration": "Case closed. Nil means nothing here. If you look for something and get nothing, you must check before you use it. Now pause, and find Sprocket's slip in the challenge code."
+    }
+  ]
+}

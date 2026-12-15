@@ -1,0 +1,114 @@
+{
+  "id": "bug-10",
+  "track": "bug-hunt",
+  "title": "Bug Hunters: The Glowing Everything (Minecraft Selectors)",
+  "description": "Sprocket wanted glowing sheep in Minecraft Java Edition 26.4, but the cows, a slime and the player glow too. A kid and a grown-up count the targets in chat and add a filter so the command picks only sheep. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "minecraft commands",
+    "target selectors",
+    "coding for kids",
+    "debugging",
+    "learn to code with ai"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Case of the Glowing Everything",
+      "narration": "Sprocket wanted to make the sheep glow so they are easy to find at night. One command later the sheep glow. So do the cows. So does a slime hopping past. So do you. Sprocket asked for too much."
+    },
+    {
+      "type": "code",
+      "heading": "Set the scene",
+      "language": "mcfunction",
+      "where": "Minecraft Java Edition 26.4 chat, in a Creative world with Allow Commands ON",
+      "code": "/summon minecraft:sheep ~2 ~ ~\n/summon minecraft:sheep ~2 ~ ~\n/summon minecraft:cow ~-2 ~ ~\n/summon minecraft:cow ~-2 ~ ~",
+      "narration": "This case is for Minecraft Java Edition twenty-six point four, not Bedrock Edition. Use a Creative world with Allow Commands on, and stand in an open flat spot. Type these four commands in chat. They make two sheep on one side of you and two cows on the other."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket's command (the broken version)",
+      "language": "mcfunction",
+      "where": "Minecraft Java Edition 26.4 chat (the broken version)",
+      "code": "/effect give @e minecraft:glowing 30",
+      "narration": "Here is Sprocket's command. It works, and there is no red message. That is the problem. Chat says the effect was given to a lot more than two targets. The sheep glow. The cows glow. You glow too. Pause the video and hunt the bug."
+    },
+    {
+      "type": "explain",
+      "heading": "The bug: every entity",
+      "bullets": [
+        "This is a logic bug: the command said the wrong thing",
+        "@e means EVERY entity: animals, monsters and players",
+        "There is no filter, so it picks them all",
+        "A filter in square brackets picks only the ones you want"
+      ],
+      "narration": "This is a logic bug. Minecraft did just what the command said. The command said the wrong thing. The selector at e picks every entity in the loaded world, and players count as entities too. Sprocket only wanted sheep. We need a filter in square brackets."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am using Minecraft Java Edition 26.4. I type commands in chat. No datapack.\nI typed this command:\n/effect give @e minecraft:glowing 30\nI expected only the sheep to glow.\nInstead the cows, the other mobs and my own player all glow too.\nThere was no red error. The chat message was:\n(type the chat message here, word for word)\nHow do I change the target selector so it only picks sheep? Please explain each part.",
+      "narration": "With your grown-up, on their account, you can ask an AI helper. Say your Minecraft version, the command you typed, what you expected, and what happened instead. Give the chat message word for word. Then ask how to change the selector so it only picks sheep."
+    },
+    {
+      "type": "code",
+      "heading": "The fixed command",
+      "language": "mcfunction",
+      "where": "Minecraft Java Edition 26.4 chat",
+      "code": "/effect give @e[type=minecraft:sheep] minecraft:glowing 30",
+      "narration": "Here is the fix. Straight after at e, with no space, there is now a filter in square brackets. It says type equals minecraft sheep. Now the command only picks sheep."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the fix yourself",
+      "bullets": [
+        "Clear the old glow first: /effect clear @e",
+        "Type the fixed command",
+        "Chat counts 2 targets (more if other sheep live close by)",
+        "Only sheep have an outline. You have no new effect icon"
+      ],
+      "narration": "Test it. First clear the old glow with the effect clear command on screen. Then type the fixed command. Chat should count two targets, or more if other sheep live close by. Only the sheep have an outline. The cows do not. The glow ends by itself after thirty seconds."
+    },
+    {
+      "type": "explain",
+      "heading": "Detective tip: count the targets",
+      "bullets": [
+        "Read the number in the chat message after a command",
+        "Expected 2 but it says 14? Your selector is too wide",
+        "Test a selector safely first with /say",
+        "/say @e[type=minecraft:sheep] lists what it picks"
+      ],
+      "narration": "Read the number in the chat message after a command. If you expected two targets and it says fourteen, your selector is too wide. You can test a selector safely first with the say command. It lists what the selector picks."
+    },
+    {
+      "type": "safety",
+      "heading": "Wide selectors need care",
+      "bullets": [
+        "Try a wide selector with something harmless first",
+        "@e with a stronger command could wreck a world",
+        "That world may be one you or a friend worked hard on",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Try a wide selector with something harmless like glowing first. At e with a stronger command could wreck a world you or a friend worked hard on. And use AI helpers together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "code",
+      "heading": "Challenge: teleport to the nearest sheep",
+      "language": "mcfunction",
+      "where": "Minecraft Java Edition 26.4 chat (challenge: this one has a slip)",
+      "code": "/tp @s @e[type=minecraft:sheep]",
+      "narration": "Here is your challenge. There are two sheep. Sprocket wants to teleport to the nearest one and types this. Chat turns red and nothing happens. Think about how many sheep this selector could pick."
+    },
+    {
+      "type": "recap",
+      "heading": "Case closed",
+      "bullets": [
+        "@e is every entity, and players are entities",
+        "Add a filter like [type=minecraft:sheep] to pick what you want",
+        "Count the targets in the chat message",
+        "Challenge: why can Sprocket not teleport to the sheep?"
+      ],
+      "narration": "Case closed, detective. At e means every entity, so add a filter to pick only the ones you want, and count the targets in the chat message. Now try the challenge. Why does chat turn red when Sprocket tries to teleport to the nearest sheep?"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "bug-02",
+  "track": "bug-hunt",
+  "title": "Bug Hunters: The Brick That Would Not Burn (Roblox Luau)",
+  "description": "Sprocket the robot built a lava brick, but nothing happens when you jump on it. Hunt the bug with us and learn why every function, if and loop needs its own end to close it. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "debugging",
+    "bug hunting",
+    "learn to code with ai",
+    "syntax errors"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Case of the Brick That Would Not Burn",
+      "narration": "Sprocket built a lava brick. You jump on it and nothing happens. You are fine. The lava is as cold as soup from last week. The script never even woke up."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the case",
+      "bullets": [
+        "Do the first Bug Hunters case before this one",
+        "New Baseplate, with the Output window open",
+        "A Part in Workspace named exactly LavaBrick, Anchored on",
+        "A Script in ServerScriptService"
+      ],
+      "narration": "Grab a grown-up and open Roblox Studio with a new Baseplate. Add a part to Workspace named Lava Brick, spelled exactly like last time, and turn Anchored on. Then add a Script in Server Script Service."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket's broken code (will not run)",
+      "language": "text",
+      "where": "Script in ServerScriptService (broken version)",
+      "code": "local brick = workspace.LavaBrick\n\nbrick.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n        print(\"Ouch! Lava!\")\nend)",
+      "narration": "Here is Sprocket's code. When something touches the brick, it looks for a humanoid. If it finds one, it sets the health to zero and prints a message. One bug is hiding in here."
+    },
+    {
+      "type": "explain",
+      "heading": "What goes wrong",
+      "bullets": [
+        "Walk onto the brick: nothing happens",
+        "A red error talks about line 8",
+        "It says the computer expected the word end",
+        "This is a syntax error: none of the script ran"
+      ],
+      "narration": "Press Play and walk onto the brick. Nothing happens. In Output, a red error talks about line eight, and says the computer expected the word end. This is a syntax error. The computer could not read the script, so it ran none of it."
+    },
+    {
+      "type": "explain",
+      "heading": "Pause and hunt the bug",
+      "bullets": [
+        "What word does the error ask for?",
+        "Count what needs closing: one function and one if",
+        "Now count the end words",
+        "Line 8 closes the function. What closes the if?"
+      ],
+      "narration": "Pause the video and hunt. The error asks for a word. Count the things that need closing. There is one function and one if. Now count the end words. The end on line eight closes the function. So which end closes the if?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: one more end",
+      "language": "luau",
+      "where": "Script in ServerScriptService",
+      "code": "local brick = workspace.LavaBrick\n\nbrick.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n        print(\"Ouch! Lava!\")\n    end\nend)",
+      "narration": "There was a missing end. The if on line five was never closed. It needs its own end after the print line. Here is the tricky part. The error pointed at line eight, because that is where the computer finally got confused. The real gap was one line above."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "My Roblox Luau script will not run at all.\nI expected my character to reset when it touches the part named LavaBrick.\nInstead nothing happens.\nHere is the exact red error from the Output window:\n(paste the error here)\nHere is my whole script:\n(paste the script here)\nWhich block is not closed? Please show me where the missing word goes and explain why.",
+      "narration": "You can ask an AI helper too, with your grown-up, on their account. Say what you expected and what happened instead. Paste in the exact red error and your whole script. Then ask which block is not closed, and why."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the fix yourself",
+      "bullets": [
+        "Stop the game. Add end on its own line after the print",
+        "Press Play and walk onto the brick",
+        "Expected: your character falls apart and respawns",
+        "Output prints Ouch! Lava! and no red error"
+      ],
+      "narration": "Now test it. Stop the game and add the missing end. Press Play and walk onto the brick. You should expect your character to fall apart and respawn, with the lava message in Output. Here is a tip. Use the Tab key so every end lines up under the word it closes."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "Take turns being the detective",
+        "Hunt bugs with a friend or a grown-up",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "When you hunt bugs with a friend or a grown-up, take turns being the detective. And remember, AI tools are for using together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "code",
+      "heading": "Challenge: something else is not closed",
+      "language": "text",
+      "where": "Script in ServerScriptService (broken version, find the slip)",
+      "code": "local brick = workspace.LavaBrick\n\nbrick.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n        print(\"Ouch! Lava!\")\n    end\nend",
+      "narration": "Here is your challenge. All the end words are here now. But something else is not closed. Look at everything that opens, and check that it closes again."
+    },
+    {
+      "type": "recap",
+      "heading": "Case closed",
+      "bullets": [
+        "Every function, if and loop needs its own end",
+        "Leave one out and the whole script cannot run",
+        "The error line may be after the real gap",
+        "Challenge: find what is not closed"
+      ],
+      "narration": "Case closed. Every function, every if, and every loop needs its own end. Leave one out and the whole script cannot run. Now pause, and find what is not closed in the challenge code."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "bug-03",
+  "track": "bug-hunt",
+  "title": "Bug Hunters: The Door That Wanted Three Knocks (Roblox Luau)",
+  "description": "Sprocket the robot built a secret door that should open after three clicks, but it never opens. Hunt the bug with us and learn the difference between one equals sign and two. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "debugging",
+    "bug hunting",
+    "learn to code with ai",
+    "syntax errors"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Case of the Door That Wanted Three Knocks",
+      "narration": "Sprocket built a secret door. Click it three times and it should open. You click three times. You click thirty times. The door does not care."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the case",
+      "bullets": [
+        "New Baseplate, with the Output window open",
+        "A Part in Workspace named exactly SecretDoor, Anchored on",
+        "Inside SecretDoor, insert a ClickDetector",
+        "A Script in ServerScriptService"
+      ],
+      "narration": "Grab a grown-up and open Roblox Studio with a new Baseplate. Add a part to Workspace named Secret Door, with a capital S, a capital D, and no space. Turn Anchored on. Insert a Click Detector inside the door and leave its name alone. Then add a Script in Server Script Service."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket's broken code (will not run)",
+      "language": "text",
+      "where": "Script in ServerScriptService (broken version)",
+      "code": "local door = workspace.SecretDoor\nlocal clickDetector = door.ClickDetector\nlocal clicks = 0\n\nclickDetector.MouseClick:Connect(function(player)\n    clicks = clicks + 1\n    print(\"Clicks: \" .. clicks)\n    if clicks = 3 then\n        door.Transparency = 0.5\n        door.CanCollide = false\n        print(\"The secret door is open!\")\n    end\nend)",
+      "narration": "Here is Sprocket's code. Each click adds one to a counter and prints it. When the counter reaches three, the door turns see-through and lets you walk through. One bug is hiding in here."
+    },
+    {
+      "type": "explain",
+      "heading": "What goes wrong",
+      "bullets": [
+        "Click the door: nothing prints, not even Clicks: 1",
+        "A red error points at line 8",
+        "It expected the word then and found an equals sign",
+        "This is a syntax error: the whole script refuses to run"
+      ],
+      "narration": "Press Play and click the door. Nothing prints at all. In Output, a red error points at line eight. It says the computer expected the word then, and found an equals sign. This is a syntax error, so the whole script refuses to run."
+    },
+    {
+      "type": "explain",
+      "heading": "Pause and hunt the bug",
+      "bullets": [
+        "Which line number does the red error name?",
+        "An if asks a question. Is line 8 asking or telling?",
+        "Count the equals signs on line 8",
+        "How many do you need to ask: is it the same?"
+      ],
+      "narration": "Pause the video and hunt. Find the line the error names. That line has an if, and an if asks a question. Is line eight asking, or is it telling? Count the equals signs on that line."
+    },
+    {
+      "type": "code",
+      "heading": "The fix: two equals signs",
+      "language": "luau",
+      "where": "Script in ServerScriptService",
+      "code": "local door = workspace.SecretDoor\nlocal clickDetector = door.ClickDetector\nlocal clicks = 0\n\nclickDetector.MouseClick:Connect(function(player)\n    clicks = clicks + 1\n    print(\"Clicks: \" .. clicks)\n    if clicks == 3 then\n        door.Transparency = 0.5\n        door.CanCollide = false\n        print(\"The secret door is open!\")\n    end\nend)",
+      "narration": "Line eight had one equals sign. One equals sign means, put this in the box. That is a command, not a question. To ask, are these the same, you need two equals signs. Here is the fixed code."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "My Roblox Luau script should open a door after 3 clicks.\nI expected \"Clicks: 1\" to print when I click the door.\nInstead nothing prints at all.\nHere is the exact red error from the Output window:\n(paste the error here)\nHere is my whole script:\n(paste the script here)\nWhat is wrong on the line the error names? Please explain the difference between = and ==.",
+      "narration": "You can ask an AI helper too, with your grown-up, on their account. Say what you expected and what happened instead. Paste in the exact red error and your whole script. Then ask it to explain the difference between one equals sign and two."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the fix yourself",
+      "bullets": [
+        "Stop the game. Change line 8 to use two equals signs",
+        "Press Play and click the door three times",
+        "Output: Clicks: 1, Clicks: 2, Clicks: 3, then door is open",
+        "The door turns see-through and you can walk through"
+      ],
+      "narration": "Now test it. Stop the game, fix line eight, and press Play. Click the door three times. Output should count the clicks, then say the secret door is open. Here is a tip. Read your if lines out loud. Say gets for one equals sign, and is the same as for two."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "AI helpers mix up one and two equals signs too",
+        "Always read the code before you run it",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "AI helpers mix up one and two equals signs too, so always read the code before you run it. And remember, AI tools are for using together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "code",
+      "heading": "Challenge: Sprocket went the other way",
+      "language": "text",
+      "where": "Script in ServerScriptService (broken version, find the slip)",
+      "code": "local door = workspace.SecretDoor\nlocal clickDetector = door.ClickDetector\nlocal clicks = 0\n\nclickDetector.MouseClick:Connect(function(player)\n    clicks == clicks + 1\n    print(\"Clicks: \" .. clicks)\n    if clicks == 3 then\n        door.Transparency = 0.5\n        door.CanCollide = false\n        print(\"The secret door is open!\")\n    end\nend)",
+      "narration": "Here is your challenge. This time Sprocket went the other way. Read each line out loud, the way we practised, and listen for the one that sounds wrong."
+    },
+    {
+      "type": "recap",
+      "heading": "Case closed",
+      "bullets": [
+        "One equals sign puts a value in a box",
+        "Two equals signs ask: are these the same?",
+        "An if asks a question, so it needs two",
+        "Challenge: find where Sprocket went the other way"
+      ],
+      "narration": "Case closed. One equals sign puts a value in a box. Two equals signs ask if two things are the same. An if asks a question, so it needs two. Now pause, and find the slip in the challenge code."
+    }
+  ]
+}

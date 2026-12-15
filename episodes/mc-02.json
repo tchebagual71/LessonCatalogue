@@ -1,0 +1,114 @@
+{
+  "id": "mc-02",
+  "track": "minecraft",
+  "title": "Minecraft Target Selectors: Picking Who a Command Hits",
+  "description": "Summon a pig party in Minecraft Java Edition 26.4 and learn how target selectors pick who a command happens to. A kid and a grown-up ask an AI helper for a cow command, spot the Bedrock words it used by mistake, and fix them. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "minecraft commands",
+    "target selectors",
+    "coding for kids",
+    "learn to code with ai",
+    "effect command"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Target Selectors: Picking Who",
+      "narration": "Ten pigs. One command. Only the two closest pigs float into the air. How does the game know which ones? Grab a grown-up and stand in an open, flat place in your coding world. This lesson is for Minecraft Java Edition 26.4."
+    },
+    {
+      "type": "explain",
+      "heading": "Four ways to say who",
+      "bullets": [
+        "@s is yourself",
+        "@p is the nearest player",
+        "@a is all players",
+        "@e is every entity: pigs, items, arrows, you"
+      ],
+      "narration": "A target selector picks who a command happens to. There are four main ones. At S is yourself. At P is the nearest player. At A is all players. At E is every entity, which means pigs, items, arrows, and you."
+    },
+    {
+      "type": "code",
+      "heading": "First, some pigs",
+      "language": "mcfunction",
+      "where": "Type in chat. Run this line 6 times (Up arrow repeats it)",
+      "code": "/summon minecraft:pig",
+      "narration": "First we need pigs. Type this line in chat and run it six times. You can press the Up arrow in chat to repeat it."
+    },
+    {
+      "type": "code",
+      "heading": "The pig party",
+      "language": "mcfunction",
+      "where": "Type in chat, one at a time",
+      "code": "/effect give @e[type=minecraft:pig,distance=..10] minecraft:glowing 10\n/effect give @e[type=minecraft:pig,limit=2,sort=random] minecraft:levitation 3\n/tp @e[type=minecraft:pig,limit=1,sort=nearest] @s\n/give @p minecraft:carrot 3\n/say Hello @a",
+      "narration": "Now type these, one at a time. Near pigs glow. Two random pigs float. The nearest pig comes to you. The nearest player gets three carrots. And the last line says hello to all players."
+    },
+    {
+      "type": "explain",
+      "heading": "Filters make the pick exact",
+      "bullets": [
+        "type=minecraft:pig keeps only pigs",
+        "distance=..10 keeps things 10 blocks away or closer",
+        "limit=2 keeps only 2",
+        "sort=random picks by chance, sort=nearest picks closest"
+      ],
+      "narration": "Filters go in square brackets after the selector. Type keeps only pigs. Distance with two dots before the ten means ten blocks or closer. Limit keeps only that many. Sort picks them by chance, or closest first."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I have a Creative world with some cows and pigs near me. I want one command that gives the glowing effect to only the 3 cows closest to me, and only if they are within 15 blocks. Please use Java target selector arguments. I will test it by standing near the animals and counting how many glow. Please explain each selector argument.",
+      "narration": "Let's ask Sprocket, our robot helper, for a cow command. Type this with your grown-up, on their account. We say Java Edition and not Bedrock, what we want, and how we will test it. We also ask for each part to be explained."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "mcfunction",
+      "where": "Sprocket's answer (do not use this one)",
+      "code": "/effect @e[type=cow,r=15,c=3] glowing 10",
+      "narration": "Sprocket is not always right. Look inside the square brackets. The letters R and C are Bedrock Edition selector words. Java does not know them, so the command turns red. Also, Java needs the word give after effect."
+    },
+    {
+      "type": "code",
+      "heading": "The fix for Java 26.4",
+      "language": "mcfunction",
+      "where": "Type in chat",
+      "code": "/effect give @e[type=minecraft:cow,distance=..15,limit=3,sort=nearest] minecraft:glowing 10",
+      "narration": "Here is the correct version for Java 26.4. It has the word give. It uses distance up to fifteen, a limit of three, and sort nearest. So only the three closest cows within fifteen blocks glow."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "Glowing line: pigs within 10 blocks get a white outline",
+        "Levitation line: exactly 2 pigs float for 3 seconds",
+        "/tp line: the closest pig jumps to where you stand",
+        "distance=10 means EXACTLY 10. Use distance=..10"
+      ],
+      "narration": "Check a helper's work by reading it, then testing it. Count the results. Exactly two pigs should float up for three seconds, then drop. Watch for one common mistake. Distance ten with no dots means exactly ten blocks away, which almost never matches."
+    },
+    {
+      "type": "safety",
+      "heading": "Always filter @e",
+      "bullets": [
+        "@e with no filters means EVERYTHING",
+        "Never run /kill @e with no filters",
+        "It removes everything, including pets and you",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "At E with no filters means everything, so always add filters to it. Never run the kill command on at E with no filters. It removes everything in the world, including pets and you. And use AI helpers together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A selector picks WHO a command happens to",
+        "Filters in square brackets make the pick exact",
+        "r= and c= are Bedrock words, not Java",
+        "Challenge: make pigs MORE than 5 blocks away glow"
+      ],
+      "narration": "You learned how selectors pick who, and how filters make the pick exact. Here is your challenge. Make every pig that is more than five blocks away glow. Hint: the dots can go on the other side of the number."
+    }
+  ]
+}

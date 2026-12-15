@@ -1,0 +1,110 @@
+{
+  "id": "ai-05",
+  "track": "ai-basics",
+  "title": "Debugging Together: How to Report a Bug to an AI",
+  "description": "\"It does not work\" does not help anyone fix a bug. A kid and a grown-up learn to write a good bug report, with the code, the exact red error, what they expected, and what happened, and use it to fix a Roblox speed pad. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "tags": [
+    "coding for kids",
+    "learn to code with ai",
+    "roblox studio",
+    "luau",
+    "debugging",
+    "ai basics",
+    "beginner coding"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Debugging Together",
+      "narration": "It does not work! That is the least helpful thing you can tell a helper. A doctor needs to know where it hurts. So does Sprocket."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the speed pad",
+      "bullets": [
+        "Add a Part to Workspace and rename it SpeedPad",
+        "Set Size to 6, 1, 6 and tick Anchored",
+        "Move it close to the spawn point",
+        "Add a Script inside SpeedPad, open the Output window"
+      ],
+      "narration": "With a grown-up, add a Part to Workspace and rename it SpeedPad. Set the size to six, one, six, and tick Anchored. Move it close to the spawn point. Add a Script inside SpeedPad, and open the Output window."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: the first script",
+      "language": "luau",
+      "where": "Script inside the Part named SpeedPad (Sprocket's first try, has a bug)",
+      "code": "local pad = script.Parent\n\npad.Touched:Connect(function(hit)\n\tlocal humanoid = hit:FindFirstChild(\"Humanoid\")\n\thumanoid.WalkSpeed = 32\nend)",
+      "narration": "This is the first script Sprocket gave you. Press Play and step on the pad. You do not speed up. The Output window shows a red error about trying to index nil with WalkSpeed, and it points to line five. Can you spot the problem?"
+    },
+    {
+      "type": "explain",
+      "heading": "A red error is a clue",
+      "bullets": [
+        "It tells you what went wrong and on which line",
+        "Click the red error. Studio jumps to the line",
+        "Copy the error exactly. Small words in it matter",
+        "No red error at all? Say that too"
+      ],
+      "narration": "A red line in Output is not a telling-off. It is a clue. Click it, and Studio jumps to the line with the problem. Copy the error exactly. Do not retell it in your own words, because small words in it matter."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket: a good bug report",
+      "code": "This is a Script inside a Part named SpeedPad in Roblox Studio.\nI expected: when my character steps on the pad, I run faster.\nWhat happened: my speed did not change.\nThe Output window shows this red error: (paste the exact error here)\nTell me which line is wrong and why, in simple words.",
+      "narration": "With your grown-up, paste your script and type this. A good bug report has four things. The code, the exact error, what you expected, and what happened."
+    },
+    {
+      "type": "explain",
+      "heading": "What went wrong",
+      "bullets": [
+        "hit is the thing that touched the pad, like a foot",
+        "The Humanoid is not inside the foot",
+        "It is inside the whole character, hit.Parent",
+        "Nothing is called nil. You cannot set WalkSpeed on it"
+      ],
+      "narration": "Here is what went wrong. Hit is the thing that touched the pad, like a foot. The Humanoid is not inside the foot. It is inside the whole character, which is the parent of hit. So the script finds nothing. Nothing is called nil, and you cannot set WalkSpeed on nothing."
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "luau",
+      "where": "Script inside the Part named SpeedPad in Workspace",
+      "code": "local pad = script.Parent\n\npad.Touched:Connect(function(hit)\n\tlocal humanoid = hit.Parent:FindFirstChild(\"Humanoid\")\n\tif humanoid then\n\t\thumanoid.WalkSpeed = 32\n\t\tprint(\"Speed boost!\")\n\tend\nend)",
+      "narration": "The correct version looks in the parent of hit, and checks that it found something before using it. Then it sets WalkSpeed to thirty two and prints a message."
+    },
+    {
+      "type": "explain",
+      "heading": "Check it: test again",
+      "bullets": [
+        "Press Play. Walk around to feel the normal speed",
+        "Step on the pad. Output: Speed boost!",
+        "Walk again. You are about twice as fast",
+        "Normal speed is 16. The pad sets it to 32"
+      ],
+      "narration": "A fix is only a fix when you have seen it work. Press Play and walk around first, to feel the normal speed. Step on the pad. The Output window should show the message. Walk again. You should be about twice as fast."
+    },
+    {
+      "type": "safety",
+      "heading": "Bugs are normal",
+      "bullets": [
+        "Use AI with a grown-up, on the grown-up's account",
+        "Paste only your code and the error, nothing personal",
+        "Everybody's code has bugs",
+        "Be as kind to yourself as you would be to a friend"
+      ],
+      "narration": "Use AI together with a grown-up, on the grown-up's account. Paste only your code and the error, and nothing personal. Everybody's code has bugs. So be as kind to yourself about them as you would be to a friend."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A red error is a clue, not a telling-off",
+        "Report: code, exact error, expected, what happened",
+        "After the fix, test again",
+        "Challenge: make a SlowPad"
+      ],
+      "narration": "A good bug report has the code, the exact error, what you expected, and what happened. Your challenge is to make a second pad named SlowPad that sets the speed back to normal. Hint: you already know the normal number from the test."
+    }
+  ]
+}

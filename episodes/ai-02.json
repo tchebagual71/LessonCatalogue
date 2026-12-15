@@ -1,0 +1,110 @@
+{
+  "id": "ai-02",
+  "track": "ai-basics",
+  "title": "The Prompt Recipe: What, Where, How",
+  "description": "A weak prompt gets a random answer. A kid and a grown-up learn a three-part prompt recipe, what you want, where it goes, and how you will test it, and use it to build a Roblox pad that turns green when a player steps on it. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "tags": [
+    "coding for kids",
+    "learn to code with ai",
+    "roblox studio",
+    "luau",
+    "prompt writing",
+    "ai basics",
+    "beginner coding"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Prompt Recipe: What, Where, How",
+      "narration": "You ask a chef for food, and you get a bowl of cold beans. You ask for a cheese pizza, on a plate, hot, and you get pizza. Prompts work the same way."
+    },
+    {
+      "type": "explain",
+      "heading": "The three-part recipe",
+      "bullets": [
+        "WHAT: the exact thing that should happen",
+        "WHERE: where the script goes and what things are called",
+        "HOW: how you will check it",
+        "Bonus: I am a beginner. Keep it short."
+      ],
+      "narration": "A prompt is what you type to the AI. The AI can only use what is in the prompt. It cannot see what is in your head. So a good prompt says what you want, where it goes, and how you will test it."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the pad",
+      "bullets": [
+        "Add a Part to Workspace and rename it ColorPad",
+        "Set Size to 6, 1, 6 and tick Anchored",
+        "Move the pad close to the spawn point",
+        "Add a Script inside ColorPad"
+      ],
+      "narration": "With a grown-up, add a Part to Workspace and rename it ColorPad. Set the size to six, one, six, and tick Anchored. Move it close to the spawn point so you can walk to it. Then add a Script inside the pad."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: the weak prompt",
+      "language": "luau",
+      "where": "Sprocket's answer to \"make my part cool\" (not what you wanted)",
+      "code": "local part = script.Parent\n\nwhile true do\n\tpart.CFrame = part.CFrame * CFrame.Angles(0, math.rad(5), 0)\n\ttask.wait(0.03)\nend",
+      "narration": "First we try a weak prompt. Make my part cool. Sprocket answers with this. Read it before you paste it. Do you see the word Touched? Do you see a colour?"
+    },
+    {
+      "type": "explain",
+      "heading": "Did you spot it?",
+      "bullets": [
+        "This code runs, and it makes the part spin",
+        "You wanted a pad that turns green",
+        "No Touched and no colour, so it is not your idea",
+        "Which part of the recipe was missing?"
+      ],
+      "narration": "This code runs, and it makes the part spin. But you wanted a pad that turns green. Sprocket did not know that, so it picked a cool thing by itself. When the answer is not what you wanted, look at your prompt first."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket with the recipe",
+      "code": "WHAT: I want a part to turn green when a player touches it, and print a message.\nWHERE: The code is a Script inside a Part named ColorPad in Workspace, in Roblox Studio.\nHOW: I will press Play, walk onto the pad, and look for the green colour and the message in Output.\nI am a beginner. Keep it under 12 lines.",
+      "narration": "With your grown-up, type the strong prompt. It says what should happen, where the script goes and what the part is called, and how you will test it. It also says you are a beginner."
+    },
+    {
+      "type": "code",
+      "heading": "The fix: the pad script",
+      "language": "luau",
+      "where": "Script inside the Part named ColorPad in Workspace",
+      "code": "local pad = script.Parent\n\npad.Touched:Connect(function(hit)\n\tlocal humanoid = hit.Parent:FindFirstChild(\"Humanoid\")\n\tif humanoid then\n\t\tpad.Color = Color3.fromRGB(0, 255, 0)\n\t\tprint(\"A player touched the pad!\")\n\tend\nend)",
+      "narration": "This is the script you get by asking with the strong prompt. When something touches the pad, it looks for a Humanoid. If it finds one, the pad turns green and prints a message."
+    },
+    {
+      "type": "explain",
+      "heading": "Check it: press Play",
+      "bullets": [
+        "Put the script inside ColorPad and press Play",
+        "Walk onto the pad. It turns green",
+        "Output: A player touched the pad!",
+        "The message may show many times. That is normal"
+      ],
+      "narration": "Now test it. Press Play and walk onto the pad. The pad should turn green, and the Output window should show the message. The message may show up many times. That is normal. If you get a red error about Touched, check that the script is inside the pad."
+    },
+    {
+      "type": "safety",
+      "heading": "Fix the prompt, not the blame",
+      "bullets": [
+        "Use AI with a grown-up, on the grown-up's account",
+        "Read the answer before you paste it",
+        "Wrong answer? Fix the prompt",
+        "Do not blame yourself or Sprocket"
+      ],
+      "narration": "Use AI together with a grown-up, on the grown-up's account. Read every answer before you paste it. And if the answer is wrong, fix the prompt instead of blaming yourself or Sprocket."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "The AI can only use what is in the prompt",
+        "Say WHAT, WHERE, and HOW",
+        "Read the answer before you paste it",
+        "Challenge: a prompt for a pad that turns red"
+      ],
+      "narration": "The recipe is what you want, where it goes, and how you will test it. Your challenge is to write a three-part prompt for a pad that turns red when touched and prints a different message. Here is a hint. Only the what and the how need to change."
+    }
+  ]
+}

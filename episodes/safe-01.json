@@ -1,0 +1,117 @@
+{
+  "id": "safe-01",
+  "track": "roblox-safety",
+  "title": "Two Computers, One Game: Server and Client (Roblox + AI)",
+  "description": "A Roblox game runs on two kinds of computers: the server, which is the referee, and each player's own device, the client. A kid and a grown-up build two bricks to see the difference, and catch a slip in what the AI helper wrote. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "server and client",
+    "localscript"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Two Computers, One Game",
+      "narration": "Sprocket paints a brick bright green. But your friend's screen shows a plain grey brick. Who is right? Both. Grab a grown-up, open Roblox Studio, and let's find out why."
+    },
+    {
+      "type": "explain",
+      "heading": "The referee and the players",
+      "bullets": [
+        "The server is the referee for everyone",
+        "Each client is one player's own device",
+        "A Script runs on the server",
+        "A LocalScript change stays on that one client"
+      ],
+      "narration": "A Roblox game runs on two kinds of computers. The server is the referee for everyone. Each client is one player's own device. A change made by a LocalScript stays on that one client."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up two bricks and a secret chest",
+      "bullets": [
+        "Workspace: anchored Parts ServerBrick and ClientBrick",
+        "ServerStorage: a Part named SecretChest",
+        "ServerScriptService: a Script named ServerPaint",
+        "StarterPlayerScripts: a LocalScript named ClientPaint"
+      ],
+      "narration": "Start from a Baseplate. Put two anchored parts in Workspace, named ServerBrick and ClientBrick. Put a part named SecretChest in ServerStorage. Then add the two scripts shown here, and open the Output window. Type every name exactly."
+    },
+    {
+      "type": "code",
+      "heading": "The server brick",
+      "language": "luau",
+      "where": "Script: ServerScriptService > ServerPaint",
+      "code": "-- Script: ServerScriptService > ServerPaint\nlocal ServerStorage = game:GetService(\"ServerStorage\")\nlocal brick = workspace:WaitForChild(\"ServerBrick\")\n\nprint(\"SERVER can see:\", ServerStorage:FindFirstChild(\"SecretChest\"))\n\nwhile true do\n\tbrick.BrickColor = BrickColor.Random()\n\ttask.wait(2)\nend",
+      "narration": "This Script runs on the server. It prints what the server can see in ServerStorage. Then it gives the brick a random color and pauses for two seconds, again and again. Roblox copies each change to every client."
+    },
+    {
+      "type": "code",
+      "heading": "The client brick",
+      "language": "luau",
+      "where": "LocalScript: StarterPlayer > StarterPlayerScripts > ClientPaint",
+      "code": "-- LocalScript: StarterPlayer > StarterPlayerScripts > ClientPaint\nlocal ServerStorage = game:GetService(\"ServerStorage\")\nlocal brick = workspace:WaitForChild(\"ClientBrick\")\n\nprint(\"CLIENT can see:\", ServerStorage:FindFirstChild(\"SecretChest\"))\n\nbrick.Color = Color3.fromRGB(0, 255, 0)\nbrick.Size = Vector3.new(8, 8, 8)",
+      "narration": "This LocalScript runs on your device only. It looks in ServerStorage too, but only the server can open that box, so it prints nil. Then it makes the client brick green and big, just on your screen."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket, with your grown-up",
+      "code": "I am learning Roblox Studio with Luau. I have two anchored parts in Workspace called ServerBrick and ClientBrick. I want a Script in ServerScriptService that changes ServerBrick to a random color every 2 seconds, and a LocalScript in StarterPlayerScripts that makes ClientBrick green and bigger. I will test by pressing Test and switching between Client view and Server view. Please write both scripts and explain which computer each one runs on.",
+      "narration": "With your grown-up, on the grown-up's account, type this to the AI helper. Say what you have, what you want, and how you will test it. Ask it to explain which computer each script runs on."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "text",
+      "where": "Sprocket's server loop (do not use this one)",
+      "code": "-- Sprocket's version (has a mistake!)\nwhile true do\n\tbrick.BrickColor = BrickColor.Random()\n\twait(2)\nend",
+      "narration": "Sprocket wrote the server loop like this. Read the pause line. Can you spot the mistake? It still runs, so the game will not warn you loudly. You have to spot it with your eyes."
+    },
+    {
+      "type": "explain",
+      "heading": "The fix: use the task library",
+      "bullets": [
+        "Plain wait(2) is the old way",
+        "Current Roblox code uses the task library",
+        "Correct version: task.wait(2)"
+      ],
+      "narration": "Did you see it? Plain wait is the old way. Current Roblox code uses the task library. So the correct line is task dot wait, with a two inside the brackets."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test both views",
+      "bullets": [
+        "Press Test and read the Output window",
+        "SERVER can see: SecretChest. CLIENT can see: nil",
+        "Click the Client/Server toggle for Server view",
+        "Server view: ClientBrick is small and plain"
+      ],
+      "narration": "Now check the work. Press Test and read Output. The server sees the chest and the client sees nil. Switch to Server view with the toggle. The server brick still changes color, but the client brick is small and plain. The referee never saw the green paint."
+    },
+    {
+      "type": "safety",
+      "heading": "Know who the referee is",
+      "bullets": [
+        "The server is the referee, so it keeps the game fair",
+        "A LocalScript only changes one player's screen",
+        "We only defend our own game",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Knowing who is the referee is how you keep your game fair for every player. We only defend our own game. And we use AI helpers together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned, and your challenge",
+      "bullets": [
+        "Server changes are copied to every client",
+        "LocalScript changes stay on one device",
+        "Only the server can open ServerStorage",
+        "Challenge: set Transparency to 1 on the client"
+      ],
+      "narration": "Server changes go to everyone. LocalScript changes stay on one device. Your challenge: make the LocalScript also turn the server brick invisible, by setting Transparency to one. Then check the Server view, and think about which computer got the change."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "safe-03",
+  "track": "roblox-safety",
+  "title": "Never Trust the Client: A Fair Coin Button (Roblox + AI)",
+  "description": "If the player's device picks how many coins a click is worth, the server could be told any number at all. A kid and a grown-up build a coin button where the server decides the amount, and catch the slip in the AI helper's first try. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "remote events",
+    "leaderstats"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Never Trust the Client",
+      "narration": "Hello referee, I scored one million points. Please write it down. Would a real referee believe that? Sprocket's first coin button does. Grab a grown-up and open Roblox Studio."
+    },
+    {
+      "type": "explain",
+      "heading": "A wish, not a fact",
+      "bullets": [
+        "The client says what it wants to do",
+        "The server decides how much it is worth",
+        "ReplicatedStorage: a RemoteEvent named CoinEvent",
+        "StarterGui: CoinGui, with a TextButton named CoinButton"
+      ],
+      "narration": "The server must never believe numbers a client sends. The client says what it wants to do. The server decides how much it is worth. On a fresh Baseplate, add a RemoteEvent named CoinEvent, and a ScreenGui named CoinGui with a button named CoinButton."
+    },
+    {
+      "type": "code",
+      "heading": "The leaderboard",
+      "language": "luau",
+      "where": "Script: ServerScriptService > Leaderstats",
+      "code": "-- Script: ServerScriptService > Leaderstats\nlocal Players = game:GetService(\"Players\")\n\nPlayers.PlayerAdded:Connect(function(player)\n\tlocal leaderstats = Instance.new(\"Folder\")\n\tleaderstats.Name = \"leaderstats\"\n\tleaderstats.Parent = player\n\n\tlocal coins = Instance.new(\"IntValue\")\n\tcoins.Name = \"Coins\"\n\tcoins.Value = 0\n\tcoins.Parent = leaderstats\nend)",
+      "narration": "This Script makes the leaderboard. When a player joins, the server gives them a folder named leaderstats. Inside it goes a number value named Coins, starting at zero."
+    },
+    {
+      "type": "code",
+      "heading": "The button only says: I clicked",
+      "language": "luau",
+      "where": "LocalScript: StarterGui > CoinGui > CoinButton > CoinClient",
+      "code": "-- LocalScript: StarterGui > CoinGui > CoinButton > CoinClient\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal coinEvent = ReplicatedStorage:WaitForChild(\"CoinEvent\")\nlocal button = script.Parent\n\nbutton.Activated:Connect(function()\n\tcoinEvent:FireServer()\nend)",
+      "narration": "This LocalScript goes inside the button. Look at FireServer. The brackets are empty. The client sends no number at all. It only says, I clicked."
+    },
+    {
+      "type": "code",
+      "heading": "The server picks the amount",
+      "language": "luau",
+      "where": "Script: ServerScriptService > CoinServer",
+      "code": "-- Script: ServerScriptService > CoinServer\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal coinEvent = ReplicatedStorage:WaitForChild(\"CoinEvent\")\nlocal COINS_PER_CLICK = 1\n\ncoinEvent.OnServerEvent:Connect(function(player)\n\tlocal leaderstats = player:FindFirstChild(\"leaderstats\")\n\tlocal coins = leaderstats and leaderstats:FindFirstChild(\"Coins\")\n\tif coins then\n\t\tcoins.Value += COINS_PER_CLICK\n\tend\nend)",
+      "narration": "Coins per click lives in the server Script, so clients cannot change it. The server finds the coins of the player who fired the event. If the leaderboard is not ready yet, the function just does nothing."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket, with your grown-up",
+      "code": "In Roblox Studio I have a RemoteEvent called CoinEvent in ReplicatedStorage, a leaderstats folder with an IntValue called Coins, and a TextButton with a LocalScript. I want each click to give the player 1 coin. The server must decide the amount, not the client. I will test by clicking and watching the leaderboard. Please write the LocalScript and the server Script and explain why the client should not send the amount.",
+      "narration": "With your grown-up, on the grown-up's account, type this to the AI helper. Notice the rule in the middle. The server must decide the amount, not the client. Ask it to explain why."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: who picks the number?",
+      "language": "luau",
+      "where": "Sprocket's first try (do not use this one)",
+      "code": "-- Sprocket's version (has a mistake!)\n-- client\ncoinEvent:FireServer(1)\n-- server\ncoinEvent.OnServerEvent:Connect(function(player, amount)\n\tplayer.leaderstats.Coins.Value += amount\nend)",
+      "narration": "Here is Sprocket's first try. Ask yourself one question. Who picks the number? Pause and look at both parts before we go on."
+    },
+    {
+      "type": "explain",
+      "heading": "The fix: the server picks",
+      "bullets": [
+        "In the slip, the client picks the number",
+        "A client's message can be changed before it is sent",
+        "Fix: FireServer() with nothing inside",
+        "The server adds its own COINS_PER_CLICK"
+      ],
+      "narration": "In Sprocket's version, the client picks the number. A client's message can be changed before it is sent, so the server could be told any number at all. The fix is the code we built. The client sends nothing inside the brackets, and the server adds its own amount."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test it",
+      "bullets": [
+        "Press Test. The leaderboard shows Coins with 0",
+        "Click Get coin five times. Coins should be 5",
+        "Server view: Players > you > leaderstats > Coins",
+        "It also says 5. The referee agrees"
+      ],
+      "narration": "Now check the work. Press Test. Click Get coin five times, and Coins should be five. Then switch to Server view. Click your player under Players, open leaderstats, and check Coins. It should also say five. The referee agrees."
+    },
+    {
+      "type": "safety",
+      "heading": "Only the server changes coins",
+      "bullets": [
+        "Anything a client sends is a wish, not a fact",
+        "Never change Coins from a LocalScript",
+        "Fair rules: everyone earns coins the same way",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Anything a client sends is a wish, not a fact. Only the server Script changes coins. Fair rules mean every player earns coins the same way, and that makes the game fun for all. And we use AI helpers with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned, and your challenge",
+      "bullets": [
+        "The client asks. It sends no number",
+        "The server decides how many coins a click is worth",
+        "Always ask: who picks the number?",
+        "Challenge: a random 1, 2 or 3 coins per click"
+      ],
+      "narration": "The client asks, and the server decides how much a click is worth. Your challenge: make the button give a random one, two or three coins. Here is a hint. The server should call math dot random. Where must that line live?"
+    }
+  ]
+}

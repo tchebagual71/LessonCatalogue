@@ -1,0 +1,112 @@
+{
+  "id": "mc-04",
+  "track": "minecraft",
+  "title": "Your First Minecraft Function File: Many Commands, One Line",
+  "description": "Save commands in a function file and run them all with one line in Minecraft Java Edition 26.4. A kid and a grown-up ask an AI helper where a new function file goes, spot the old folder name it gave, and fix the path. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "minecraft datapack",
+    "mcfunction",
+    "function file",
+    "coding for kids",
+    "learn to code with ai",
+    "minecraft commands"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Your First Function File",
+      "narration": "Typing three commands is fine. Typing them fifty times is boring. Let's save them in a file and run them all with one line. Grab a grown-up. This lesson is for Minecraft Java Edition 26.4, and you need the kidcode pack from last time."
+    },
+    {
+      "type": "explain",
+      "heading": "What is a function?",
+      "bullets": [
+        "A function is a text file full of commands",
+        "They run top to bottom when you call its name",
+        "kidcode is your namespace",
+        "A namespace is like a last name for your code"
+      ],
+      "narration": "A function is a text file full of commands. They run from top to bottom when you call its name. Our files live in a namespace called kidcode. It is like a last name for your code, so your files do not mix with anyone else's."
+    },
+    {
+      "type": "code",
+      "heading": "Add the new folders",
+      "language": "text",
+      "where": "Inside your world's datapacks folder",
+      "code": "datapacks/\n  kidcode_pack/\n    pack.mcmeta                         (from mc-03, no change)\n    data/\n      kidcode/\n        function/\n          hello.mcfunction              (new)",
+      "narration": "Add these new folders and one new file inside your pack. The pack file from last time does not change. Look carefully at the folder called function. It has no S on the end."
+    },
+    {
+      "type": "code",
+      "heading": "The hello function",
+      "language": "mcfunction",
+      "where": "File: datapacks/kidcode_pack/data/kidcode/function/hello.mcfunction",
+      "code": "# My first function. Lines that start with # are notes for humans.\nsay Hello from my first function!\ngive @s minecraft:cookie 3\neffect give @s minecraft:speed 10 1",
+      "narration": "Here is the function. The first line starts with a hash sign, so it is a note for humans. The next three lines are commands. Notice that commands in a function file have no slash at the start."
+    },
+    {
+      "type": "code",
+      "heading": "Run it with one line",
+      "language": "mcfunction",
+      "where": "Type in chat",
+      "code": "/reload\n/function kidcode:hello",
+      "narration": "Save the file, then type these in chat. Reload makes the game read your pack again. The second line calls the function by its name, which is kidcode, a colon, then hello. Inside the function, at S is whoever ran it. Here, that is you."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I have a working datapack called kidcode_pack with the namespace kidcode. I want a function called party that gives me 5 firework rockets and the night vision effect for 30 seconds. Please tell me the full path where the file goes, using the folder names for version 26.4. I will test it with /reload and /function kidcode:party. Please explain each line.",
+      "narration": "Let's ask Sprocket, our robot helper, for a party function. Type this with your grown-up, on their account. We ask for the full path where the file goes, using the folder names for our version."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "text",
+      "where": "Sprocket says: save it here (do not use this one)",
+      "code": "kidcode_pack/data/kidcode/functions/party.mcfunction",
+      "narration": "Sprocket is not always right. Read this path slowly, one folder at a time. The folder is spelled functions, with an S. That was the name in older versions. In 26.4 the game looks in function, so it never finds the file."
+    },
+    {
+      "type": "code",
+      "heading": "The fix for 26.4",
+      "language": "text",
+      "where": "The correct path for 26.4",
+      "code": "kidcode_pack/data/kidcode/function/party.mcfunction",
+      "narration": "Here is the correct path for 26.4. The folder is function, with no S. Now the game can find the party function."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "Type /reload, then /function kidcode:hello",
+        "Press Tab while typing: the game should offer the name",
+        "Expected: a chat message, 3 cookies, Speed for 10 seconds",
+        "No / at the start of lines in a function file"
+      ],
+      "narration": "Check a helper's work before you trust it. Press Tab while you type the function name. The game should offer it. Then run it. You should get a chat message, three cookies, and the Speed effect for ten seconds. If a line in the file starts with a slash, delete the slash, save, and reload."
+    },
+    {
+      "type": "safety",
+      "heading": "Read before you run",
+      "bullets": [
+        "Read every line of a function before you run it",
+        "Even one that Sprocket wrote",
+        "You are the boss of your world",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Read every line of a function before you run it, even one Sprocket wrote. You are the boss of your world. And when you ask an AI helper, do it together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "A function file runs its commands top to bottom",
+        "function/hello.mcfunction is named kidcode:hello",
+        "The folder is function, with no s",
+        "Challenge: add a line that teleports you 10 blocks up"
+      ],
+      "narration": "You saved commands in a file and ran them with one line. You also caught Sprocket using an old folder name. Here is your challenge. Add a line so the function also teleports you ten blocks up. Hint: you did this in the first lesson, with the tilde."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "safe-02",
+  "track": "roblox-safety",
+  "title": "The Walkie-Talkie Button: RemoteEvents (Roblox + AI)",
+  "description": "A screen button lives on the player's device, but only the server can change things for everyone. A kid and a grown-up build a RemoteEvent so the client asks and the server does, then catch a slip in what the AI helper wrote. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "remote events",
+    "server and client"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Walkie-Talkie Button",
+      "narration": "Your screen button wants to change a brick for everyone. But a button lives on the client, and only the server can change things for everyone. They need a walkie-talkie. Grab a grown-up and open Roblox Studio."
+    },
+    {
+      "type": "explain",
+      "heading": "The client asks, the server does",
+      "bullets": [
+        "A RemoteEvent sends a message from client to server",
+        "ReplicatedStorage: a RemoteEvent named ChangeColorEvent",
+        "StarterGui: ColorGui, with a TextButton named ColorButton",
+        "Keep ServerBrick. Delete the two scripts from safe-01"
+      ],
+      "narration": "A RemoteEvent lets a client send a message to the server. Keep the server brick from last time, and delete the two old scripts. Add a RemoteEvent named ChangeColorEvent in ReplicatedStorage. Then make a ScreenGui named ColorGui with a button named ColorButton."
+    },
+    {
+      "type": "code",
+      "heading": "The button asks",
+      "language": "luau",
+      "where": "LocalScript: StarterGui > ColorGui > ColorButton > ButtonClient",
+      "code": "-- LocalScript: StarterGui > ColorGui > ColorButton > ButtonClient\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal changeColorEvent = ReplicatedStorage:WaitForChild(\"ChangeColorEvent\")\nlocal button = script.Parent\n\nbutton.Activated:Connect(function()\n\tchangeColorEvent:FireServer()\nend)",
+      "narration": "This LocalScript goes inside the button. It finds the walkie-talkie in ReplicatedStorage, a shelf both sides can see. When you click, FireServer is the client pressing the talk button."
+    },
+    {
+      "type": "code",
+      "heading": "The server does",
+      "language": "luau",
+      "where": "Script: ServerScriptService > ColorServer",
+      "code": "-- Script: ServerScriptService > ColorServer\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal changeColorEvent = ReplicatedStorage:WaitForChild(\"ChangeColorEvent\")\nlocal brick = workspace:WaitForChild(\"ServerBrick\")\n\nchangeColorEvent.OnServerEvent:Connect(function(player)\n\tprint(player.Name .. \" asked for a new color\")\n\tbrick.BrickColor = BrickColor.Random()\nend)",
+      "narration": "This Script is the server listening. The first thing it gets is always the player who sent the message. Roblox adds that for you. Then the server changes the brick, so everyone sees the new color."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket, with your grown-up",
+      "code": "In Roblox Studio I have a RemoteEvent called ChangeColorEvent in ReplicatedStorage, a TextButton called ColorButton inside a ScreenGui, and an anchored part called ServerBrick in Workspace. I want a LocalScript in the button that asks the server to change the brick color, and a Script in ServerScriptService that does it. I will test by clicking the button and checking the Server view. Please write both scripts and explain what the first argument of OnServerEvent is.",
+      "narration": "With your grown-up, on the grown-up's account, type this to the AI helper. Name every object you have, say what you want, and say how you will test it. Ask it to explain the first argument."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: the magic word",
+      "language": "luau",
+      "where": "Sprocket's version (do not use this one)",
+      "code": "-- Sprocket's version (has a mistake!)\n-- client\nchangeColorEvent:FireServer(\"please\")\n-- server\nchangeColorEvent.OnServerEvent:Connect(function(word)\n\tprint(\"The magic word is \" .. word)\nend)",
+      "narration": "You ask Sprocket to send a magic word too. Here is what Sprocket wrote. Look at the server part. What does the server always receive first? Pause and see if you can spot the mistake."
+    },
+    {
+      "type": "code",
+      "heading": "The fix: player first, then the word",
+      "language": "luau",
+      "where": "Script: ServerScriptService > ColorServer",
+      "code": "changeColorEvent.OnServerEvent:Connect(function(player, word)\n\tif typeof(word) ~= \"string\" then\n\t\treturn\n\tend\n\tprint(player.Name .. \" said the magic word: \" .. word)\nend)",
+      "narration": "The first thing the server receives is always the player. So in Sprocket's version, the word was really the player, and Output shows a red error. The fix puts player first, then word. It also checks that the word really is a string."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work: test it",
+      "bullets": [
+        "Press Test and click the New color! button",
+        "Output shows your name and: asked for a new color",
+        "Server view: the brick has the same new color",
+        "Yellow Infinite yield warning? Check the event name"
+      ],
+      "narration": "Now check the work. Press Test and click the button. The brick changes, and Output shows your player name. Switch to Server view. The brick has the same new color, so the referee did the painting. If you see a yellow warning, check the event name letter for letter."
+    },
+    {
+      "type": "safety",
+      "heading": "Ask the referee",
+      "bullets": [
+        "Asking the referee keeps a game fair",
+        "The server gets the player from Roblox, not the client",
+        "Check what a client sends before you use it",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Asking the referee instead of doing it yourself is what keeps a game fair. The server checks what a client sends before using it. And we use AI helpers together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned, and your challenge",
+      "bullets": [
+        "A RemoteEvent is a walkie-talkie to the server",
+        "FireServer asks. OnServerEvent listens",
+        "The server always gets the player first",
+        "Challenge: a second button that makes the brick bigger"
+      ],
+      "narration": "A RemoteEvent is a walkie-talkie. The client asks and the server does. Your challenge: add a second button that makes the brick bigger for everyone. Here is a hint. Make a second RemoteEvent with its own name, and a second listening function on the server."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "bug-06",
+  "track": "bug-hunt",
+  "title": "Bug Hunters: The Brick That Paid Too Much (Roblox Debounce)",
+  "description": "Sprocket's coin brick should give one coin per step, but one visit makes you rich. A kid and a grown-up hunt the bug, learn why a touch is not one tap, and add a debounce. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "debugging",
+    "debounce",
+    "touched event",
+    "learn to code with ai"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Case of the Brick That Paid Too Much",
+      "narration": "Step on the coin brick, get one coin. That was the plan. You stepped on it once and now you are rich. Sprocket's brick cannot count. Or can it count too well?"
+    },
+    {
+      "type": "explain",
+      "heading": "Set the scene",
+      "bullets": [
+        "Start from a new Baseplate with the Output window open",
+        "Add a Part in Workspace named exactly CoinBrick",
+        "Anchored ON. Make it flat and wide",
+        "Add a Script in ServerScriptService"
+      ],
+      "narration": "Start a new Baseplate and open the Output window. Add a part in Workspace named exactly Coin Brick, written as one word. Switch Anchored on, and make the part flat and wide so it is easy to stand on. Then add a Script in Server Script Service."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket's code (the broken version)",
+      "language": "luau",
+      "where": "Script in ServerScriptService (the broken version)",
+      "code": "local brick = workspace.CoinBrick\nlocal coins = 0\n\nbrick.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid then\n        coins = coins + 1\n        print(\"Coins: \" .. coins)\n    end\nend)",
+      "narration": "Here is Sprocket's code. Press Play, walk onto the brick once, and stand there or shuffle about. The Output fills up with coins one, two, three, and on and on. There is no red error. Pause the video and hunt the bug."
+    },
+    {
+      "type": "explain",
+      "heading": "The bug: a touch is not one tap",
+      "bullets": [
+        "This is a logic bug: no red error at all",
+        "Touched fires each time any part bumps the brick",
+        "Left foot, right foot, every little bump adds a coin",
+        "We need a debounce: a switch that says wait, I am busy"
+      ],
+      "narration": "How many parts does your character have? Touched fires for your left foot, your right foot, and every little bump while you move. Each one adds a coin. Nothing stops the function from running again straight away. We need a debounce, a true or false box that says whether the brick is ready."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "My Roblox Luau coin brick should give 1 coin each time I step on it.\nInstead it gives lots of coins from one step.\nThere is no red error in the Output window. It just prints\nCoins: 1, Coins: 2, Coins: 3 and keeps going very fast.\nHere is my whole script:\n(paste the script here)\nWhy does Touched run so many times? Please show me how to add a debounce and explain each new line.",
+      "narration": "With your grown-up, on their account, you can ask an AI helper. Say what you expected, what happened instead, and what the Output window shows. Paste your whole script. Then ask why Touched runs so many times, and ask it to explain each new line."
+    },
+    {
+      "type": "code",
+      "heading": "The fixed code",
+      "language": "luau",
+      "where": "Script in ServerScriptService",
+      "code": "local brick = workspace.CoinBrick\nlocal coins = 0\nlocal canCollect = true\n\nbrick.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid and canCollect then\n        canCollect = false\n        coins = coins + 1\n        print(\"Coins: \" .. coins)\n        task.wait(1)\n        canCollect = true\n    end\nend)",
+      "narration": "Here is the fix. A new box called can collect starts as true. When a coin is given, the switch turns off. The script waits one second, then turns the switch back on. While it is off, extra touches do nothing."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the fix yourself",
+      "bullets": [
+        "Stop the game and add the canCollect lines",
+        "Press Play, walk on, stand still: Coins: 1 and then it stops",
+        "Walk off, count to two, walk back on: Coins: 2",
+        "Walking about on the brick: at most one coin each second"
+      ],
+      "narration": "Never just trust the fix. Test it. Walk onto the brick and stand still. You should see coins one, and then it stops. Walk off, count to two, and walk back on. Now you should see coins two. Keep walking about, and you get at most one coin each second."
+    },
+    {
+      "type": "safety",
+      "heading": "Fair play and safe helpers",
+      "bullets": [
+        "A brick that pays too much is not fair to other players",
+        "Fixing it is a kind thing to do",
+        "Use AI with a grown-up, on the grown-up's account",
+        "Check the AI's work: read it and test it"
+      ],
+      "narration": "A brick that pays too much is not fair to other players, so fixing it is a kind thing to do. Use AI helpers together with a grown-up, on the grown-up's account. And always check what the helper wrote by reading it and testing it."
+    },
+    {
+      "type": "code",
+      "heading": "Challenge: one coin, then never again",
+      "language": "luau",
+      "where": "Script in ServerScriptService (challenge: this one has a slip)",
+      "code": "local brick = workspace.CoinBrick\nlocal coins = 0\nlocal canCollect = true\n\nbrick.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid and canCollect then\n        canCollect = false\n        coins = coins + 1\n        print(\"Coins: \" .. coins)\n        task.wait(1)\n    end\nend)",
+      "narration": "Here is your challenge. Sprocket added a debounce. Now the brick gives one coin and then never gives another. There is no red error. Read each line and compare it with the fixed code."
+    },
+    {
+      "type": "recap",
+      "heading": "Case closed",
+      "bullets": [
+        "A touch is not one tap. Touched fires again and again",
+        "A debounce is a switch that says wait, I am busy",
+        "No red error? Add a print and count how many times it shows",
+        "Challenge: why does the brick stop after one coin?"
+      ],
+      "narration": "Case closed, detective. A touch is not one tap, and a debounce keeps the count honest. When there is no red error, add a print and count how many times it shows up. Now try the challenge. Why does Sprocket's brick give one coin and then never give another?"
+    }
+  ]
+}

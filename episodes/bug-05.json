@@ -1,0 +1,117 @@
+{
+  "id": "bug-05",
+  "track": "bug-hunt",
+  "title": "Bug Hunters: The Loop That Froze Studio (Roblox Luau)",
+  "description": "Sprocket the robot made a disco brick that changes colour forever, and Roblox Studio froze. Hunt the bug with us and learn why a loop that runs forever must take a tiny rest with task.wait. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "debugging",
+    "bug hunting",
+    "learn to code with ai",
+    "infinite loops"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Case of the Loop That Froze Studio",
+      "narration": "Sprocket made a disco brick that changes colour forever. Sprocket pressed Play. Then the mouse stopped. The window stopped. Everything stopped. The disco was too fast."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the case, and save first",
+      "bullets": [
+        "Grown-up: save the place first (File, then Save to File)",
+        "You can just watch, and skip running the broken code",
+        "A Part in Workspace named exactly DiscoBrick, Anchored on",
+        "A Script in ServerScriptService"
+      ],
+      "narration": "This bug makes Studio stop answering for a while, so ask your grown-up to save the place first. You can also just watch, and skip running the broken code. On a new Baseplate, add a part named Disco Brick, with a capital D, a capital B, and no space. Turn Anchored on, and add a Script in Server Script Service."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket's broken code (freezes Studio)",
+      "language": "luau",
+      "where": "Script in ServerScriptService (broken version, save first)",
+      "code": "local brick = workspace.DiscoBrick\n\nwhile true do\n    brick.BrickColor = BrickColor.Random()\nend",
+      "narration": "Here is Sprocket's code. Line one finds the brick. Line three starts a loop that means, do this forever. Line four gives the brick a random colour. One bug is hiding in here."
+    },
+    {
+      "type": "explain",
+      "heading": "What goes wrong",
+      "bullets": [
+        "Studio freezes: you cannot move, click, or press Stop",
+        "After a while Studio stops the script",
+        "A red error talks about a timeout",
+        "No line number tells you what to fix"
+      ],
+      "narration": "Press Play, and Studio freezes. You cannot move, click, or even press Stop. After a while, Studio stops the script and puts a red error in Output about running out of time. Every line is spelled right. This is a logic bug that ends in a runtime error."
+    },
+    {
+      "type": "explain",
+      "heading": "Pause and hunt the bug",
+      "bullets": [
+        "How long does one trip around this loop take?",
+        "Roblox can only draw the screen when the script rests",
+        "Where does this script rest?",
+        "Something is missing between line 4 and end"
+      ],
+      "narration": "Pause the video and hunt. The loop means, do this forever. How long does one trip around it take? Roblox can only draw the screen and move your character when the script takes a rest. So where does this script rest?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix: let the loop rest",
+      "language": "luau",
+      "where": "Script in ServerScriptService",
+      "code": "local brick = workspace.DiscoBrick\n\nwhile true do\n    brick.BrickColor = BrickColor.Random()\n    task.wait(0.5)\nend",
+      "narration": "The loop had no task wait. It changed the colour millions of times and never paused, so Studio could not do anything else. The fix adds a task wait of half a second inside the loop, on the line before the end."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "My Roblox Luau script should make a part change colour again and again.\nInstead Roblox Studio froze when I pressed Play.\nAfter a while the Output window showed this red error:\n(paste the error here)\nHere is my whole script:\n(paste the script here)\nWhy did it freeze? Please explain it simply and show the smallest fix.",
+      "narration": "You can ask an AI helper too, with your grown-up, on their account. Say what you wanted and what happened instead. Paste in the red error and your whole script. Then ask why it froze, and ask for the smallest fix."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the fix yourself",
+      "bullets": [
+        "Add task.wait(0.5) inside the loop, before end",
+        "Save again, then press Play",
+        "Expected: a new colour about twice a second",
+        "You can walk around, and the Stop button works"
+      ],
+      "narration": "Now test it. Add the task wait inside the loop, save again, and press Play. You should expect a new colour about twice a second, and the Stop button should work. Here is a tip. Before you press Play, put your finger on every while loop and look for a task wait inside it."
+    },
+    {
+      "type": "safety",
+      "heading": "Safety and kindness",
+      "bullets": [
+        "Save your work before you test",
+        "Then a freeze never costs you more than a minute",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Save your work before you test, so a freeze never costs you more than a minute. And remember, AI tools are for using together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "code",
+      "heading": "Challenge: solve by reading. Do NOT run it",
+      "language": "luau",
+      "where": "Do not run this one (broken version, find the slip)",
+      "code": "local brick = workspace.DiscoBrick\n\nwhile true do\n    brick.BrickColor = BrickColor.Random()\nend\ntask.wait(0.5)",
+      "narration": "Here is your challenge. Solve this one by reading. Do not run it. Sprocket says, but I did add a wait! Follow the loop round with your finger. Does it ever reach the wait?"
+    },
+    {
+      "type": "recap",
+      "heading": "Case closed",
+      "bullets": [
+        "A forever loop must take a tiny rest",
+        "Put a task.wait inside the loop",
+        "If it never rests, nothing else gets a turn",
+        "Challenge: read it, do not run it. Find the slip"
+      ],
+      "narration": "Case closed. A loop that runs forever must take a tiny rest with task wait. If it never rests, nothing else gets a turn. Now pause, and find Sprocket's slip in the challenge code, by reading only."
+    }
+  ]
+}

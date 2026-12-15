@@ -1,0 +1,104 @@
+{
+  "id": "safe-06",
+  "track": "roblox-safety",
+  "title": "The Honest Shop: The Server Owns the Price (Roblox + AI)",
+  "description": "A shop that lets the player's device send the price is easy to trick. In this lesson a kid and a grown-up build a speed boost shop with a ProximityPrompt, where the server holds the price and checks the balance. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "learn to code with ai",
+    "game safety",
+    "proximity prompt",
+    "game shop"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Honest Shop",
+      "narration": "Sprocket's shop sells a speed boost for ten coins. Sprocket lets the customer type the price on the receipt. Guess what price customers pick? Grab a grown-up, open Roblox Studio, and let's build an honest shop."
+    },
+    {
+      "type": "explain",
+      "heading": "Who owns the price list?",
+      "bullets": [
+        "The server owns the price list",
+        "The server checks the balance",
+        "The player only says: I want this",
+        "We build a shop stand with a ProximityPrompt"
+      ],
+      "narration": "In a shop, the server owns the price list and checks the balance. The player only says, I want this. We will build a shop stand. Hold E near it to buy a speed boost for ten coins."
+    },
+    {
+      "type": "code",
+      "heading": "The shop script, part 1 of 2",
+      "language": "luau",
+      "where": "Script: ServerScriptService > ShopServer",
+      "code": "-- Script: ServerScriptService > ShopServer\nlocal stand = workspace:WaitForChild(\"ShopStand\")\nlocal prompt = stand:WaitForChild(\"BuyPrompt\")\nlocal PRICE = 10\nlocal BOOST_SPEED = 28",
+      "narration": "The script goes in Server Script Service. It finds the shop stand and the prompt inside it. The price lives right here in the server script. No client can edit it."
+    },
+    {
+      "type": "code",
+      "heading": "The shop script, part 2 of 2",
+      "language": "luau",
+      "where": "Script: ServerScriptService > ShopServer",
+      "code": "prompt.Triggered:Connect(function(player)\n\tlocal leaderstats = player:FindFirstChild(\"leaderstats\")\n\tlocal coins = leaderstats and leaderstats:FindFirstChild(\"Coins\")\n\tlocal character = player.Character\n\tlocal humanoid = character and character:FindFirstChildOfClass(\"Humanoid\")\n\tif not coins or not humanoid then\n\t\treturn\n\tend\n\tif humanoid.WalkSpeed >= BOOST_SPEED then\n\t\tprint(player.Name .. \" already has the boost\")\n\t\treturn\n\tend\n\tif coins.Value < PRICE then\n\t\tprint(player.Name .. \" needs more coins\")\n\t\treturn\n\tend\n\tcoins.Value -= PRICE\n\thumanoid.WalkSpeed = BOOST_SPEED\n\tprint(player.Name .. \" bought the speed boost\")\nend)",
+      "narration": "The prompt tells the server which player used it. The server checks three things in order. Do you exist? Do you already own it? Can you pay? Only after all checks pass does the server take coins and give the boost."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "luau",
+      "where": "Sprocket's version (has a mistake! do not use this one)",
+      "code": "-- Sprocket's version (has a mistake!)\n-- client\nbuyEvent:FireServer(\"SpeedBoost\", 10)\n-- server\nbuyEvent.OnServerEvent:Connect(function(player, item, price)\n\tplayer.leaderstats.Coins.Value -= price\n\tplayer.Character.Humanoid.WalkSpeed = 28\nend)",
+      "narration": "Sprocket built the shop with a screen button instead. Can you spot the mistake? The price travels from the client. A client could send zero, or even a negative number. Subtracting a negative number adds coins. Also, nobody checks the balance."
+    },
+    {
+      "type": "code",
+      "heading": "The fix: the server looks up the price",
+      "language": "luau",
+      "where": "Correct version for a RemoteEvent shop (server Script)",
+      "code": "local PRICES = { SpeedBoost = 10 }\nbuyEvent.OnServerEvent:Connect(function(player, item)\n\tif typeof(item) ~= \"string\" then return end\n\tlocal price = PRICES[item]\n\tif not price then return end\n\t-- now check the balance, like the lesson code\nend)",
+      "narration": "Here is the fix. The client may send only the item name. The server checks it is a string and looks up the price in its own table. Then it checks the balance, like the lesson code."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "In Roblox Studio I have a part called ShopStand in Workspace with a ProximityPrompt called BuyPrompt inside it. Players have leaderstats with an IntValue called Coins. I want a server Script that sells a speed boost for 10 coins when the prompt is triggered. The server must hold the price and check the balance. I will test by trying to buy with 0 coins, then with 10 coins. Please write the Script and explain each check.",
+      "narration": "With your grown-up, on the grown-up's account, type this to the AI. It says what is in your game, what the server must do, and how you will test. It asks the AI to explain each check."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the AI's work",
+      "bullets": [
+        "Hold E with 0 coins: Output says you need more",
+        "Get 10 coins, hold E: coins drop to 0, you run faster",
+        "Earn 10 more, hold E: already has the boost",
+        "No bubble? The prompt must be inside ShopStand"
+      ],
+      "narration": "Now check the work. Read the script and find where the price is stored. Then press Test. Try to buy with zero coins. Earn ten coins and buy the boost. Then earn ten more and hold E again. No coins should be taken the second time."
+    },
+    {
+      "type": "safety",
+      "heading": "The server holds the price",
+      "bullets": [
+        "Never let the player's device send the price",
+        "The server checks the balance before it takes coins",
+        "An honest shop treats every player the same",
+        "Use AI with a grown-up, on the grown-up's account"
+      ],
+      "narration": "Here is the rule. The price is stored in a server script, and the server checks the balance. An honest shop treats every player the same, so nobody feels tricked."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "The server owns the price list",
+        "Check: exists, already owns it, can pay",
+        "The client may send only the item name",
+        "Challenge: add the distance check from safe-05"
+      ],
+      "narration": "You learned that the server owns the price and checks the balance. Your challenge: add the distance check from the last lesson, so the server also makes sure the buyer is near the stand. Compare the humanoid root part position with the stand position."
+    }
+  ]
+}

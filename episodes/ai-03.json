@@ -1,0 +1,109 @@
+{
+  "id": "ai-03",
+  "track": "ai-basics",
+  "title": "Explain It Like I Am Ten: Make the AI Explain Its Code",
+  "description": "Code you cannot explain is code you cannot fix. A kid and a grown-up ask an AI for a line-by-line explanation of a fading ghost block script, explain it back in their own words, and catch an explanation that is backwards by pressing Play. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "tags": [
+    "coding for kids",
+    "learn to code with ai",
+    "roblox studio",
+    "luau",
+    "ai basics",
+    "understanding code",
+    "beginner coding"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Explain It Like I Am Ten",
+      "narration": "Sprocket gives you some lines of code. They work. But do you know why? Today you make Sprocket explain, and then you explain it back."
+    },
+    {
+      "type": "explain",
+      "heading": "Set up the ghost block",
+      "bullets": [
+        "Add a Part to Workspace and rename it GhostBlock",
+        "Tick Anchored",
+        "Put it near the spawn point where you can see it",
+        "Add a Script inside GhostBlock"
+      ],
+      "narration": "With a grown-up, add a Part to Workspace and rename it GhostBlock. Tick Anchored. Put it near the spawn point where you can see it. Then add a Script inside GhostBlock."
+    },
+    {
+      "type": "code",
+      "heading": "The ghost block script",
+      "language": "luau",
+      "where": "Script inside the Part named GhostBlock in Workspace",
+      "code": "local block = script.Parent\n\ntask.wait(5)\nprint(\"Watch the block!\")\nblock.Transparency = 0.5\ntask.wait(2)\nblock.Transparency = 1\ntask.wait(2)\nblock.Transparency = 0\nprint(\"The ghost block is back!\")",
+      "narration": "Here is the script. It waits five seconds, then changes a property called Transparency three times, with a two second wait in between. In Roblox, task wait counts in seconds."
+    },
+    {
+      "type": "explain",
+      "heading": "Ask for an explanation every time",
+      "bullets": [
+        "Code you cannot explain is code you cannot fix",
+        "Ask line by line, one short sentence per line",
+        "Say who you are: Explain it like I am ten",
+        "Then cover the answer and explain it back"
+      ],
+      "narration": "Code you cannot explain is code you cannot fix. So ask for an explanation every time, one short sentence for each line. Then explain it back. Cover the answer and tell your grown-up what each line does, in your own words."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "Explain this Roblox script line by line. One short sentence for each line. Explain it like I am ten. Then ask me one question to check I understood.",
+      "narration": "With your grown-up, paste the script and type this. If you get stuck on one line, ask about just that line."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: can you spot it?",
+      "language": "text",
+      "where": "Part of Sprocket's explanation in the chat",
+      "code": "block.Transparency = 1 makes the block fully solid, so you can see it clearly.\nblock.Transparency = 0 makes it invisible.",
+      "narration": "Here is part of what Sprocket explains, in a very sure voice. Read it carefully. Something here is not right. How could you find out?"
+    },
+    {
+      "type": "explain",
+      "heading": "Check it: press Play and watch",
+      "bullets": [
+        "After about 5 seconds: Watch the block!",
+        "The block goes half see-through",
+        "Two seconds later it vanishes",
+        "Two seconds later it is back"
+      ],
+      "narration": "An explanation can be wrong too. So test it, the same way you test code. Press Play and watch. When the script sets Transparency to one, the block vanishes. When it sets Transparency to zero, the block comes back."
+    },
+    {
+      "type": "explain",
+      "heading": "The fix: Sprocket had it backwards",
+      "bullets": [
+        "Transparency 0 means solid. You can see all of it",
+        "Transparency 1 means invisible",
+        "0.5 is in the middle, half see-through"
+      ],
+      "narration": "Sprocket had it backwards. Transparency zero means solid, so you can see all of it. Transparency one means invisible. Zero point five is in the middle, half see-through."
+    },
+    {
+      "type": "safety",
+      "heading": "It is smart to say you do not get it yet",
+      "bullets": [
+        "Use AI with a grown-up, on the grown-up's account",
+        "I do not get it yet is a smart thing to say",
+        "Say it to a person or to an AI",
+        "Test explanations the same way you test code"
+      ],
+      "narration": "Use AI together with a grown-up, on the grown-up's account. Saying, I do not get it yet, is a smart thing to say, to a person or to an AI. And remember that an explanation needs testing too."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "Ask for a line-by-line explanation",
+        "Explain it back in your own words",
+        "An explanation can be wrong, so test it",
+        "Challenge: walk through the invisible block"
+      ],
+      "narration": "Ask for the explanation, explain it back, then test it. Your challenge. While the block is invisible, try to walk through the spot where it was. What happens? Ask Sprocket to explain why, then test the answer. Hint: look for a property called CanCollide in the Properties window."
+    }
+  ]
+}

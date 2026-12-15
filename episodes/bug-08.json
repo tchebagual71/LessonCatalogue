@@ -1,0 +1,118 @@
+{
+  "id": "bug-08",
+  "track": "bug-hunt",
+  "title": "Bug Hunters: The Script That Never Woke Up (Roblox)",
+  "description": "The lava code is perfect, but nothing happens and the Output window is empty. A kid and a grown-up find out the bug is not in the code at all: it is the kind of script and where it lives. Not affiliated with Roblox.",
+  "tags": [
+    "roblox studio",
+    "luau",
+    "coding for kids",
+    "debugging",
+    "script vs localscript",
+    "client and server",
+    "learn to code with ai"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Case of the Script That Never Woke Up",
+      "narration": "The lava code is perfect. Every letter is right. Every end is there. You jump on the brick and nothing happens. The Output window is empty. Not one word. The code is fine. So what is wrong?"
+    },
+    {
+      "type": "explain",
+      "heading": "Set the scene",
+      "bullets": [
+        "Start from a new Baseplate with the Output window open",
+        "Add a Part in Workspace named exactly LavaBrick. Anchored ON",
+        "Hover over LavaBrick in the Explorer and click the plus",
+        "Insert a LocalScript. Yes, a LocalScript, like Sprocket did"
+      ],
+      "narration": "Start a new Baseplate and open the Output window. Add a part in Workspace named exactly Lava Brick, written as one word, with Anchored on. This time the script goes inside the part. Hover over the part in the Explorer, click the plus, and insert a Local Script. That is what Sprocket did."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket's code (the broken setup)",
+      "language": "luau",
+      "where": "LocalScript inside the part LavaBrick in Workspace (the broken setup)",
+      "code": "-- This code is inside a LocalScript, inside the part named LavaBrick\nprint(\"Lava script is awake!\")\nlocal brick = script.Parent\n\nbrick.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n        print(\"Ouch! Lava!\")\n    end\nend)",
+      "narration": "Here is the code. Press Play and walk onto the brick. Nothing happens. Look at the Output. There is no red error. The lava script is awake message is not there either. Line two never ran. Pause the video and hunt the bug."
+    },
+    {
+      "type": "explain",
+      "heading": "The bug: the wrong kind of script",
+      "bullets": [
+        "No line of the code is wrong. The script never started",
+        "A Script runs on the server, for everyone",
+        "A LocalScript runs on one player's device, in certain places",
+        "A part in Workspace is not one of those places"
+      ],
+      "narration": "If the very first line did not run, the problem is not inside the code. There are two kinds of script. A Script runs on the server, the big computer that runs the game for everyone. A Local Script runs on one player's own device, and only in certain places. A brick in Workspace is not one of them."
+    },
+    {
+      "type": "explain",
+      "heading": "Where a LocalScript can run",
+      "bullets": [
+        "StarterPlayerScripts",
+        "StarterCharacterScripts",
+        "StarterGui",
+        "StarterPack"
+      ],
+      "narration": "A Local Script only runs in a few places that belong to a player. They are Starter Player Scripts, Starter Character Scripts, Starter Gui and Starter Pack. A lava brick should work for every player, so it belongs in a normal Script, which runs on the server."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "My Roblox Luau lava brick does nothing when I touch it.\nI expected my character to reset.\nThere is no red error in the Output window.\nThe print on line 2 never shows up, so I think the script is not running.\nMy code is in a LocalScript. The LocalScript is inside a Part named LavaBrick in Workspace.\nHere is my whole script:\n(paste the script here)\nIs this the right kind of script and the right place for it? Please explain why or why not.",
+      "narration": "With your grown-up, on their account, you can ask an AI helper. Say what you expected and what happened. Say there is no red error and the first print never shows. Most of all, say what kind of script it is and where it lives. Then ask if that is the right kind and the right place."
+    },
+    {
+      "type": "code",
+      "heading": "The fixed version",
+      "language": "luau",
+      "where": "Script inside the part LavaBrick in Workspace",
+      "code": "-- This code is inside a Script, inside the part named LavaBrick\nprint(\"Lava script is awake!\")\nlocal brick = script.Parent\n\nbrick.Touched:Connect(function(hit)\n    local humanoid = hit.Parent:FindFirstChildOfClass(\"Humanoid\")\n    if humanoid then\n        humanoid.Health = 0\n        print(\"Ouch! Lava!\")\n    end\nend)",
+      "narration": "Here is the fix. Delete the Local Script. Insert a Script into the lava brick, and put the same code in it. Only the comment on line one changes."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the fix yourself",
+      "bullets": [
+        "Stop the game. Swap the LocalScript for a Script",
+        "Press Play: Output prints Lava script is awake! straight away",
+        "Walk onto the brick: your character resets",
+        "Output prints Ouch! Lava!"
+      ],
+      "narration": "Now test it. Press Play. The Output should print lava script is awake straight away. Walk onto the brick. Your character should reset, and the Output should print ouch, lava."
+    },
+    {
+      "type": "safety",
+      "heading": "Fair for everyone",
+      "bullets": [
+        "Lava and coins must be fair for every player",
+        "So they belong on the server: same rules for everyone",
+        "Use AI with a grown-up, on the grown-up's account",
+        "Tell the helper the script kind and place, then check its answer"
+      ],
+      "narration": "Things that must be fair for everyone, like lava and coins, belong on the server, where every player gets the same rules. Use AI helpers together with a grown-up, on the grown-up's account, and check the answer by testing it."
+    },
+    {
+      "type": "code",
+      "heading": "Challenge: Sprocket says hello",
+      "language": "luau",
+      "where": "Script in ServerScriptService (challenge: this crashes here)",
+      "code": "local Players = game:GetService(\"Players\")\nlocal player = Players.LocalPlayer\nprint(\"Hello, \" .. player.Name)",
+      "narration": "Here is your challenge. Sprocket wants to say hello to the player. This code is in a Script in Server Script Service, and it crashes. The code would be fine somewhere else."
+    },
+    {
+      "type": "recap",
+      "heading": "Case closed",
+      "bullets": [
+        "A Script runs on the server. A LocalScript runs on one device",
+        "Wrong kind or wrong place, and the code never runs",
+        "Put a print on the first line of a new script",
+        "Challenge: where would Sprocket's hello code work?"
+      ],
+      "narration": "Case closed, detective. Put a print on the first line of a new script. If you never see it, stop reading the code, and check what kind of script it is and where it lives. Now try the challenge. Where would Sprocket's hello code be fine?"
+    }
+  ]
+}

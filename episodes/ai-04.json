@@ -2,9 +2,9 @@
   "id": "ai-04",
   "track": "ai-basics",
   "title": "Spot the Made-Up Answer: Is That Property Real?",
-  "description": "AI assistants sometimes invent a property that sounds right but is not real. A kid and a grown-up learn four ways to check a name in Roblox Studio before trusting it, then make a lantern block glow with a real property. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "description": "AI assistants sometimes invent a property that sounds right but is not real. Beginners of any age learn four ways to check a name in Roblox Studio before trusting it, then make a lantern block glow with a real property. Not affiliated with Roblox, Mojang, or Microsoft.",
   "tags": [
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "roblox studio",
     "luau",
@@ -33,7 +33,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I have a Part named Lantern in Roblox Studio with a Script inside it. I want the part to look like it glows. Which real Part property should I change? Tell me where I can see that property in Studio so I can check it exists.",
-      "narration": "With a grown-up, add a Part named Lantern, tick Anchored, and add a Script inside it. Then type this together. Notice the last sentence. We ask where we can see the property, so we can check that it exists."
+      "narration": "Add a Part named Lantern, tick Anchored, and add a Script inside it. Then type this. If you are under the AI tool's age limit, type it with a parent or guardian. Notice the last sentence. We ask where we can see the property, so we can check that it exists."
     },
     {
       "type": "code",
@@ -50,9 +50,9 @@
         "Properties window: is there a box with that name?",
         "Autocomplete: type lantern and a dot, read the list",
         "Output window: press Play, look for a red error",
-        "Official docs, with your grown-up"
+        "Official Roblox docs: look the name up"
       ],
-      "narration": "Here are four checks. Read the Properties window. In the script, type lantern and a dot, and read the list Studio shows. Press Play and look for a red error saying the name is not a valid member. Or look the name up in the official docs with your grown-up."
+      "narration": "Here are four checks. Read the Properties window. In the script, type lantern and a dot, and read the list Studio shows. Press Play and look for a red error saying the name is not a valid member. Or look the name up in the official docs."
     },
     {
       "type": "code",
@@ -85,12 +85,12 @@
       "type": "safety",
       "heading": "Check before you trust",
       "bullets": [
-        "Use AI with a grown-up, on the grown-up's account",
-        "Look things up in the official docs, with your grown-up",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
+        "Look things up in the official docs",
         "Not on random websites",
         "Asking the AI if it is sure is not proof"
       ],
-      "narration": "Use AI together with a grown-up, on the grown-up's account. When you look things up, use the official docs with your grown-up, not random websites. You can ask Sprocket if it is sure, but that is not proof. The four checks are the proof."
+      "narration": "AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. When you look things up, use the official docs, not random websites. You can ask Sprocket if it is sure, but that is not proof. The four checks are the proof."
     },
     {
       "type": "recap",

@@ -2,9 +2,9 @@
   "id": "ai-05",
   "track": "ai-basics",
   "title": "Debugging Together: How to Report a Bug to an AI",
-  "description": "\"It does not work\" does not help anyone fix a bug. A kid and a grown-up learn to write a good bug report, with the code, the exact red error, what they expected, and what happened, and use it to fix a Roblox speed pad. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "description": "\"It does not work\" does not help anyone fix a bug. Beginners of any age learn to write a good bug report, with the code, the exact red error, what they expected, and what happened, and use it to fix a Roblox speed pad. Not affiliated with Roblox, Mojang, or Microsoft.",
   "tags": [
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "roblox studio",
     "luau",
@@ -27,7 +27,7 @@
         "Move it close to the spawn point",
         "Add a Script inside SpeedPad, open the Output window"
       ],
-      "narration": "With a grown-up, add a Part to Workspace and rename it SpeedPad. Set the size to six, one, six, and tick Anchored. Move it close to the spawn point. Add a Script inside SpeedPad, and open the Output window."
+      "narration": "Add a Part to Workspace and rename it SpeedPad. Set the size to six, one, six, and tick Anchored. Move it close to the spawn point. Add a Script inside SpeedPad, and open the Output window."
     },
     {
       "type": "code",
@@ -52,7 +52,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket: a good bug report",
       "code": "This is a Script inside a Part named SpeedPad in Roblox Studio.\nI expected: when my character steps on the pad, I run faster.\nWhat happened: my speed did not change.\nThe Output window shows this red error: (paste the exact error here)\nTell me which line is wrong and why, in simple words.",
-      "narration": "With your grown-up, paste your script and type this. A good bug report has four things. The code, the exact error, what you expected, and what happened."
+      "narration": "Paste your script and type this. If you are under the AI tool's age limit, do it with a parent or guardian. A good bug report has four things. The code, the exact error, what you expected, and what happened."
     },
     {
       "type": "explain",
@@ -88,12 +88,12 @@
       "type": "safety",
       "heading": "Bugs are normal",
       "bullets": [
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Paste only your code and the error, nothing personal",
         "Everybody's code has bugs",
         "Be as kind to yourself as you would be to a friend"
       ],
-      "narration": "Use AI together with a grown-up, on the grown-up's account. Paste only your code and the error, and nothing personal. Everybody's code has bugs. So be as kind to yourself about them as you would be to a friend."
+      "narration": "AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Paste only your code and the error, and nothing personal. Everybody's code has bugs. So be as kind to yourself about them as you would be to a friend."
     },
     {
       "type": "recap",

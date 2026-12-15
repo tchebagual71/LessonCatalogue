@@ -2,21 +2,21 @@
   "id": "ai-01",
   "track": "ai-basics",
   "title": "What Is an AI Sidekick? AI Says It, You Test It",
-  "description": "Meet Sprocket, a robot sidekick who stands in for any AI assistant. A kid and a grown-up learn that an AI guesses likely words, can sound sure and still be wrong, and that pressing Play in Roblox Studio is how you find out. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "description": "Meet Sprocket, a robot sidekick who stands in for any AI assistant. Beginners of any age learn that an AI guesses likely words, can sound sure and still be wrong, and that pressing Play in Roblox Studio is how you find out. Not affiliated with Roblox, Mojang, or Microsoft.",
   "tags": [
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "roblox studio",
     "luau",
     "ai basics",
     "beginner coding",
-    "ai safety for kids"
+    "ai safety"
   ],
   "scenes": [
     {
       "type": "title",
       "heading": "What Is an AI Sidekick?",
-      "narration": "Sprocket can write a script in three seconds. Sprocket has also never seen your game. Not once. So how does it know what to write? Grab a grown-up and let's find out."
+      "narration": "Sprocket can write a script in three seconds. Sprocket has also never seen your game. Not once. So how does it know what to write? Let's find out."
     },
     {
       "type": "explain",
@@ -38,13 +38,13 @@
         "In Properties, tick Anchored",
         "Add a Script named Hello in ServerScriptService"
       ],
-      "narration": "Open Roblox Studio with a grown-up and make a new Baseplate place. Add a Part to Workspace and rename it MyBlock, with a big M and a big B. Tick Anchored. Then add a Script in ServerScriptService, name it Hello, and open the Output window."
+      "narration": "Open Roblox Studio and make a new Baseplate place. Add a Part to Workspace and rename it MyBlock, with a big M and a big B. Tick Anchored. Then add a Script in ServerScriptService, name it Hello, and open the Output window."
     },
     {
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "I am learning Roblox Studio. I have a Part in Workspace named MyBlock. Write a short Script for ServerScriptService that prints a hello message and turns MyBlock blue. Keep it under 6 lines.",
-      "narration": "With your grown-up, type this. Notice that we told Sprocket the name of the part. That name is the only way Sprocket can know it."
+      "narration": "Type this. If you are under the AI tool's age limit, type it with a parent or guardian. Notice that we told Sprocket the name of the part. That name is the only way Sprocket can know it."
     },
     {
       "type": "code",
@@ -86,11 +86,11 @@
       "heading": "AI says it, you test it",
       "bullets": [
         "A sure voice is not proof. The Output window is the judge",
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Sprocket is not being sneaky when it is wrong",
         "No need to be mad at it. Just test and fix"
       ],
-      "narration": "Here is the rule. The AI says it, and you test it. A sure voice is not proof. Use AI together with a grown-up, on the grown-up's account. And when Sprocket is wrong, it is not being sneaky. Just test and fix."
+      "narration": "Here is the rule. The AI says it, and you test it. A sure voice is not proof. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. And when Sprocket is wrong, it is not being sneaky. Just test and fix."
     },
     {
       "type": "recap",
@@ -101,7 +101,7 @@
         "Sounding sure does not mean being right",
         "Challenge: two truths and a glitch"
       ],
-      "narration": "You learned that an AI guesses likely words, and that you find out by testing. Your challenge is two truths and a glitch. Write three lines of code about MyBlock. Two are real and one is made up. Can your grown-up find the glitch by pressing Play?"
+      "narration": "You learned that an AI guesses likely words, and that you find out by testing. Your challenge is two truths and a glitch. Write three lines of code about MyBlock. Two are real and one is made up. Can a friend find the glitch by pressing Play?"
     }
   ]
 }

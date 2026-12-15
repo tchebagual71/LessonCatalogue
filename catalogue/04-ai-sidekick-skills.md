@@ -686,7 +686,7 @@ That sounds comforting. But Sprocket cannot promise that. An AI assistant often 
 
 How to notice it: this is a claim you cannot test by pressing Play. When you cannot test a claim, and it is about your safety, you do not trust it. You check the tool's settings and privacy pages, or ask a parent or guardian to check them with you.
 
-The correct version: "What you type may be saved. Your grown-up can check the settings. Either way, we do not type private things."
+The correct version: "What you type may be saved. You can check the tool's settings. Either way, we do not type private things."
 
 ### Test it
 
@@ -846,7 +846,7 @@ local credits = {
 	"Game idea: me",
 	"Level building: me",
 	"Coin script: me, with help from an AI assistant",
-	"Testing: me and my grown-up",
+	"Testing: me and a friend",
 }
 
 print("--- CREDITS ---")

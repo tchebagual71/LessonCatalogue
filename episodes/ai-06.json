@@ -2,11 +2,11 @@
   "id": "ai-06",
   "track": "ai-basics",
   "title": "Small Steps Beat Giant Asks: Build a Door With AI Help",
-  "description": "A giant ask gives a giant answer, with more places for a mistake to hide. In this lesson a kid and a grown-up build a Roblox door in four small steps, test after each one, and catch Sprocket using the old way to wait. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "description": "A giant ask gives a giant answer, with more places for a mistake to hide. In this lesson beginners of any age build a Roblox door in four small steps, test after each one, and catch Sprocket using the old way to wait. Not affiliated with Roblox, Mojang, or Microsoft.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "ai skills",
     "small steps",
@@ -55,7 +55,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket for step 1 only",
       "code": "I am building a door in Roblox Studio in small steps. The Script is inside a Part named Door.\nStep 1 only: when a player touches the door, print \"Door open\".\nDo not add anything else yet. I will test this and then ask for step 2.",
-      "narration": "With your grown-up, type this. It says what you are building, where the script is, and asks for step one only. When a step works, say so, and paste your script as it is now. Then Sprocket adds to your code and does not start over."
+      "narration": "Type this. If you are under the AI tool's age limit, type it with a parent or guardian. It asks for step one only. When a step works, say so, and paste your script as it is now. Then Sprocket adds to your code and does not start over."
     },
     {
       "type": "code",
@@ -96,12 +96,12 @@
       "type": "safety",
       "heading": "Careful builders go step by step",
       "bullets": [
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Read each new line before you keep it",
         "Always paste the script you have now",
         "Going slowly is how careful builders work"
       ],
-      "narration": "Use AI together with a grown-up, on the grown-up's account. Read each new line before you keep it. And remember, going slowly is not being slow. It is how careful builders work."
+      "narration": "AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Read each new line before you keep it. And remember, going slowly is not being slow. It is how careful builders work."
     },
     {
       "type": "recap",

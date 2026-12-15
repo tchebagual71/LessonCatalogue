@@ -2,9 +2,9 @@
   "id": "ai-02",
   "track": "ai-basics",
   "title": "The Prompt Recipe: What, Where, How",
-  "description": "A weak prompt gets a random answer. A kid and a grown-up learn a three-part prompt recipe, what you want, where it goes, and how you will test it, and use it to build a Roblox pad that turns green when a player steps on it. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "description": "A weak prompt gets a random answer. Beginners of any age learn a three-part prompt recipe, what you want, where it goes, and how you will test it, and use it to build a Roblox pad that turns green when a player steps on it. Not affiliated with Roblox, Mojang, or Microsoft.",
   "tags": [
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "roblox studio",
     "luau",
@@ -38,7 +38,7 @@
         "Move the pad close to the spawn point",
         "Add a Script inside ColorPad"
       ],
-      "narration": "With a grown-up, add a Part to Workspace and rename it ColorPad. Set the size to six, one, six, and tick Anchored. Move it close to the spawn point so you can walk to it. Then add a Script inside the pad."
+      "narration": "Add a Part to Workspace and rename it ColorPad. Set the size to six, one, six, and tick Anchored. Move it close to the spawn point so you can walk to it. Then add a Script inside the pad."
     },
     {
       "type": "code",
@@ -63,7 +63,7 @@
       "type": "prompt",
       "heading": "Ask Sprocket with the recipe",
       "code": "WHAT: I want a part to turn green when a player touches it, and print a message.\nWHERE: The code is a Script inside a Part named ColorPad in Workspace, in Roblox Studio.\nHOW: I will press Play, walk onto the pad, and look for the green colour and the message in Output.\nI am a beginner. Keep it under 12 lines.",
-      "narration": "With your grown-up, type the strong prompt. It says what should happen, where the script goes and what the part is called, and how you will test it. It also says you are a beginner."
+      "narration": "Type the strong prompt. It says what should happen, where the script goes and what the part is called, and how you will test it. It also says you are a beginner. If you are under the AI tool's age limit, type it with a parent or guardian."
     },
     {
       "type": "code",
@@ -88,12 +88,12 @@
       "type": "safety",
       "heading": "Fix the prompt, not the blame",
       "bullets": [
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Read the answer before you paste it",
         "Wrong answer? Fix the prompt",
         "Do not blame yourself or Sprocket"
       ],
-      "narration": "Use AI together with a grown-up, on the grown-up's account. Read every answer before you paste it. And if the answer is wrong, fix the prompt instead of blaming yourself or Sprocket."
+      "narration": "AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Read every answer before you paste it. And if the answer is wrong, fix the prompt instead of blaming yourself or Sprocket."
     },
     {
       "type": "recap",

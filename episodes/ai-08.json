@@ -2,11 +2,11 @@
   "id": "ai-08",
   "track": "ai-basics",
   "title": "You Are the Boss: Saying No, Simpler to Your AI Sidekick",
-  "description": "An AI assistant often adds extra things you did not ask for. In this lesson a kid and a grown-up build a Roblox coin that disappears when collected, read Sprocket's answer line by line, and take out the part nobody asked for. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "description": "An AI assistant often adds extra things you did not ask for. In this lesson beginners of any age build a Roblox coin that disappears when collected, read Sprocket's answer line by line, and take out the part nobody asked for. Not affiliated with Roblox, Mojang, or Microsoft.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "ai skills",
     "game design",
@@ -44,7 +44,7 @@
       "type": "prompt",
       "heading": "Ask for exactly what you want",
       "code": "I am making a calm coin collecting game in Roblox Studio. The Script is inside a Part named Coin.\nWhen a player touches the coin, print \"Coin collected!\" and remove the coin.\nOnly do those two things. Do not add anything extra.",
-      "narration": "With your grown-up, type this. It says what kind of game it is, where the script is, and the two things you want. Then it says, only do those two things."
+      "narration": "Type this. If you are under the AI tool's age limit, type it with a parent or guardian. It says what kind of game it is, where the script is, and the two things you want. Then it says, only do those two things."
     },
     {
       "type": "code",
@@ -88,12 +88,12 @@
       "type": "safety",
       "heading": "A kind and careful boss",
       "bullets": [
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "A line you do not understand does not go in yet",
         "Ask for choices, not orders",
         "Listen to friends' ideas kindly, even when you say no"
       ],
-      "narration": "Use AI with a grown-up, on the grown-up's account. If you do not understand a line, it does not go in your game yet. Ask about it first. And being the boss also means listening to friends' ideas kindly, even when you say no."
+      "narration": "AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. If you do not understand a line, it does not go in your game yet. Ask about it first. And being the boss also means listening to friends' ideas kindly, even when you say no."
     },
     {
       "type": "recap",
@@ -104,7 +104,7 @@
         "You are allowed to say: No, simpler",
         "Challenge: ask for three ideas, pick one or none"
       ],
-      "narration": "The AI gives ideas, and you decide. Your challenge: ask Sprocket for three ideas for what could happen when the coin is collected. Pick one, or pick none. Then tell your grown-up why. Hint: the best pick is the one that fits your game, not the fanciest one."
+      "narration": "The AI gives ideas, and you decide. Your challenge: ask Sprocket for three ideas for what could happen when the coin is collected. Pick one, or pick none. Then tell someone why. Hint: the best pick is the one that fits your game, not the fanciest one."
     }
   ]
 }

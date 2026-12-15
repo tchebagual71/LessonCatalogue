@@ -2,11 +2,11 @@
   "id": "ai-09",
   "track": "ai-basics",
   "title": "Honest Work: Giving Credit When AI Helps You Code",
-  "description": "When is AI help fine, and when is it cheating? In this lesson a kid and a grown-up build a credits list that honestly says who did what, and learn why Sprocket saying it tested the code is not proof. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "description": "When is AI help fine, and when is it cheating? In this lesson beginners of any age build a credits list that honestly says who did what, and learn why Sprocket saying it tested the code is not proof. Not affiliated with Roblox, Mojang, or Microsoft.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "ai skills",
     "honesty",
@@ -44,14 +44,14 @@
       "type": "prompt",
       "heading": "Ask Sprocket for one honest sentence",
       "code": "I made a small Roblox game. I did the idea and the building myself. An AI assistant helped me fix a bug in my coin script. Help me write one honest sentence that says what I did and what I got help with.",
-      "narration": "With your grown-up, type this. It tells Sprocket what you did yourself and what you got help with. Then it asks for one honest sentence that says both."
+      "narration": "Type this. If you are under the AI tool's age limit, type it with a parent or guardian. It tells Sprocket what you did yourself and what you got help with. Then it asks for one honest sentence that says both."
     },
     {
       "type": "code",
       "heading": "The credits list",
       "language": "luau",
       "where": "Script named Credits in ServerScriptService",
-      "code": "local credits = {\n\t\"Game idea: me\",\n\t\"Level building: me\",\n\t\"Coin script: me, with help from an AI assistant\",\n\t\"Testing: me and my grown-up\",\n}\n\nprint(\"--- CREDITS ---\")\nfor i = 1, #credits do\n\tprint(i .. \". \" .. credits[i])\nend",
+      "code": "local credits = {\n\t\"Game idea: me\",\n\t\"Level building: me\",\n\t\"Coin script: me, with help from an AI assistant\",\n\t\"Testing: me and a friend\",\n}\n\nprint(\"--- CREDITS ---\")\nfor i = 1, #credits do\n\tprint(i .. \". \" .. credits[i])\nend",
       "narration": "Here is the credits script. It is a list of who did what, and a loop that prints each line with a number. Each line of text in the list ends with a comma. Change the lines so they are true for you."
     },
     {
@@ -85,12 +85,12 @@
       "type": "safety",
       "heading": "Honest and safe",
       "bullets": [
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Asking first if AI is allowed is always okay",
         "I tested it from an AI is not proof",
         "Giving credit to helpers makes people trust your work"
       ],
-      "narration": "Use AI with a grown-up, on the grown-up's account. If you are not sure AI is allowed, ask first. And give credit to your helpers, human or not. It makes people trust your work more, not less."
+      "narration": "AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. If you are not sure AI is allowed, ask first. And give credit to your helpers, human or not. It makes people trust your work more, not less."
     },
     {
       "type": "recap",

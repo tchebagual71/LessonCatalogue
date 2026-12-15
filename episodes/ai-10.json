@@ -2,11 +2,11 @@
   "id": "ai-10",
   "track": "ai-basics",
   "title": "Train Your Own Brain: Try First, Then Ask Your AI Sidekick",
-  "description": "If the AI does all the work, your brain misses the practice. In this lesson a kid and a grown-up try a countdown script for five minutes first, ask Sprocket for one hint, catch a loop that never runs, and then rewrite the answer from memory. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "description": "If the AI does all the work, your brain misses the practice. In this lesson beginners of any age try a countdown script for five minutes first, ask Sprocket for one hint, catch a loop that never runs, and then rewrite the answer from memory. Not affiliated with Roblox, Mojang, or Microsoft.",
   "tags": [
     "roblox studio",
     "luau",
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "ai skills",
     "for loops",
@@ -44,7 +44,7 @@
       "type": "prompt",
       "heading": "Try first, then ask for one hint",
       "code": "I am learning loops in Roblox Luau. I want to print 5, 4, 3, 2, 1 with one second between each number. Here is my try. Give me one hint to fix it. Do not give me the full answer yet.",
-      "narration": "Do your five minute try first. Plain words are fine. Then, with your grown-up, paste your try and type this. It asks for one hint, not the full answer."
+      "narration": "Do your five minute try first. Plain words are fine. Then paste your try and type this. It asks for one hint, not the full answer. If you are under the AI tool's age limit, do it with a parent or guardian."
     },
     {
       "type": "code",
@@ -85,12 +85,12 @@
       "type": "safety",
       "heading": "Train safely and kindly",
       "bullets": [
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "Ask for a hint before you ask for the answer",
         "Mistakes in your five-minute try are how you learn",
         "Nobody should laugh at them, including you"
       ],
-      "narration": "Use AI with a grown-up, on the grown-up's account. Ask for a hint before the answer. Mistakes during your five minute try are how you learn, so nobody should laugh at them, including you. You are not racing anyone."
+      "narration": "AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Ask for a hint before the answer. Mistakes during your five minute try are how you learn, so nobody should laugh at them, including you. You are not racing anyone."
     },
     {
       "type": "recap",

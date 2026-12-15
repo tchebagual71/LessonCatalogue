@@ -2,9 +2,9 @@
   "id": "ai-03",
   "track": "ai-basics",
   "title": "Explain It Like I Am Ten: Make the AI Explain Its Code",
-  "description": "Code you cannot explain is code you cannot fix. A kid and a grown-up ask an AI for a line-by-line explanation of a fading ghost block script, explain it back in their own words, and catch an explanation that is backwards by pressing Play. Not affiliated with Roblox, Mojang, or Microsoft.",
+  "description": "Code you cannot explain is code you cannot fix. Beginners of any age ask an AI for a line-by-line explanation of a fading ghost block script, explain it back in their own words, and catch an explanation that is backwards by pressing Play. Not affiliated with Roblox, Mojang, or Microsoft.",
   "tags": [
-    "coding for kids",
+    "coding for beginners",
     "learn to code with ai",
     "roblox studio",
     "luau",
@@ -27,7 +27,7 @@
         "Put it near the spawn point where you can see it",
         "Add a Script inside GhostBlock"
       ],
-      "narration": "With a grown-up, add a Part to Workspace and rename it GhostBlock. Tick Anchored. Put it near the spawn point where you can see it. Then add a Script inside GhostBlock."
+      "narration": "Add a Part to Workspace and rename it GhostBlock. Tick Anchored. Put it near the spawn point where you can see it. Then add a Script inside GhostBlock."
     },
     {
       "type": "code",
@@ -46,13 +46,13 @@
         "Say who you are: Explain it like I am ten",
         "Then cover the answer and explain it back"
       ],
-      "narration": "Code you cannot explain is code you cannot fix. So ask for an explanation every time, one short sentence for each line. Then explain it back. Cover the answer and tell your grown-up what each line does, in your own words."
+      "narration": "Code you cannot explain is code you cannot fix. So ask for an explanation every time, one short sentence for each line. Then explain it back. Cover the answer and tell someone what each line does, in your own words."
     },
     {
       "type": "prompt",
       "heading": "Ask Sprocket",
       "code": "Explain this Roblox script line by line. One short sentence for each line. Explain it like I am ten. Then ask me one question to check I understood.",
-      "narration": "With your grown-up, paste the script and type this. If you get stuck on one line, ask about just that line."
+      "narration": "Paste the script and type this. If you are under the AI tool's age limit, do it with a parent or guardian. If you get stuck on one line, ask about just that line."
     },
     {
       "type": "code",
@@ -87,12 +87,12 @@
       "type": "safety",
       "heading": "It is smart to say you do not get it yet",
       "bullets": [
-        "Use AI with a grown-up, on the grown-up's account",
+        "Under the AI tool's age limit? Use it with a parent or guardian",
         "I do not get it yet is a smart thing to say",
         "Say it to a person or to an AI",
         "Test explanations the same way you test code"
       ],
-      "narration": "Use AI together with a grown-up, on the grown-up's account. Saying, I do not get it yet, is a smart thing to say, to a person or to an AI. And remember that an explanation needs testing too."
+      "narration": "AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Saying, I do not get it yet, is a smart thing to say, to a person or to an AI. And remember that an explanation needs testing too."
     },
     {
       "type": "recap",

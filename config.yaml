@@ -27,6 +27,7 @@ contains_synthetic_media: null
 description_footer: |
   Watch and code together with a grown-up.
   Not affiliated with Roblox, Mojang, or Microsoft.
+  Voice: Piper text to speech (en_US-libritts-high), trained on LibriTTS (CC BY 4.0).
 upload_shorts: true                    # also upload short.mp4, when the renderer made one, with #Shorts in the title
 auto_create_playlists: false           # true = make a playlist per track the first time it is needed
 playlist_privacy: private              # privacy of playlists the pipeline creates

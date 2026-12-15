@@ -17,3 +17,5 @@ turns lessons into videos (`run.py`, `pipeline/`).
   free-Robux or cheat-tool content, AI use always with a grown-up.
 - Never commit keys. `secrets/` and `.env` are ignored.
 - Smoke test: `python run.py render episodes/rbx-safe-coins.json`
+- Tests: `python -m pytest tests -q` and `python run.py verify --all`. Episode code
+  must be the lesson's code verbatim; fix the lesson first, then the episode.

@@ -1,0 +1,60 @@
+- id: ai-01
+  track: ai-basics
+  title: "What Is an AI Sidekick?"
+  goal: "Learn that an AI assistant predicts likely text and can sound sure while being wrong, while building a block that turns blue and prints hello."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-02
+  track: ai-basics
+  title: "The Prompt Recipe: What, Where, How"
+  goal: "Learn to write a prompt that says what you want, where it goes, and how you will test it, while building a pad that turns green when touched."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-03
+  track: ai-basics
+  title: "Explain It Like I Am Ten"
+  goal: "Learn to ask for a line-by-line explanation and explain it back in your own words, while building a ghost block that fades out and returns."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-04
+  track: ai-basics
+  title: "Spot the Made-Up Answer"
+  goal: "Learn to check that a property or function really exists before trusting it, while building a glowing neon lantern block."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-05
+  track: ai-basics
+  title: "Debugging Together"
+  goal: "Learn to report a bug with the exact red error, what you expected, and what happened, while building a speed boost pad."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-06
+  track: ai-basics
+  title: "Small Steps Beat Giant Asks"
+  goal: "Learn to ask for one small piece, test it, and then ask for the next, while building a door that opens on touch and closes again."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-07
+  track: ai-basics
+  title: "Keep It Private"
+  goal: "Learn what is safe to share with an AI assistant and what you never type, while building a welcome message that uses a made-up nickname."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-08
+  track: ai-basics
+  title: "You Are the Boss"
+  goal: "Learn that the AI gives ideas and you decide, including saying no to extras, while building a coin that disappears when collected."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-09
+  track: ai-basics
+  title: "Honest Work"
+  goal: "Learn when AI help is fine, when it is cheating, and how to say what you got help with, while building an honest credits list."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-10
+  track: ai-basics
+  title: "Train Your Own Brain"
+  goal: "Learn to try first for five minutes, then ask, then rewrite the answer from memory, while building a countdown launch pad."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false

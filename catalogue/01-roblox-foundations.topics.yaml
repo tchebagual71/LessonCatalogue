@@ -1,0 +1,84 @@
+- id: rbx-01
+  track: roblox
+  title: "Hello, Studio! Your First Script"
+  goal: "Learn what a script is and where it goes by making secret messages show up in the Output window with print."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-02
+  track: roblox
+  title: "The Magic Brick"
+  goal: "Learn that parts have properties by changing a floating brick's color, material, transparency and anchoring from code."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-03
+  track: roblox
+  title: "Name It! Variables"
+  goal: "Learn variables by building a brick control panel where changing one number resizes the whole brick."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-04
+  track: roblox
+  title: "The Ghost Wall"
+  goal: "Learn to write and call functions by building a wall that turns ghostly so you can walk through it, then turns solid again."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-05
+  track: roblox
+  title: "Touch and Go"
+  goal: "Learn events by connecting a function to Touched so a brick turns green and reports what touched it."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-06
+  track: roblox
+  title: "The Speed Pad"
+  goal: "Learn if statements by checking for a Humanoid so a pad speeds up players but ignores loose parts."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-07
+  track: roblox
+  title: "Disco Floor"
+  goal: "Learn while loops with task.wait by building a floor that changes color forever."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-08
+  track: roblox
+  title: "Lava That Plays Fair"
+  goal: "Learn debounce by building a lava brick that hurts once per second instead of dozens of times per touch."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-09
+  track: roblox
+  title: "Make It Rain"
+  goal: "Learn Instance.new by making a script that builds falling balls on its own and cleans them up."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-10
+  track: roblox
+  title: "Rain Everywhere"
+  goal: "Learn random numbers with math.random by making rainbow rain fall in a different spot every time."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-11
+  track: roblox
+  title: "Color List Disco"
+  goal: "Learn tables by storing a list of favorite colors and letting the disco floor pick from it."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-12
+  track: roblox
+  title: "Runway Lights"
+  goal: "Learn for loops over GetChildren by lighting up every part in a folder, one after another."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-13
+  track: roblox
+  title: "Coin Collector"
+  goal: "Learn leaderstats by building a scoreboard and coins that add to it when a player touches them."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-14
+  track: roblox
+  title: "Capstone: Checkpoint Obby"
+  goal: "Combine functions, events, if statements, loops and folders to build a small obby with lava and checkpoints."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false

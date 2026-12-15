@@ -1,0 +1,72 @@
+- id: safe-01
+  track: roblox-safety
+  title: "Two Computers, One Game"
+  goal: "Learn that a game runs on a server and many clients by building one brick the server recolors for everyone and one brick a LocalScript changes only on your screen."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-02
+  track: roblox-safety
+  title: "The Walkie-Talkie Button"
+  goal: "Learn how a RemoteEvent lets a client ask the server to act by building a screen button that makes the server recolor a brick for everyone."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-03
+  track: roblox-safety
+  title: "Never Trust the Client"
+  goal: "Learn that the server must never trust numbers from a client by building a coin button where the server alone picks the amount."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-04
+  track: roblox-safety
+  title: "Slow Down! Server Cooldowns"
+  goal: "Learn per-player server cooldowns by limiting the coin button to one coin per second for each player."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-05
+  track: roblox-safety
+  title: "Are You Really There?"
+  goal: "Learn server sanity checks by building a treasure chest that only pays when the server measures the player standing close to it."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-06
+  track: roblox-safety
+  title: "The Honest Shop"
+  goal: "Learn that the server owns prices and balances by building a ProximityPrompt shop that sells a speed boost for 10 coins."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-07
+  track: roblox-safety
+  title: "Save My Coins!"
+  goal: "Learn to save and load with DataStoreService and pcall by making coins load on join and save on leave without wiping data on a failed load."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-08
+  track: roblox-safety
+  title: "Clean Words Only"
+  goal: "Learn to filter player text on the server with TextService and pcall by building a pet-name sign everyone can read."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-09
+  track: roblox-safety
+  title: "The Referee Counts the Damage"
+  goal: "Learn that the server decides health and damage by building a lava pad that takes 20 health per second with a per-player cooldown."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-10
+  track: roblox-safety
+  title: "Keeping Secrets"
+  goal: "Learn that secrets must live only on the server by building a code door where the server checks the guess and replies with FireClient."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-11
+  track: roblox-safety
+  title: "Testing Like a Pro"
+  goal: "Learn to test with a two-player local server and the Output window by proving a coin pad is fair for both players."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-12
+  track: roblox-safety
+  title: "Capstone: The Safe Coin Shop"
+  goal: "Combine server rewards, cooldowns, distance and price checks, server-to-client messages and safe saving into one coin-and-shop mini game."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false

@@ -1,0 +1,26 @@
+# ---- KidCode pipeline settings ----
+channel_name: "Code Together"          # shown on title cards; change to your channel name
+
+# REQUIRED before any upload. YouTube and US law (COPPA) make you declare this.
+# true  = video is directed at children (no comments, no personalized ads)
+# false = video is for a general/parent audience
+# Leave as null until you have decided; upload refuses to run while it is null.
+made_for_kids: null
+
+upload_privacy: private                # private | unlisted | public. Keep private until you trust the output.
+youtube_category_id: "27"              # 27 = Education
+
+model: claude-sonnet-5-5               # any model id your API key can use
+max_code_lines_per_scene: 22
+
+video:
+  width: 1920
+  height: 1080
+
+tts:
+  engine: none                         # none (captions only, silent) | piper (free local voice)
+  piper_model: voices/en_US-lessac-medium.onnx
+  words_per_second: 2.6                # used for timing when engine is none
+
+tools:
+  luau_compile: luau-compile           # path to luau-compile from github.com/luau-lang/luau releases

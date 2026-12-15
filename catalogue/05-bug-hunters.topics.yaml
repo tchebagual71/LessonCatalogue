@@ -1,0 +1,60 @@
+- id: bug-01
+  track: bug-hunt
+  title: "The Case of the Brick With the Wrong Name"
+  goal: "Spelling and capital letters: the viewer fixes a part name with one wrong capital letter that causes a 'not a valid member' runtime error."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-02
+  track: bug-hunt
+  title: "The Case of the Brick That Would Not Burn"
+  goal: "Unclosed blocks: the viewer adds the missing 'end' that stops a lava brick script from running at all (syntax error)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-03
+  track: bug-hunt
+  title: "The Case of the Door That Wanted Three Knocks"
+  goal: "Assign versus compare: the viewer changes '=' to '==' inside an if so a click-counting door script can run (syntax error in Luau)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-04
+  track: bug-hunt
+  title: "The Case of the Nil Surprise"
+  goal: "Nil values: the viewer adds an 'if humanoid then' check so a Touched script stops crashing when a non-player part touches the brick (runtime error)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-05
+  track: bug-hunt
+  title: "The Case of the Loop That Froze Studio"
+  goal: "Loops that never yield: the viewer adds task.wait inside a while-true loop that freezes Studio until the script times out."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-06
+  track: bug-hunt
+  title: "The Case of the Brick That Paid Too Much"
+  goal: "Repeated events: the viewer adds a debounce so a coin brick gives one coin per visit instead of many (logic bug, no error)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-07
+  track: bug-hunt
+  title: "The Case of the Missing Number Zero"
+  goal: "Off-by-one: the viewer changes a for loop to start at 1 because Luau tables have nothing at index 0 (runtime error from a nil item)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-08
+  track: bug-hunt
+  title: "The Case of the Script That Never Woke Up"
+  goal: "Wrong kind of script: the viewer swaps a LocalScript inside a Workspace part for a Script so correct code actually runs."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-09
+  track: bug-hunt
+  title: "The Case of the Scoreboard That Was Never There"
+  goal: "Use before create: the viewer adds the missing 'scoreboard objectives add' command so Minecraft Java 26.4 scoreboard commands stop failing."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-10
+  track: bug-hunt
+  title: "The Case of the Glowing Everything"
+  goal: "Target selectors: the viewer narrows a bare @e to @e[type=minecraft:sheep] so a Minecraft Java 26.4 command stops hitting every entity (logic bug)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false

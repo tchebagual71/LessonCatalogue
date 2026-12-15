@@ -1,0 +1,7 @@
+{
+  "errors": [],
+  "warnings": [
+    "scene 3: luau-compile not installed, Luau syntax NOT checked",
+    "scene 5: luau-compile not installed, Luau syntax NOT checked"
+  ]
+}

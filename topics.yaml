@@ -1,0 +1,351 @@
+# Episode backlog, built from the lesson catalogue in catalogue/.
+# `python run.py make` takes the first topic with done: false and scripts it from its lesson.
+# Reorder freely. track: roblox | roblox-safety | minecraft | ai-basics | bug-hunt
+- id: rbx-01
+  track: roblox
+  title: "Hello, Studio! Your First Script"
+  goal: "Learn what a script is and where it goes by making secret messages show up in the Output window with print."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-02
+  track: roblox
+  title: "The Magic Brick"
+  goal: "Learn that parts have properties by changing a floating brick's color, material, transparency and anchoring from code."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-03
+  track: roblox
+  title: "Name It! Variables"
+  goal: "Learn variables by building a brick control panel where changing one number resizes the whole brick."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-04
+  track: roblox
+  title: "The Ghost Wall"
+  goal: "Learn to write and call functions by building a wall that turns ghostly so you can walk through it, then turns solid again."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-05
+  track: roblox
+  title: "Touch and Go"
+  goal: "Learn events by connecting a function to Touched so a brick turns green and reports what touched it."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-06
+  track: roblox
+  title: "The Speed Pad"
+  goal: "Learn if statements by checking for a Humanoid so a pad speeds up players but ignores loose parts."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-07
+  track: roblox
+  title: "Disco Floor"
+  goal: "Learn while loops with task.wait by building a floor that changes color forever."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-08
+  track: roblox
+  title: "Lava That Plays Fair"
+  goal: "Learn debounce by building a lava brick that hurts once per second instead of dozens of times per touch."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-09
+  track: roblox
+  title: "Make It Rain"
+  goal: "Learn Instance.new by making a script that builds falling balls on its own and cleans them up."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-10
+  track: roblox
+  title: "Rain Everywhere"
+  goal: "Learn random numbers with math.random by making rainbow rain fall in a different spot every time."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-11
+  track: roblox
+  title: "Color List Disco"
+  goal: "Learn tables by storing a list of favorite colors and letting the disco floor pick from it."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-12
+  track: roblox
+  title: "Runway Lights"
+  goal: "Learn for loops over GetChildren by lighting up every part in a folder, one after another."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-13
+  track: roblox
+  title: "Coin Collector"
+  goal: "Learn leaderstats by building a scoreboard and coins that add to it when a player touches them."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: rbx-14
+  track: roblox
+  title: "Capstone: Checkpoint Obby"
+  goal: "Combine functions, events, if statements, loops and folders to build a small obby with lava and checkpoints."
+  lesson_file: catalogue/01-roblox-foundations.md
+  done: false
+- id: safe-01
+  track: roblox-safety
+  title: "Two Computers, One Game"
+  goal: "Learn that a game runs on a server and many clients by building one brick the server recolors for everyone and one brick a LocalScript changes only on your screen."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-02
+  track: roblox-safety
+  title: "The Walkie-Talkie Button"
+  goal: "Learn how a RemoteEvent lets a client ask the server to act by building a screen button that makes the server recolor a brick for everyone."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-03
+  track: roblox-safety
+  title: "Never Trust the Client"
+  goal: "Learn that the server must never trust numbers from a client by building a coin button where the server alone picks the amount."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-04
+  track: roblox-safety
+  title: "Slow Down! Server Cooldowns"
+  goal: "Learn per-player server cooldowns by limiting the coin button to one coin per second for each player."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-05
+  track: roblox-safety
+  title: "Are You Really There?"
+  goal: "Learn server sanity checks by building a treasure chest that only pays when the server measures the player standing close to it."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-06
+  track: roblox-safety
+  title: "The Honest Shop"
+  goal: "Learn that the server owns prices and balances by building a ProximityPrompt shop that sells a speed boost for 10 coins."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-07
+  track: roblox-safety
+  title: "Save My Coins!"
+  goal: "Learn to save and load with DataStoreService and pcall by making coins load on join and save on leave without wiping data on a failed load."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-08
+  track: roblox-safety
+  title: "Clean Words Only"
+  goal: "Learn to filter player text on the server with TextService and pcall by building a pet-name sign everyone can read."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-09
+  track: roblox-safety
+  title: "The Referee Counts the Damage"
+  goal: "Learn that the server decides health and damage by building a lava pad that takes 20 health per second with a per-player cooldown."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-10
+  track: roblox-safety
+  title: "Keeping Secrets"
+  goal: "Learn that secrets must live only on the server by building a code door where the server checks the guess and replies with FireClient."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-11
+  track: roblox-safety
+  title: "Testing Like a Pro"
+  goal: "Learn to test with a two-player local server and the Output window by proving a coin pad is fair for both players."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: safe-12
+  track: roblox-safety
+  title: "Capstone: The Safe Coin Shop"
+  goal: "Combine server rewards, cooldowns, distance and price checks, server-to-client messages and safe saving into one coin-and-shop mini game."
+  lesson_file: catalogue/02-roblox-systems-and-safety.md
+  done: false
+- id: mc-01
+  track: minecraft
+  title: "Commands Are Code"
+  goal: "Learn that a command is an instruction with parts (name, target, details, coordinates) and build a five-command super start with a named Magic Wand."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-02
+  track: minecraft
+  title: "Target Selectors - Picking Who"
+  goal: "Learn how target selectors and filters choose who a command affects and build a pig party where only chosen pigs glow, float, and teleport."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-03
+  track: minecraft
+  title: "Your First Datapack"
+  goal: "Learn that a datapack is a folder with a pack.mcmeta file and build an empty pack that shows up in /datapack list."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-04
+  track: minecraft
+  title: "Your First Function File"
+  goal: "Learn that a function is a file of commands run in order and build a hello function you call with /function."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-05
+  track: minecraft
+  title: "Load and Tick - Once or Forever"
+  goal: "Learn the load tag (runs once) and the tick tag (runs 20 times a second) and build a pack that greets you and feeds you XP nonstop."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-06
+  track: minecraft
+  title: "Scoreboards Are Variables"
+  goal: "Learn that a scoreboard objective is a number you can set, add to, and remove from, and build an on-screen coin counter with a coin function."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-07
+  track: minecraft
+  title: "Execute - If, Unless, As, At"
+  goal: "Learn how execute makes decisions and chooses who and where, and build a gold block launch pad."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-08
+  track: minecraft
+  title: "A Custom Crafting Recipe"
+  goal: "Learn that a recipe is a JSON file with a pattern, a key, and a result, and build a dirt-to-diamond crafting recipe."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-09
+  track: minecraft
+  title: "A Loot Table"
+  goal: "Learn how a loot table picks random items using rolls and weights and build a treasure table with a rare diamond."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-10
+  track: minecraft
+  title: "Advancements as Triggers"
+  goal: "Learn that an advancement can watch for a player action and run a function, and build Cookie Power, a speed boost every time you eat a cookie."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-11
+  track: minecraft
+  title: "Timers and Cooldowns"
+  goal: "Learn that a cooldown is a score counting down each tick and build a right-click Zap Wand with a 5 second recharge."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-12
+  track: minecraft
+  title: "Capstone - Coin Rush"
+  goal: "Learn how a start function, tick loop, timer, score, and ending fit together and build Coin Rush, a 60 second coin-collecting minigame datapack."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: ai-01
+  track: ai-basics
+  title: "What Is an AI Sidekick?"
+  goal: "Learn that an AI assistant predicts likely text and can sound sure while being wrong, while building a block that turns blue and prints hello."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-02
+  track: ai-basics
+  title: "The Prompt Recipe: What, Where, How"
+  goal: "Learn to write a prompt that says what you want, where it goes, and how you will test it, while building a pad that turns green when touched."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-03
+  track: ai-basics
+  title: "Explain It Like I Am Ten"
+  goal: "Learn to ask for a line-by-line explanation and explain it back in your own words, while building a ghost block that fades out and returns."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-04
+  track: ai-basics
+  title: "Spot the Made-Up Answer"
+  goal: "Learn to check that a property or function really exists before trusting it, while building a glowing neon lantern block."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-05
+  track: ai-basics
+  title: "Debugging Together"
+  goal: "Learn to report a bug with the exact red error, what you expected, and what happened, while building a speed boost pad."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-06
+  track: ai-basics
+  title: "Small Steps Beat Giant Asks"
+  goal: "Learn to ask for one small piece, test it, and then ask for the next, while building a door that opens on touch and closes again."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-07
+  track: ai-basics
+  title: "Keep It Private"
+  goal: "Learn what is safe to share with an AI assistant and what you never type, while building a welcome message that uses a made-up nickname."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-08
+  track: ai-basics
+  title: "You Are the Boss"
+  goal: "Learn that the AI gives ideas and you decide, including saying no to extras, while building a coin that disappears when collected."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-09
+  track: ai-basics
+  title: "Honest Work"
+  goal: "Learn when AI help is fine, when it is cheating, and how to say what you got help with, while building an honest credits list."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: ai-10
+  track: ai-basics
+  title: "Train Your Own Brain"
+  goal: "Learn to try first for five minutes, then ask, then rewrite the answer from memory, while building a countdown launch pad."
+  lesson_file: catalogue/04-ai-sidekick-skills.md
+  done: false
+- id: bug-01
+  track: bug-hunt
+  title: "The Case of the Brick With the Wrong Name"
+  goal: "Spelling and capital letters: the viewer fixes a part name with one wrong capital letter that causes a 'not a valid member' runtime error."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-02
+  track: bug-hunt
+  title: "The Case of the Brick That Would Not Burn"
+  goal: "Unclosed blocks: the viewer adds the missing 'end' that stops a lava brick script from running at all (syntax error)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-03
+  track: bug-hunt
+  title: "The Case of the Door That Wanted Three Knocks"
+  goal: "Assign versus compare: the viewer changes '=' to '==' inside an if so a click-counting door script can run (syntax error in Luau)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-04
+  track: bug-hunt
+  title: "The Case of the Nil Surprise"
+  goal: "Nil values: the viewer adds an 'if humanoid then' check so a Touched script stops crashing when a non-player part touches the brick (runtime error)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-05
+  track: bug-hunt
+  title: "The Case of the Loop That Froze Studio"
+  goal: "Loops that never yield: the viewer adds task.wait inside a while-true loop that freezes Studio until the script times out."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-06
+  track: bug-hunt
+  title: "The Case of the Brick That Paid Too Much"
+  goal: "Repeated events: the viewer adds a debounce so a coin brick gives one coin per visit instead of many (logic bug, no error)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-07
+  track: bug-hunt
+  title: "The Case of the Missing Number Zero"
+  goal: "Off-by-one: the viewer changes a for loop to start at 1 because Luau tables have nothing at index 0 (runtime error from a nil item)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-08
+  track: bug-hunt
+  title: "The Case of the Script That Never Woke Up"
+  goal: "Wrong kind of script: the viewer swaps a LocalScript inside a Workspace part for a Script so correct code actually runs."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-09
+  track: bug-hunt
+  title: "The Case of the Scoreboard That Was Never There"
+  goal: "Use before create: the viewer adds the missing 'scoreboard objectives add' command so Minecraft Java 26.4 scoreboard commands stop failing."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false
+- id: bug-10
+  track: bug-hunt
+  title: "The Case of the Glowing Everything"
+  goal: "Target selectors: the viewer narrows a bare @e to @e[type=minecraft:sheep] so a Minecraft Java 26.4 command stops hitting every entity (logic bug)."
+  lesson_file: catalogue/05-bug-hunters.md
+  done: false

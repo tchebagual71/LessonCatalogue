@@ -1,0 +1,72 @@
+- id: mc-01
+  track: minecraft
+  title: "Commands Are Code"
+  goal: "Learn that a command is an instruction with parts (name, target, details, coordinates) and build a five-command super start with a named Magic Wand."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-02
+  track: minecraft
+  title: "Target Selectors - Picking Who"
+  goal: "Learn how target selectors and filters choose who a command affects and build a pig party where only chosen pigs glow, float, and teleport."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-03
+  track: minecraft
+  title: "Your First Datapack"
+  goal: "Learn that a datapack is a folder with a pack.mcmeta file and build an empty pack that shows up in /datapack list."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-04
+  track: minecraft
+  title: "Your First Function File"
+  goal: "Learn that a function is a file of commands run in order and build a hello function you call with /function."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-05
+  track: minecraft
+  title: "Load and Tick - Once or Forever"
+  goal: "Learn the load tag (runs once) and the tick tag (runs 20 times a second) and build a pack that greets you and feeds you XP nonstop."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-06
+  track: minecraft
+  title: "Scoreboards Are Variables"
+  goal: "Learn that a scoreboard objective is a number you can set, add to, and remove from, and build an on-screen coin counter with a coin function."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-07
+  track: minecraft
+  title: "Execute - If, Unless, As, At"
+  goal: "Learn how execute makes decisions and chooses who and where, and build a gold block launch pad."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-08
+  track: minecraft
+  title: "A Custom Crafting Recipe"
+  goal: "Learn that a recipe is a JSON file with a pattern, a key, and a result, and build a dirt-to-diamond crafting recipe."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-09
+  track: minecraft
+  title: "A Loot Table"
+  goal: "Learn how a loot table picks random items using rolls and weights and build a treasure table with a rare diamond."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-10
+  track: minecraft
+  title: "Advancements as Triggers"
+  goal: "Learn that an advancement can watch for a player action and run a function, and build Cookie Power, a speed boost every time you eat a cookie."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-11
+  track: minecraft
+  title: "Timers and Cooldowns"
+  goal: "Learn that a cooldown is a score counting down each tick and build a right-click Zap Wand with a 5 second recharge."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false
+- id: mc-12
+  track: minecraft
+  title: "Capstone - Coin Rush"
+  goal: "Learn how a start function, tick loop, timer, score, and ending fit together and build Coin Rush, a 60 second coin-collecting minigame datapack."
+  lesson_file: catalogue/03-minecraft-datapacks.md
+  done: false

@@ -1,0 +1,115 @@
+{
+  "id": "mc-07",
+  "track": "minecraft",
+  "title": "Execute: Build a Gold Launch Pad (Minecraft Datapack)",
+  "description": "Turn every gold block into a super jump pad with one execute line in a Minecraft Java Edition 26.4 datapack (pack format 129). A kid and a grown-up learn if, unless, as, and at, ask an AI helper for a speed pad, catch very old execute syntax, and test the fix. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "datapacks",
+    "minecraft commands",
+    "coding for kids",
+    "learn to code with ai",
+    "execute command",
+    "mcfunction"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Execute: If, Unless, As, At",
+      "narration": "Step on a gold block and boing, you launch into the sky. Step on dirt and nothing happens. The game just made a decision. This lesson is for Minecraft Java Edition 26.4, with datapack pack format 129."
+    },
+    {
+      "type": "explain",
+      "heading": "Who, where, and a yes or no question",
+      "bullets": [
+        "as changes WHO does the command",
+        "at changes WHERE it happens",
+        "if runs on yes, unless runs on no",
+        "run is the command that happens at the end"
+      ],
+      "narration": "The execute command lets a command make a decision. If and unless ask a yes or no question. As chooses who does it. At chooses where. You need the tick function from lesson five and the coins objective from lesson six."
+    },
+    {
+      "type": "code",
+      "heading": "The launch pad",
+      "language": "mcfunction",
+      "where": "datapacks/kidcode_pack/data/kidcode/function/tick.mcfunction (whole file, replace the old one)",
+      "code": "# Runs 20 times every second.\n# Launch pad: any player standing on a gold block gets a big jump.\nexecute as @a at @s if block ~ ~-1 ~ minecraft:gold_block run effect give @s minecraft:jump_boost 1 5 true",
+      "narration": "Replace your whole tick function with this. The XP line is gone now. For each player, at the spot where that player stands, it asks a question. Is the block under my feet gold? Only when the answer is yes, that player gets a big jump."
+    },
+    {
+      "type": "code",
+      "heading": "Try each part by itself",
+      "language": "mcfunction",
+      "where": "Type in chat, one line at a time (summon a few pigs first)",
+      "code": "/reload\n/execute as @e[type=minecraft:pig] run say Oink!\n/execute at @e[type=minecraft:pig] run particle minecraft:heart ~ ~1 ~ 0.3 0.3 0.3 0 5\n/execute if score @s coins matches 10.. run say I am rich!\n/execute unless score @s coins matches 10.. run say I need more coins.",
+      "narration": "Summon a few pigs, then type these in chat, one line at a time. The first one uses as, so each pig talks. The next uses at, so hearts show where each pig is. The last two use if and unless with your coins score."
+    },
+    {
+      "type": "explain",
+      "heading": "Common mistake: forgetting at",
+      "bullets": [
+        "Without at @s, ~ ~-1 ~ is not under the player",
+        "It is under the world spawn point",
+        "So the pad never works",
+        "Use as @a at @s together"
+      ],
+      "narration": "Here is a common mistake. If you forget the at part, the block being checked is not under the player. It is under the world spawn point, so the pad never works. As and at are different, so we often use both."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has a tick function at data/kidcode/function/tick.mcfunction. I want one line for that file: any player standing on a minecraft:emerald_block gets the speed effect for 2 seconds. Please use the modern Java /execute syntax with as, at, if block, and run. I will test by placing an emerald block and walking onto it. Please explain each part of the line.",
+      "narration": "With your grown-up, on their account, ask an AI helper. Say your game version, where your tick function is, what you want, and how you will test it. Ask for the modern Java syntax, and ask it to explain each part of the line."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistake",
+      "language": "mcfunction",
+      "where": "Sprocket writes this (do not use this one)",
+      "code": "execute @a ~ ~ ~ detect ~ ~-1 ~ minecraft:emerald_block -1 effect @s speed 2",
+      "narration": "Sprocket, our robot sidekick, is friendly and fast, but not always right. Here is Sprocket's line. Compare it with our launch pad line. Which of our four words are missing? Can you spot what is wrong?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "mcfunction",
+      "where": "One line for tick.mcfunction (Minecraft Java Edition 26.4)",
+      "code": "execute as @a at @s if block ~ ~-1 ~ minecraft:emerald_block run effect give @s minecraft:speed 2 1 true",
+      "narration": "The clues are the word detect, and coordinates right after the selector. That is the very old execute from Java 1.12. There is no as, at, if, or run. This is the correct version. It has the same shape as our launch pad line."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "Save tick.mcfunction, type /reload, place a gold block",
+        "Stop flying, walk onto the gold block, and jump",
+        "On the pad: a huge leap. Off it: a normal jump",
+        "Chat lines: only ONE of the two coin lines talks"
+      ],
+      "narration": "Now check the work. Reload and place a gold block. Stop flying, walk onto the block, and jump. You should leap many blocks high. Walk off, wait about a second, and you should get a normal jump. Then try the chat lines."
+    },
+    {
+      "type": "safety",
+      "heading": "Fun surprise, not a trick",
+      "bullets": [
+        "Launch pads are a fun surprise in your own world",
+        "Do not hide them to trick people on a shared world",
+        "Use AI with a grown-up, on the grown-up's account",
+        "Read and test what the AI writes"
+      ],
+      "narration": "Launch pads are a fun surprise in your world. Do not hide them to trick people on a shared world. And always use AI helpers together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "as changes who, at changes where",
+        "if runs on yes, unless runs on no",
+        "run comes last",
+        "Challenge: a slime block pad with slow falling"
+      ],
+      "narration": "You taught the game to make a decision. Now a challenge. Make a second pad. Standing on a slime block gives slow falling. Hint: copy the line and change two things."
+    }
+  ]
+}

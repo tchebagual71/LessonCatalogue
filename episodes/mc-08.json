@@ -1,0 +1,104 @@
+{
+  "id": "mc-08",
+  "track": "minecraft",
+  "title": "Dirt to Diamond: A Custom Crafting Recipe (Minecraft Datapack)",
+  "description": "Write a small JSON file that teaches the crafting table a new recipe in a Minecraft Java Edition 26.4 datapack (pack format 129). A kid and a grown-up learn pattern, key, and result, ask an AI helper for a second recipe, catch three old-format mistakes, and test the fix. Not affiliated with Mojang or Microsoft.",
+  "tags": [
+    "minecraft java edition",
+    "datapacks",
+    "minecraft commands",
+    "coding for kids",
+    "learn to code with ai",
+    "crafting recipe",
+    "json"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "A Custom Crafting Recipe",
+      "narration": "Three blocks of dirt in a row. Out pops a diamond. Today the crafting table follows your rules. This lesson is for Minecraft Java Edition 26.4, with datapack pack format 129."
+    },
+    {
+      "type": "explain",
+      "heading": "A recipe is a JSON file",
+      "bullets": [
+        "pattern: a drawing of the crafting grid",
+        "key: what each letter in the pattern means",
+        "result: the item id and how many you get",
+        "New folder: data/kidcode/recipe (no s)"
+      ],
+      "narration": "A recipe is a JSON file. It tells the crafting table a pattern to look for and what to give back. You need a working pack from lesson three. We add one new folder and one new file. The folder is called recipe, with no s."
+    },
+    {
+      "type": "code",
+      "heading": "The dirt to diamond recipe",
+      "language": "json",
+      "where": "datapacks/kidcode_pack/data/kidcode/recipe/dirt_to_diamond.json",
+      "code": "{\n  \"type\": \"minecraft:crafting_shaped\",\n  \"category\": \"misc\",\n  \"pattern\": [\n    \"DDD\"\n  ],\n  \"key\": {\n    \"D\": \"minecraft:dirt\"\n  },\n  \"result\": {\n    \"id\": \"minecraft:diamond\",\n    \"count\": 1\n  }\n}",
+      "narration": "Here is the whole file. Type says the shape matters. Pattern is three of the same thing in one row. Key says the letter D means dirt. Result is one diamond. JSON is picky. Every quote, comma, and bracket has to be right."
+    },
+    {
+      "type": "code",
+      "heading": "Get ready to craft",
+      "language": "mcfunction",
+      "where": "Type in chat, one line at a time",
+      "code": "/reload\n/give @s minecraft:dirt 9\n/give @s minecraft:crafting_table",
+      "narration": "Save the file. Then type these in chat, one line at a time. The first reloads your packs. The next two give you nine dirt and a crafting table."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask Sprocket",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a shaped crafting recipe: a plus shape made of 5 cobblestone gives 1 iron ingot. Please give me the full file path and the JSON, using the recipe format for version 26.4 (plain item ID strings in the key, and \"id\" in the result). I will test with /reload and a crafting table. Please explain pattern, key, and result.",
+      "narration": "With your grown-up, on their account, ask an AI helper. Say your game version, the name of your pack, the recipe you want, and how you will test it. Ask for the full file path, and ask it to explain pattern, key, and result."
+    },
+    {
+      "type": "code",
+      "heading": "Sprocket Slip: spot the mistakes",
+      "language": "json",
+      "where": "Sprocket says: save this in a folder called recipes (do not use this one)",
+      "code": "{\n  \"type\": \"minecraft:crafting_shaped\",\n  \"pattern\": [\n    \" C \",\n    \"CCC\",\n    \" C \"\n  ],\n  \"key\": {\n    \"C\": { \"item\": \"minecraft:cobblestone\" }\n  },\n  \"result\": {\n    \"item\": \"minecraft:iron_ingot\",\n    \"count\": 1\n  }\n}",
+      "narration": "Sprocket, our robot sidekick, is friendly and fast, but not always right. Sprocket wrote this, and said to save it in a folder called recipes. There are three old things here. Compare it with our recipe. Can you spot them?"
+    },
+    {
+      "type": "code",
+      "heading": "The fix",
+      "language": "json",
+      "where": "Saved in the recipe folder (Minecraft Java Edition 26.4)",
+      "code": "{\n  \"type\": \"minecraft:crafting_shaped\",\n  \"category\": \"misc\",\n  \"pattern\": [\n    \" C \",\n    \"CCC\",\n    \" C \"\n  ],\n  \"key\": {\n    \"C\": \"minecraft:cobblestone\"\n  },\n  \"result\": {\n    \"id\": \"minecraft:iron_ingot\",\n    \"count\": 1\n  }\n}",
+      "narration": "Here are the three. The folder name recipes has an s. The key used an extra item wrapper instead of a plain name. And the result said item instead of id. That is how recipes used to look in older versions. This is the correct version."
+    },
+    {
+      "type": "explain",
+      "heading": "Check the work",
+      "bullets": [
+        "Save the file, type /reload, open the crafting table",
+        "3 dirt side by side in any row: a diamond shows",
+        "3 dirt going down in a column: no diamond",
+        "No diamond at all? Look for a missing or extra comma"
+      ],
+      "narration": "Now check the work. Put three dirt in a row, side by side. A diamond should show in the result box. Three dirt in a column should give nothing, because the pattern is a row. If nothing works, compare your file to the lesson one line at a time."
+    },
+    {
+      "type": "safety",
+      "heading": "Ask before you add free diamonds",
+      "bullets": [
+        "Free-diamond recipes are great in your own test world",
+        "On shared survival worlds, only if everyone agrees",
+        "Use AI with a grown-up, on the grown-up's account",
+        "Read and test what the AI writes"
+      ],
+      "narration": "Free diamond recipes are great in your own test world. Do not add them to a shared survival world unless everyone agrees. And always use AI helpers together with a grown-up, on the grown-up's account."
+    },
+    {
+      "type": "recap",
+      "heading": "What we learned",
+      "bullets": [
+        "pattern draws the crafting grid",
+        "key says what each letter means",
+        "result is the item id and the count",
+        "Challenge: make it a column of three"
+      ],
+      "narration": "You wrote a recipe the crafting table can read. Now a challenge. Change the recipe so the dirt must be in a column of three, top to bottom. Hint: the pattern can have three short rows."
+    }
+  ]
+}

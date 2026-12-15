@@ -228,7 +228,7 @@ A: WHAT you want, WHERE it goes, and HOW you will test it.
 
 ### Hook
 
-Sprocket gives you seven lines of code. They work. But do you know why? Today you make Sprocket explain, and then you explain it back.
+Sprocket gives you a few lines of code. They work. But do you know why? Today you make Sprocket explain, and then you explain it back.
 
 ### You will learn
 

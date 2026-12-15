@@ -10,6 +10,33 @@ made_for_kids: null
 upload_privacy: private                # private | unlisted | public. Keep private until you trust the output.
 youtube_category_id: "27"              # 27 = Education
 
+# ---- upload stage (pipeline/upload.py) ----
+publish: private                       # private = you publish each video yourself | schedule = set a publish time (below)
+schedule:                              # used only when publish is "schedule"; one video per slot
+  days: [mon, wed, fri]
+  time: "16:00"                        # keep the quotes
+  timezone: "America/New_York"
+  min_lead_minutes: 60                 # never schedule sooner than this after the upload
+max_uploads_per_run: 3                 # new videos per run; a full upload costs about 2,100 quota units
+quota:
+  daily_units: 10000                   # your API project's daily allowance (Google's default)
+video_language: en
+# Altered/synthetic content disclosure (YouTube's "realistic altered or synthetic" rule).
+# null = send nothing; true/false = declare it. Your call, like made_for_kids.
+contains_synthetic_media: null
+description_footer: |
+  Watch and code together with a grown-up.
+  Not affiliated with Roblox, Mojang, or Microsoft.
+upload_shorts: true                    # also upload short.mp4, when the renderer made one, with #Shorts in the title
+auto_create_playlists: false           # true = make a playlist per track the first time it is needed
+playlist_privacy: private              # privacy of playlists the pipeline creates
+playlists:                             # track -> existing playlist id; blank = none (or created, if auto-create is on)
+  roblox: ""
+  roblox-safety: ""
+  minecraft: ""
+  ai-basics: ""
+  bug-hunt: ""
+
 model: claude-sonnet-5-5               # any model id your API key can use
 max_code_lines_per_scene: 22
 
@@ -23,4 +50,12 @@ tts:
   words_per_second: 2.6                # used for timing when engine is none
 
 tools:
-  luau_compile: luau-compile           # path to luau-compile from github.com/luau-lang/luau releases
+  luau_compile: luau-compile           # a path or a name on PATH; tools/bin/ (bash tools/install_luau.sh) is tried too
+
+# ---- checks stage (pipeline/verify.py) ----
+checks:
+  min_scenes: 7
+  max_scenes: 11
+  narration_warn_words: 90             # warning above this many words in one scene
+  narration_max_words: 160             # error above this
+  prompt_min_similarity: 0.6           # warn when the prompt scene drifts from the lesson's Ask Sprocket text (0-1)

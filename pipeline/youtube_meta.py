@@ -152,7 +152,8 @@ def next_slots(n, after, days, at="16:00", tz="UTC", min_lead_minutes=60, now=No
     wanted = {DAYS.index(str(d).strip().lower()[:3]) for d in days}
     if not wanted:
         raise ValueError("schedule.days is empty")
-    hour, minute = (int(x) for x in str(at).split(":"))
+    # An unquoted 16:00 in YAML arrives as the number 960 (minutes), so accept that too.
+    hour, minute = divmod(at, 60) if isinstance(at, int) else (int(x) for x in str(at).split(":")[:2])
     now = now or datetime.now(timezone.utc)
     floor = now + timedelta(minutes=min_lead_minutes)
     if after is not None and after > floor:

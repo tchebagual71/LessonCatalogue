@@ -156,7 +156,7 @@ def normalise(text, extra=None):
     t = re.sub(r"@(?=[A-Za-z])", "at ", t)                                 # @a -> at a
     t = re.sub(r"#(?=\d)", "number ", t)
     t = re.sub(r"#(?=[A-Za-z])", "hash ", t)
-    t = re.sub(r"(?<=[A-Za-z_\)\]])\.(?=[A-Za-z_])", " dot ", t)           # task.wait -> task dot wait
+    t = re.sub(r"(?<=[A-Za-z0-9_\)\]])\.(?=[A-Za-z_])", " dot ", t)        # task.wait -> task dot wait
     t = re.sub(r"(?<![\w.])\.(?=[A-Za-z])", "dot ", t)                     # .json -> dot json
     t = re.sub(r"(?<=[A-Za-z_\)\]]):(?=[A-Za-z_])", " colon ", t)          # part:Destroy -> part colon Destroy
     t = re.sub(r"(?<=[A-Za-z0-9])_+(?=[A-Za-z0-9])", " ", t)               # spawn_coin -> spawn coin

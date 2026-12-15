@@ -37,35 +37,31 @@ def version_pin(root=None):
     return {"version": m.group(1), "pack_format": int(m.group(2))} if m else None
 
 
-def _balance(text):
-    """Return a problem string, or None. Also returns the text with quoted strings blanked out."""
-    stack, quote, out, i = [], None, [], 0
+def _balance(text, stop_at_run=False):
+    """Walk brackets and quotes. Returns (problem or None, index just past a top-level 'run' or None)."""
+    stack, quote, i = [], None, 0
     while i < len(text):
         c = text[i]
         if quote:
             if c == "\\":
-                out.append("  ")
-                i += 2
-                continue
-            if c == quote:
+                i += 1
+            elif c == quote:
                 quote = None
-            out.append(" ")
         elif c in "\"'":
             quote = c
-            out.append(" ")
-        else:
-            out.append(c)
-            if c in "([{":
-                stack.append(c)
-            elif c in _PAIRS:
-                if not stack or stack.pop() != _PAIRS[c]:
-                    return f"unexpected '{c}'", ""
+        elif c in "([{":
+            stack.append(c)
+        elif c in _PAIRS:
+            if not stack or stack.pop() != _PAIRS[c]:
+                return f"unexpected '{c}'", None
+        elif stop_at_run and not stack and re.match(r"(?<!\S)run(\s|$)", text[i:i + 4]) and (i == 0 or text[i - 1].isspace()):
+            return None, i + 3
         i += 1
     if quote:
-        return f"a {quote} quote is never closed", ""
+        return f"a {quote} quote is never closed", None
     if stack:
-        return f"'{stack[-1]}' is never closed", ""
-    return None, "".join(out)
+        return f"'{stack[-1]}' is never closed", None
+    return None, None
 
 
 def _lint_command(cmd, errors, warnings, at):
@@ -79,15 +75,14 @@ def _lint_command(cmd, errors, warnings, at):
         warnings.append(f"{at}: '{root}' is not a command this checker knows; check the spelling")
     if name in FREE_TEXT:
         return
-    problem, blanked = _balance(rest)
+    chained = name == "execute" or (name == "return" and rest.split()[:1] == ["run"])
+    problem, after_run = _balance(rest, stop_at_run=chained)
     if problem:
         errors.append(f"{at}: {problem}")
-    elif name in ("execute", "return"):
-        m = re.search(r"(?:^|\s)run(?:\s+|$)", blanked)
-        if m and not rest[m.end():].strip():
-            errors.append(f"{at}: '{name} ... run' has no command after run")
-        elif m and (name == "execute" or m.start() == 0):
-            _lint_command(rest[m.end():].strip().lstrip("/"), errors, warnings, at)
+    elif after_run and not rest[after_run:].strip():
+        errors.append(f"{at}: '{name} ... run' has no command after run")
+    elif after_run:
+        _lint_command(rest[after_run:].strip().lstrip("/"), errors, warnings, at)
 
 
 def lint_mcfunction(code, where=""):

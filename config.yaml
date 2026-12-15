@@ -46,8 +46,16 @@ video:
 
 tts:
   engine: none                         # none (captions only, silent) | piper (free local voice)
-  piper_model: voices/en_US-lessac-medium.onnx
-  words_per_second: 2.6                # used for timing when engine is none
+  require_voice: false                 # true = stop with an error rather than make a silent video
+  piper_model: voices/en_US-libritts-high.onnx   # install with: bash tools/install_voice.sh
+  piper_speaker: 0                     # this voice has 904 speakers (0-903); try: python -m pipeline.tts "Hello" out.wav --speaker 12
+  rate: 0.92                           # 1.0 = the voice's normal speed; lower is slower (kids follow along)
+  sentence_pause: 0.35                 # seconds of quiet between sentences
+  lead_silence: 0.25                   # seconds of quiet before the first word of a scene
+  loudness_lufs: -16                   # every scene is levelled to this loudness
+  cache: true                          # reuse finished audio from build/tts-cache/ when text and settings match
+  words_per_second: 2.6                # used for timing when there is no voice
+  pronunciations: {}                   # extra speech fixes, e.g. {Sprocket: "Sprokket"}; captions are not changed
 
 tools:
   luau_compile: luau-compile           # a path or a name on PATH; tools/bin/ (bash tools/install_luau.sh) is tried too
@@ -59,3 +67,22 @@ checks:
   narration_warn_words: 90             # warning above this many words in one scene
   narration_max_words: 160             # error above this
   prompt_min_similarity: 0.6           # warn when the prompt scene drifts from the lesson's Ask Sprocket text (0-1)
+
+# ---- unattended loop (python run.py autopilot) ----
+autopilot:
+  # false = every episode waits in review/pending for a person (the safe default).
+  # true  = an episode that meets `require` below is approved and uploaded with nobody watching.
+  # Auto-approved means "passed the machine checks". Lessons are NOT play-tested in
+  # Roblox Studio or Minecraft by the pipeline, whatever this is set to.
+  auto_approve: false
+  count: 1                             # topics to work on per run
+  ai_review: true                      # second, adversarial Claude pass over each script (needs ANTHROPIC_API_KEY)
+  review_model: null                   # null = same as `model` above
+  fix_retries: 2                       # times a machine-written script is sent back to the model with the problems found
+  require:                             # the gate; errors always block
+    no_layout_problems: true
+    ai_review_pass: true               # a failed AI review blocks approval
+    max_warnings: 3                    # more warnings than this and a person must look
+  # Anything a check could not confirm blocks auto-approval unless a phrase here matches it
+  # (case-insensitive, part of the line). Example: ["AI review skipped", "mcfunction"]
+  allow_unchecked: []

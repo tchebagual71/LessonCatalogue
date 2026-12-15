@@ -435,7 +435,7 @@ def process_topic(topic, cfg, dry_run=False, client=None):
 
     path, ep, report, notes = prepare(topic, cfg, allow_generate=not was_held, client=client)
     res["stages"] += notes
-    res["worked"] = any("API" in n for n in notes)
+    res["worked"] = any(not n.startswith("reused ") for n in notes)
     problems = blocking(report)
     if ep is None or problems:
         if path:

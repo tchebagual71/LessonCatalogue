@@ -34,14 +34,14 @@
       "heading": "Make the folders",
       "language": "text",
       "where": "Inside your world's datapacks folder",
-      "code": "datapacks/\n  kidcode_pack/\n    pack.mcmeta\n    data/",
-      "narration": "In your world's datapacks folder, make these folders and this file. The names are all lowercase. The data folder is empty for now. The pack file must sit directly inside kidcode pack, not inside a second folder by accident."
+      "code": "datapacks/\n  starter_pack/\n    pack.mcmeta\n    data/",
+      "narration": "In your world's datapacks folder, make these folders and this file. The names are all lowercase. The data folder is empty for now. The pack file must sit directly inside starter pack, not inside a second folder by accident."
     },
     {
       "type": "code",
       "heading": "The pack.mcmeta file",
       "language": "json",
-      "where": "File: datapacks/kidcode_pack/pack.mcmeta",
+      "where": "File: datapacks/starter_pack/pack.mcmeta",
       "code": "{\n  \"pack\": {\n    \"description\": \"My first datapack\",\n    \"min_format\": 129,\n    \"max_format\": 129\n  }\n}",
       "narration": "This file is written in JSON. JSON is a tidy way to write facts with curly brackets, quotes, and commas. Description is the text people see for your pack. Min format and max format say which pack format numbers the pack is made for. Version 26.4 uses 129, so both say 129."
     },
@@ -56,7 +56,7 @@
     {
       "type": "prompt",
       "heading": "Ask Sprocket",
-      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I am making my first datapack in a folder called kidcode_pack. Please write the pack.mcmeta file for this exact version. I know newer versions use min_format and max_format, so please tell me which fields you are using and why. I will test it by typing /reload and then /datapack list. Please explain each line.",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). I am making my first datapack in a folder called starter_pack. Please write the pack.mcmeta file for this exact version. I know newer versions use min_format and max_format, so please tell me which fields you are using and why. I will test it by typing /reload and then /datapack list. Please explain each line.",
       "narration": "Let's see if Sprocket, our robot helper, can write this file. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. We give the exact game version, and we ask which fields it is using and why."
     },
     {
@@ -71,7 +71,7 @@
       "type": "code",
       "heading": "The fix for 26.4",
       "language": "json",
-      "where": "File: datapacks/kidcode_pack/pack.mcmeta",
+      "where": "File: datapacks/starter_pack/pack.mcmeta",
       "code": "{\n  \"pack\": {\n    \"description\": \"My first datapack\",\n    \"min_format\": 129,\n    \"max_format\": 129\n  }\n}",
       "narration": "Here is the correct version for 26.4. It has a description, a min format of 129, and a max format of 129. It matches the file we wrote ourselves."
     },
@@ -81,8 +81,8 @@
       "bullets": [
         "Check the file is not named pack.mcmeta.txt",
         "Type /reload, then /datapack list",
-        "Enabled packs should include [file/kidcode_pack]",
-        "If not: /datapack enable \"file/kidcode_pack\""
+        "Enabled packs should include [file/starter_pack]",
+        "If not: /datapack enable \"file/starter_pack\""
       ],
       "narration": "Always check a helper's work. Read each line and compare the numbers with your game version. Then test. Reload, and list the datapacks. Your pack should be in the enabled list. Hover your mouse over it to see the words, My first datapack."
     },

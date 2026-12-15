@@ -33,7 +33,7 @@
       "type": "code",
       "heading": "The launch pad",
       "language": "mcfunction",
-      "where": "datapacks/kidcode_pack/data/kidcode/function/tick.mcfunction (whole file, replace the old one)",
+      "where": "datapacks/starter_pack/data/starter/function/tick.mcfunction (whole file, replace the old one)",
       "code": "# Runs 20 times every second.\n# Launch pad: any player standing on a gold block gets a big jump.\nexecute as @a at @s if block ~ ~-1 ~ minecraft:gold_block run effect give @s minecraft:jump_boost 1 5 true",
       "narration": "Replace your whole tick function with this. The XP line is gone now. For each player, at the spot where that player stands, it asks a question. Is the block under my feet gold? Only when the answer is yes, that player gets a big jump."
     },
@@ -59,7 +59,7 @@
     {
       "type": "prompt",
       "heading": "Ask Sprocket",
-      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has a tick function at data/kidcode/function/tick.mcfunction. I want one line for that file: any player standing on a minecraft:emerald_block gets the speed effect for 2 seconds. Please use the modern Java /execute syntax with as, at, if block, and run. I will test by placing an emerald block and walking onto it. Please explain each part of the line.",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack starter_pack has a tick function at data/starter/function/tick.mcfunction. I want one line for that file: any player standing on a minecraft:emerald_block gets the speed effect for 2 seconds. Please use the modern Java /execute syntax with as, at, if block, and run. I will test by placing an emerald block and walking onto it. Please explain each part of the line.",
       "narration": "Now ask an AI helper. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your game version, where your tick function is, what you want, and how you will test it. Ask for the modern Java syntax, and ask it to explain each part of the line."
     },
     {

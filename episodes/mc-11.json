@@ -22,31 +22,31 @@
       "type": "code",
       "heading": "load: two new scoreboards",
       "language": "mcfunction",
-      "where": "datapacks/kidcode_pack/data/kidcode/function/load.mcfunction (whole file, replace the old one)",
-      "code": "# Runs one time, when datapacks load.\nscoreboard objectives add coins dummy {text:\"Coins\",color:\"gold\"}\nscoreboard objectives setdisplay sidebar coins\nscoreboard objectives add wand_use minecraft.used:minecraft.carrot_on_a_stick\nscoreboard objectives add cooldown dummy\ntellraw @a {text:\"Kidcode pack loaded!\",color:\"green\"}",
+      "where": "datapacks/starter_pack/data/starter/function/load.mcfunction (whole file, replace the old one)",
+      "code": "# Runs one time, when datapacks load.\nscoreboard objectives add coins dummy {text:\"Coins\",color:\"gold\"}\nscoreboard objectives setdisplay sidebar coins\nscoreboard objectives add wand_use minecraft.used:minecraft.carrot_on_a_stick\nscoreboard objectives add cooldown dummy\ntellraw @a {text:\"Starter pack loaded!\",color:\"green\"}",
       "narration": "A cooldown is a score that counts down by one every tick. Replace your load file with this one. Wand use is a special objective. The game adds one to it by itself each time you right click with a carrot on a stick. Cooldown is our countdown score."
     },
     {
       "type": "code",
       "heading": "tick: count down and watch",
       "language": "mcfunction",
-      "where": "datapacks/kidcode_pack/data/kidcode/function/tick.mcfunction (whole file, replace the old one)",
-      "code": "# Runs 20 times every second.\n# Launch pad: any player standing on a gold block gets a big jump.\nexecute as @a at @s if block ~ ~-1 ~ minecraft:gold_block run effect give @s minecraft:jump_boost 1 5 true\n# Cooldown: count down by 1 each tick, but only while it is above 0.\nscoreboard players remove @a[scores={cooldown=1..}] cooldown 1\n# Wand: anyone who just used the wand runs the wand function.\nexecute as @a[scores={wand_use=1..}] run function kidcode:wand",
+      "where": "datapacks/starter_pack/data/starter/function/tick.mcfunction (whole file, replace the old one)",
+      "code": "# Runs 20 times every second.\n# Launch pad: any player standing on a gold block gets a big jump.\nexecute as @a at @s if block ~ ~-1 ~ minecraft:gold_block run effect give @s minecraft:jump_boost 1 5 true\n# Cooldown: count down by 1 each tick, but only while it is above 0.\nscoreboard players remove @a[scores={cooldown=1..}] cooldown 1\n# Wand: anyone who just used the wand runs the wand function.\nexecute as @a[scores={wand_use=1..}] run function starter:wand",
       "narration": "Now replace your tick file. It runs twenty times every second. The first command is the launch pad. The next one takes one away from cooldown, but only while it is above zero. The last one runs the wand function as anyone who just used the wand."
     },
     {
       "type": "code",
       "heading": "wand: recharging or ready?",
       "language": "mcfunction",
-      "where": "datapacks/kidcode_pack/data/kidcode/function/wand.mcfunction",
-      "code": "# @s just right-clicked with the wand.\nscoreboard players set @s wand_use 0\nexecute if score @s cooldown matches 1.. run tellraw @s {text:\"Wand is recharging...\",color:\"gray\"}\nexecute unless score @s cooldown matches 1.. run function kidcode:wand_zap",
+      "where": "datapacks/starter_pack/data/starter/function/wand.mcfunction",
+      "code": "# @s just right-clicked with the wand.\nscoreboard players set @s wand_use 0\nexecute if score @s cooldown matches 1.. run tellraw @s {text:\"Wand is recharging...\",color:\"gray\"}\nexecute unless score @s cooldown matches 1.. run function starter:wand_zap",
       "narration": "This new file runs as the player who just right clicked. First it sets wand use back to zero, so one click counts only once. If cooldown is one or more, you get the recharging message. Otherwise, the wand zap function runs."
     },
     {
       "type": "code",
       "heading": "wand_zap: the power",
       "language": "mcfunction",
-      "where": "datapacks/kidcode_pack/data/kidcode/function/wand_zap.mcfunction",
+      "where": "datapacks/starter_pack/data/starter/function/wand_zap.mcfunction",
       "code": "# The wand works! Float up, then start a 5 second cooldown.\n# 5 seconds x 20 ticks = 100 ticks.\neffect give @s minecraft:levitation 2 3\ntellraw @s {text:\"ZAP!\",color:\"aqua\"}\nscoreboard players set @s cooldown 100",
       "narration": "The wand works. You float up, you see the word zap, and cooldown is set to one hundred. Scores count ticks, not seconds. Seconds times twenty gives ticks, so five seconds is one hundred ticks."
     },
@@ -61,7 +61,7 @@
     {
       "type": "prompt",
       "heading": "Ask Sprocket for a longer cooldown",
-      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has load and tick functions in the kidcode namespace. I want to detect a right-click with a carrot on a stick using a scoreboard objective, and add an 8 second cooldown using a second scoreboard objective that counts down each tick. Please use the current Java criterion name for \"used carrot on a stick\" and tell me how many ticks 8 seconds is. I will test by clicking twice fast, then waiting 8 seconds. Please explain each line.",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack starter_pack has load and tick functions in the starter namespace. I want to detect a right-click with a carrot on a stick using a scoreboard objective, and add an 8 second cooldown using a second scoreboard objective that counts down each tick. Please use the current Java criterion name for \"used carrot on a stick\" and tell me how many ticks 8 seconds is. I will test by clicking twice fast, then waiting 8 seconds. Please explain each line.",
       "narration": "Now ask Sprocket. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your version and what your pack already has. Ask for the current Java criterion name, and how many ticks eight seconds is. And say how you will test: click twice fast, then wait eight seconds."
     },
     {

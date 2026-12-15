@@ -33,16 +33,16 @@
       "type": "code",
       "heading": "The advancement file",
       "language": "json",
-      "where": "datapacks/kidcode_pack/data/kidcode/advancement/eat_cookie.json",
-      "code": "{\n  \"criteria\": {\n    \"ate_cookie\": {\n      \"trigger\": \"minecraft:consume_item\",\n      \"conditions\": {\n        \"item\": {\n          \"items\": \"minecraft:cookie\"\n        }\n      }\n    }\n  },\n  \"rewards\": {\n    \"function\": \"kidcode:cookie_power\"\n  }\n}",
-      "narration": "In your kidcode pack, add a new folder called advancement, with no letter s on the end. Criteria is the list of things the game watches for. The trigger fires when a player finishes eating or drinking. Conditions narrow it down to cookies only. Rewards runs our function."
+      "where": "datapacks/starter_pack/data/starter/advancement/eat_cookie.json",
+      "code": "{\n  \"criteria\": {\n    \"ate_cookie\": {\n      \"trigger\": \"minecraft:consume_item\",\n      \"conditions\": {\n        \"item\": {\n          \"items\": \"minecraft:cookie\"\n        }\n      }\n    }\n  },\n  \"rewards\": {\n    \"function\": \"starter:cookie_power\"\n  }\n}",
+      "narration": "In your starter pack, add a new folder called advancement, with no letter s on the end. Criteria is the list of things the game watches for. The trigger fires when a player finishes eating or drinking. Conditions narrow it down to cookies only. Rewards runs our function."
     },
     {
       "type": "code",
       "heading": "The reward function",
       "language": "mcfunction",
-      "where": "datapacks/kidcode_pack/data/kidcode/function/cookie_power.mcfunction",
-      "code": "# Runs when a player eats a cookie. @s is that player.\n# Take the advancement away again, so it can fire next time too.\nadvancement revoke @s only kidcode:eat_cookie\neffect give @s minecraft:speed 10 2\ntellraw @s {text:\"Cookie power!\",color:\"gold\"}",
+      "where": "datapacks/starter_pack/data/starter/function/cookie_power.mcfunction",
+      "code": "# Runs when a player eats a cookie. @s is that player.\n# Take the advancement away again, so it can fire next time too.\nadvancement revoke @s only starter:eat_cookie\neffect give @s minecraft:speed 10 2\ntellraw @s {text:\"Cookie power!\",color:\"gold\"}",
       "narration": "This function runs when a player eats a cookie. Inside it, at s is the player who ate. The first command takes the advancement away again, so it can fire next time too. Then the player gets the speed effect and a gold message."
     },
     {
@@ -56,7 +56,7 @@
     {
       "type": "prompt",
       "heading": "Ask Sprocket for carrot eyes",
-      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a hidden advancement (no display) that runs a function every time a player eats a golden carrot. The function should give night vision for 30 seconds. It must work every time, not just the first time. Please give full file paths for version 26.4. I will test by eating 3 golden carrots in a row. Please explain how it repeats.",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is starter_pack with namespace starter. I want a hidden advancement (no display) that runs a function every time a player eats a golden carrot. The function should give night vision for 30 seconds. It must work every time, not just the first time. Please give full file paths for version 26.4. I will test by eating 3 golden carrots in a row. Please explain how it repeats.",
       "narration": "Now try a new one with Sprocket. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Ask for a hidden advancement for golden carrots. Say it must work every time, not just the first time. And say how you will test it: three golden carrots in a row."
     },
     {
@@ -71,8 +71,8 @@
       "type": "code",
       "heading": "The fix",
       "language": "mcfunction",
-      "where": "The correct reward function (the advancement is called kidcode:eat_golden_carrot here)",
-      "code": "advancement revoke @s only kidcode:eat_golden_carrot\neffect give @s minecraft:night_vision 30 0\ntellraw @s {text:\"Carrot eyes!\",color:\"yellow\"}",
+      "where": "The correct reward function (the advancement is called starter:eat_golden_carrot here)",
+      "code": "advancement revoke @s only starter:eat_golden_carrot\neffect give @s minecraft:night_vision 30 0\ntellraw @s {text:\"Carrot eyes!\",color:\"yellow\"}",
       "narration": "Sprocket forgot that an advancement only happens once per player. The fix is a new first line. It takes the advancement away again, so it is ready for the next carrot."
     },
     {
@@ -82,7 +82,7 @@
         "Read every line. Can you say what it does?",
         "Test the way your prompt said: 3 carrots in a row",
         "The name after revoke must match the file, with no .json",
-        "eat_cookie.json in kidcode is called kidcode:eat_cookie"
+        "eat_cookie.json in starter is called starter:eat_cookie"
       ],
       "narration": "Always check what the AI wrote. Read every line, then test it the way your prompt said. A common mistake is a name after revoke that does not match the file. Spell it exactly the same, without the dot json on the end."
     },

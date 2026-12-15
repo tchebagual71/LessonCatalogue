@@ -33,15 +33,15 @@
       "type": "code",
       "heading": "Make the coins objective",
       "language": "mcfunction",
-      "where": "datapacks/kidcode_pack/data/kidcode/function/load.mcfunction (whole file, replace the old one)",
-      "code": "# Runs one time, when datapacks load.\nscoreboard objectives add coins dummy {text:\"Coins\",color:\"gold\"}\nscoreboard objectives setdisplay sidebar coins\ntellraw @a {text:\"Kidcode pack loaded!\",color:\"green\"}",
+      "where": "datapacks/starter_pack/data/starter/function/load.mcfunction (whole file, replace the old one)",
+      "code": "# Runs one time, when datapacks load.\nscoreboard objectives add coins dummy {text:\"Coins\",color:\"gold\"}\nscoreboard objectives setdisplay sidebar coins\ntellraw @a {text:\"Starter pack loaded!\",color:\"green\"}",
       "narration": "Replace your whole load function with this. The first new line makes a number called coins. The word dummy means only commands can change it. The curly brackets hold the nice name shown on screen. The next line shows it on the right side of the screen."
     },
     {
       "type": "code",
       "heading": "The coin function",
       "language": "mcfunction",
-      "where": "datapacks/kidcode_pack/data/kidcode/function/coin.mcfunction",
+      "where": "datapacks/starter_pack/data/starter/function/coin.mcfunction",
       "code": "# Pay one coin to whoever runs this.\nscoreboard players add @s coins 1\ntellraw @s {text:\"Ka-ching! +1 coin\",color:\"gold\"}",
       "narration": "This is the new file. It adds one coin to whoever runs the function, then sends that player a gold message. The objective is made in load, so it exists before this function uses it."
     },
@@ -50,13 +50,13 @@
       "heading": "Play with the number",
       "language": "mcfunction",
       "where": "Type in chat, one line at a time",
-      "code": "/reload\n/scoreboard players set @s coins 10\n/scoreboard players add @s coins 5\n/scoreboard players remove @s coins 3\n/scoreboard players get @s coins\n/function kidcode:coin",
+      "code": "/reload\n/scoreboard players set @s coins 10\n/scoreboard players add @s coins 5\n/scoreboard players remove @s coins 3\n/scoreboard players get @s coins\n/function starter:coin",
       "narration": "Save both files. Now type these in chat, one line at a time. Reload first. Then set your coins to ten, add five, and remove three. The get line tells you the number. The last line runs your coin function."
     },
     {
       "type": "prompt",
       "heading": "Ask Sprocket",
-      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has a scoreboard objective called coins (type dummy), created in my load function. I want a command that says \"You are rich!\" only when my coins score is 10 or more. I will test it by setting my score to 9 and then to 10. Please use current Java syntax and explain each part.",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack starter_pack has a scoreboard objective called coins (type dummy), created in my load function. I want a command that says \"You are rich!\" only when my coins score is 10 or more. I will test it by setting my score to 9 and then to 10. Please use current Java syntax and explain each part.",
       "narration": "Now ask an AI helper. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your game version, what your pack already has, what you want, and how you will test it. Ask for current Java syntax, and ask it to explain each part."
     },
     {
@@ -82,7 +82,7 @@
         "After /reload: the green loaded message",
         "set shows a gold Coins box with your name and 10",
         "add makes 15, remove makes 12, get says 12",
-        "/function kidcode:coin says Ka-ching! and makes 13"
+        "/function starter:coin says Ka-ching! and makes 13"
       ],
       "narration": "Check each step. After the set line, a gold coins box should show your name and ten. Add makes fifteen. Remove makes twelve. The coin function makes thirteen. If you see unknown scoreboard objective, make sure the objectives add line is in your load function, then reload."
     },

@@ -23,8 +23,8 @@
       "heading": "A new datapack",
       "language": "text",
       "where": "Inside your world's datapacks folder",
-      "code": "datapacks/\n  kidcode_pack/                         (from earlier lessons, no change)\n  coin_rush/\n    pack.mcmeta                         (new)\n    data/\n      minecraft/\n        tags/\n          function/\n            load.json                   (new)\n            tick.json                   (new)\n      coinrush/\n        function/\n          load.mcfunction               (new)\n          tick.mcfunction               (new)\n          start.mcfunction              (new)\n          game_tick.mcfunction          (new)\n          spawn_coin.mcfunction         (new)\n          stop.mcfunction               (new)",
-      "narration": "Coin Rush is a new datapack, next to your kidcode pack. A game is small pieces working together: a start function, a tick loop, a timer, a score, and an ending. There are nine files. We will look at three of them here. All nine are in the written lesson."
+      "code": "datapacks/\n  starter_pack/                         (from earlier lessons, no change)\n  coin_rush/\n    pack.mcmeta                         (new)\n    data/\n      minecraft/\n        tags/\n          function/\n            load.json                   (new)\n            tick.json                   (new)\n      coinrush/\n        function/\n          load.mcfunction               (new)\n          tick.mcfunction               (new)\n          start.mcfunction              (new)\n          game_tick.mcfunction          (new)\n          spawn_coin.mcfunction         (new)\n          stop.mcfunction               (new)",
+      "narration": "Coin Rush is a new datapack, next to your starter pack. A game is small pieces working together: a start function, a tick loop, a timer, a score, and an ending. There are nine files. We will look at three of them here. All nine are in the written lesson."
     },
     {
       "type": "code",

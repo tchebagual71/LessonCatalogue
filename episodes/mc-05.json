@@ -22,38 +22,38 @@
       "type": "code",
       "heading": "The load list",
       "language": "json",
-      "where": "datapacks/kidcode_pack/data/minecraft/tags/function/load.json",
-      "code": "{\n  \"values\": [\n    \"kidcode:load\"\n  ]\n}",
-      "narration": "We add four new files to the pack from lesson four. First, a tag. A tag is a list. This one is the list of functions to run once, when packs load. Look closely at the path. It goes under data, minecraft, not data, kidcode."
+      "where": "datapacks/starter_pack/data/minecraft/tags/function/load.json",
+      "code": "{\n  \"values\": [\n    \"starter:load\"\n  ]\n}",
+      "narration": "We add four new files to the pack from lesson four. First, a tag. A tag is a list. This one is the list of functions to run once, when packs load. Look closely at the path. It goes under data, minecraft, not data, starter."
     },
     {
       "type": "code",
       "heading": "The tick list",
       "language": "json",
-      "where": "datapacks/kidcode_pack/data/minecraft/tags/function/tick.json",
-      "code": "{\n  \"values\": [\n    \"kidcode:tick\"\n  ]\n}",
+      "where": "datapacks/starter_pack/data/minecraft/tags/function/tick.json",
+      "code": "{\n  \"values\": [\n    \"starter:tick\"\n  ]\n}",
       "narration": "The second tag is the list of functions to run every tick. A tick is one heartbeat of the game, and there are twenty ticks in one second. These two tags live in the minecraft namespace because they are the game's own special lists."
     },
     {
       "type": "code",
       "heading": "The load function",
       "language": "mcfunction",
-      "where": "datapacks/kidcode_pack/data/kidcode/function/load.mcfunction",
-      "code": "# Runs one time, when datapacks load.\ntellraw @a {text:\"Kidcode pack loaded!\",color:\"green\"}",
-      "narration": "Your functions still live in the kidcode namespace. This one runs one time. The tellraw command sends a fancy chat message. The part in curly brackets sets the words and the color."
+      "where": "datapacks/starter_pack/data/starter/function/load.mcfunction",
+      "code": "# Runs one time, when datapacks load.\ntellraw @a {text:\"Starter pack loaded!\",color:\"green\"}",
+      "narration": "Your functions still live in the starter namespace. This one runs one time. The tellraw command sends a fancy chat message. The part in curly brackets sets the words and the color."
     },
     {
       "type": "code",
       "heading": "The tick function",
       "language": "mcfunction",
-      "where": "datapacks/kidcode_pack/data/kidcode/function/tick.mcfunction",
+      "where": "datapacks/starter_pack/data/starter/function/tick.mcfunction",
       "code": "# Runs 20 times every second.\nxp add @a 1 points",
       "narration": "This one runs twenty times every second. Each time, it gives every player one XP point. That is twenty points every second. Save all four files, then type the reload command in chat."
     },
     {
       "type": "prompt",
       "heading": "Ask Sprocket",
-      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want one function to run once when the pack loads and one function to run every tick. Please give me the full paths of the two tag files and their JSON, using the folder names for version 26.4. I will test with /reload and watch chat and my XP bar. Please explain why the tag files go where they go.",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is starter_pack with namespace starter. I want one function to run once when the pack loads and one function to run every tick. Please give me the full paths of the two tag files and their JSON, using the folder names for version 26.4. I will test with /reload and watch chat and my XP bar. Please explain why the tag files go where they go.",
       "narration": "Now ask an AI helper. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your game version, the name of your pack, what you want, and how you will test it. Ask it to explain why the tag files go where they go."
     },
     {
@@ -61,7 +61,7 @@
       "heading": "Sprocket Slip: spot the mistake",
       "language": "text",
       "where": "Sprocket says: put the tick tag here",
-      "code": "kidcode_pack/data/kidcode/tags/function/tick.json",
+      "code": "starter_pack/data/starter/tags/function/tick.json",
       "narration": "Sprocket, our robot sidekick, is friendly and fast, but not always right. Sprocket says to put the tick tag at this path. Read it slowly, one folder at a time. Can you spot what is wrong?"
     },
     {
@@ -69,15 +69,15 @@
       "heading": "The fix",
       "language": "text",
       "where": "The correct path for Minecraft Java Edition 26.4",
-      "code": "kidcode_pack/data/minecraft/tags/function/tick.json",
-      "narration": "Did you see it? Sprocket's path said data, kidcode, tags. That makes a new tag that the game does not run by itself. The game only runs its own special tick tag. So the tag file belongs under data, minecraft."
+      "code": "starter_pack/data/minecraft/tags/function/tick.json",
+      "narration": "Did you see it? Sprocket's path said data, starter, tags. That makes a new tag that the game does not run by itself. The game only runs its own special tick tag. So the tag file belongs under data, minecraft."
     },
     {
       "type": "explain",
       "heading": "Check the work",
       "bullets": [
         "Save all four files, then type /reload in chat",
-        "Expect green text one time: Kidcode pack loaded!",
+        "Expect green text one time: Starter pack loaded!",
         "Expect your XP bar to keep filling",
         "To stop the XP: put # before the xp line, save, /reload"
       ],

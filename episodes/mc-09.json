@@ -33,15 +33,15 @@
       "type": "code",
       "heading": "treasure.json, part 1: the cookie",
       "language": "text",
-      "where": "datapacks/kidcode_pack/data/kidcode/loot_table/treasure.json (part 1 of 3)",
+      "where": "datapacks/starter_pack/data/starter/loot_table/treasure.json (part 1 of 3)",
       "code": "{\n  \"pools\": [\n    {\n      \"rolls\": 2,\n      \"entries\": [\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"minecraft:cookie\",\n          \"weight\": 6,\n          \"modifier\": [\n            {\n              \"type\": \"minecraft:set_count\",\n              \"count\": {\n                \"type\": \"minecraft:uniform\",\n                \"min\": 2,\n                \"max\": 5\n              }\n            }\n          ]",
-      "narration": "In your kidcode pack, add a new folder called loot table, with no letter s on the end. Inside it, make the file treasure dot json. It has one pool with two rolls. The first entry is the cookie, with weight six. Its modifier sets the count, from two to five."
+      "narration": "In your starter pack, add a new folder called loot table, with no letter s on the end. Inside it, make the file treasure dot json. It has one pool with two rolls. The first entry is the cookie, with weight six. Its modifier sets the count, from two to five."
     },
     {
       "type": "code",
       "heading": "treasure.json, part 2: the gold",
       "language": "text",
-      "where": "datapacks/kidcode_pack/data/kidcode/loot_table/treasure.json (part 2 of 3)",
+      "where": "datapacks/starter_pack/data/starter/loot_table/treasure.json (part 2 of 3)",
       "code": "        },\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"minecraft:gold_ingot\",\n          \"weight\": 3,\n          \"modifier\": [\n            {\n              \"type\": \"minecraft:set_count\",\n              \"count\": {\n                \"type\": \"minecraft:uniform\",\n                \"min\": 1,\n                \"max\": 3\n              }\n            }\n          ]",
       "narration": "The same file keeps going. Next is the gold ingot. Its weight is three, and its count goes from one to three. Uniform means any whole number from the smallest to the biggest, all equally likely."
     },
@@ -49,7 +49,7 @@
       "type": "code",
       "heading": "treasure.json, part 3: the diamond",
       "language": "text",
-      "where": "datapacks/kidcode_pack/data/kidcode/loot_table/treasure.json (part 3 of 3)",
+      "where": "datapacks/starter_pack/data/starter/loot_table/treasure.json (part 3 of 3)",
       "code": "        },\n        {\n          \"type\": \"minecraft:item\",\n          \"name\": \"minecraft:diamond\",\n          \"weight\": 1\n        }\n      ]\n    }\n  ]\n}",
       "narration": "Last is the diamond, with weight one. Then the file closes every bracket it opened. This pack is for Java Edition 26.4, pack format 129. On another version, check the loot table field names first, because they changed in 26.3."
     },
@@ -58,13 +58,13 @@
       "heading": "Test it ten times",
       "language": "mcfunction",
       "where": "Type in chat",
-      "code": "/reload\n/loot give @s loot kidcode:treasure",
+      "code": "/reload\n/loot give @s loot starter:treasure",
       "narration": "Save the file and type reload. Empty your inventory, then run the loot command ten times. Each run gives two picks. Expect lots of cookies, some gold ingots, and a diamond only once in a while. If you get nothing at all, the JSON has a mistake. Check commas and brackets."
     },
     {
       "type": "prompt",
       "heading": "Ask Sprocket for pet snacks",
-      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a loot table called pet_snacks that gives 1 roll: usually 1 to 4 carrots, sometimes 1 golden carrot. Loot table JSON changed in version 26.3, so please use the 26.3 and later names (\"modifier\" on entries, \"type\" inside each modifier, and a \"type\" on the count). Give me the full file path too. I will test with /reload and /loot give @s loot kidcode:pet_snacks about 10 times. Please explain weight and rolls.",
+      "code": "I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is starter_pack with namespace starter. I want a loot table called pet_snacks that gives 1 roll: usually 1 to 4 carrots, sometimes 1 golden carrot. Loot table JSON changed in version 26.3, so please use the 26.3 and later names (\"modifier\" on entries, \"type\" inside each modifier, and a \"type\" on the count). Give me the full file path too. I will test with /reload and /loot give @s loot starter:pet_snacks about 10 times. Please explain weight and rolls.",
       "narration": "Now ask Sprocket for a new loot table. AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Say your version, your pack name, and what you want. Say that the loot table names changed in 26.3. And say how you will test it."
     },
     {

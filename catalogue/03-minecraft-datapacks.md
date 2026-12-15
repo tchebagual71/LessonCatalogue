@@ -28,7 +28,7 @@ Each world has its own `datapacks` folder.
 ## How the lessons fit together
 
 - Lessons mc-01 and mc-02 are typed in chat. No files.
-- Lessons mc-03 to mc-11 grow ONE datapack called `kidcode_pack`. Its namespace is `kidcode`.
+- Lessons mc-03 to mc-11 grow ONE datapack called `starter_pack`. Its namespace is `starter`.
 - Lesson mc-12 makes a second datapack called `coin_rush`.
 - In chat, commands start with `/`. Inside function files they do NOT.
 - Sprocket is our robot sidekick. Sprocket is friendly and fast, but not always right. Every lesson has a **Sprocket Slip** for you to catch.
@@ -207,7 +207,7 @@ Today you make a folder, and Minecraft treats it like part of the game. No mods.
 A datapack is a folder with a `pack.mcmeta` file that tells Minecraft "I am a pack, and here is the version I am made for".
 
 ### You will build
-An empty but real datapack called `kidcode_pack` that shows up in the game's datapack list.
+An empty but real datapack called `starter_pack` that shows up in the game's datapack list.
 
 ### Before you start
 - Prerequisites: mc-01.
@@ -216,7 +216,7 @@ An empty but real datapack called `kidcode_pack` that shows up in the game's dat
 
 ```text
 datapacks/
-  kidcode_pack/
+  starter_pack/
     pack.mcmeta
     data/
 ```
@@ -225,7 +225,7 @@ datapacks/
 
 ### The code
 
-**File: `datapacks/kidcode_pack/pack.mcmeta`**
+**File: `datapacks/starter_pack/pack.mcmeta`**
 
 ```json
 {
@@ -254,7 +254,7 @@ datapacks/
 ### Ask Sprocket
 AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
-> I am using Minecraft Java Edition 26.4 (not Bedrock). I am making my first datapack in a folder called kidcode_pack. Please write the pack.mcmeta file for this exact version. I know newer versions use min_format and max_format, so please tell me which fields you are using and why. I will test it by typing /reload and then /datapack list. Please explain each line.
+> I am using Minecraft Java Edition 26.4 (not Bedrock). I am making my first datapack in a folder called starter_pack. Please write the pack.mcmeta file for this exact version. I know newer versions use min_format and max_format, so please tell me which fields you are using and why. I will test it by typing /reload and then /datapack list. Please explain each line.
 
 ### Sprocket Slip
 Sprocket writes:
@@ -286,11 +286,11 @@ The correct version for 26.4:
 1. Save `pack.mcmeta`. Check the file name is not `pack.mcmeta.txt`.
 2. In the game, type `/reload`.
 3. Type `/datapack list`.
-4. Expected: the list of enabled packs includes `[file/kidcode_pack]`. Hover your mouse over it to see "My first datapack".
-5. If it shows under available packs instead, type `/datapack enable "file/kidcode_pack"`.
+4. Expected: the list of enabled packs includes `[file/starter_pack]`. Hover your mouse over it to see "My first datapack".
+5. If it shows under available packs instead, type `/datapack enable "file/starter_pack"`.
 
 ### Common mistake
-Putting a folder inside a folder by accident, like `datapacks/kidcode_pack/kidcode_pack/pack.mcmeta`. The `pack.mcmeta` file must sit directly inside `kidcode_pack`.
+Putting a folder inside a folder by accident, like `datapacks/starter_pack/starter_pack/pack.mcmeta`. The `pack.mcmeta` file must sit directly inside `starter_pack`.
 
 ### Safety and kindness note
 Only add datapacks to your own worlds, and only packs you made yourself or packs from someone you trust. Younger learners: have a parent or guardian check any pack you did not make.
@@ -316,22 +316,22 @@ A function is a text file full of commands that run top to bottom when you call 
 A `hello` function that says hi, gives you cookies, and makes you fast.
 
 ### Before you start
-- Prerequisites: mc-03 (you have `kidcode_pack` working).
+- Prerequisites: mc-03 (you have `starter_pack` working).
 - Add the new folders and file. The folder is called `function` (no s).
 
 ```text
 datapacks/
-  kidcode_pack/
+  starter_pack/
     pack.mcmeta                         (from mc-03, no change)
     data/
-      kidcode/
+      starter/
         function/
           hello.mcfunction              (new)
 ```
 
 ### The code
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/hello.mcfunction`**
+**File: `datapacks/starter_pack/data/starter/function/hello.mcfunction`**
 
 ```mcfunction
 # My first function. Lines that start with # are notes for humans.
@@ -344,12 +344,12 @@ effect give @s minecraft:speed 10 1
 
 ```mcfunction
 /reload
-/function kidcode:hello
+/function starter:hello
 ```
 
 ### How it works
-- `kidcode` is your **namespace**. It is like your last name for code, so your files do not mix with anyone else's.
-- The file `function/hello.mcfunction` gets the name `kidcode:hello`.
+- `starter` is your **namespace**. It is like your last name for code, so your files do not mix with anyone else's.
+- The file `function/hello.mcfunction` gets the name `starter:hello`.
 - Commands in a function file have NO slash at the start.
 - The game runs the lines in order, from the top down.
 - `@s` inside the function is whoever ran it. When you type `/function`, that is you.
@@ -357,23 +357,23 @@ effect give @s minecraft:speed 10 1
 ### Ask Sprocket
 AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
-> I am using Minecraft Java Edition 26.4 (not Bedrock). I have a working datapack called kidcode_pack with the namespace kidcode. I want a function called party that gives me 5 firework rockets and the night vision effect for 30 seconds. Please tell me the full path where the file goes, using the folder names for version 26.4. I will test it with /reload and /function kidcode:party. Please explain each line.
+> I am using Minecraft Java Edition 26.4 (not Bedrock). I have a working datapack called starter_pack with the namespace starter. I want a function called party that gives me 5 firework rockets and the night vision effect for 30 seconds. Please tell me the full path where the file goes, using the folder names for version 26.4. I will test it with /reload and /function starter:party. Please explain each line.
 
 ### Sprocket Slip
-Sprocket says: "Save it at `kidcode_pack/data/kidcode/functions/party.mcfunction`."
+Sprocket says: "Save it at `starter_pack/data/starter/functions/party.mcfunction`."
 
-How to notice: the folder is spelled `functions` with an s. That was the name before version 1.21. In 26.4 the game looks in `function`, so it never finds the file. `/function kidcode:party` will not even show up when you press Tab.
+How to notice: the folder is spelled `functions` with an s. That was the name before version 1.21. In 26.4 the game looks in `function`, so it never finds the file. `/function starter:party` will not even show up when you press Tab.
 
 The correct path for 26.4:
 
 ```text
-kidcode_pack/data/kidcode/function/party.mcfunction
+starter_pack/data/starter/function/party.mcfunction
 ```
 
 ### Test it
 1. Save `hello.mcfunction`.
 2. Type `/reload`.
-3. Type `/function kidcode:hello` (press Tab while typing and the game should offer the name).
+3. Type `/function starter:hello` (press Tab while typing and the game should offer the name).
 4. Expected: a chat message, 3 cookies, the Speed effect for 10 seconds, and a line saying 3 commands ran.
 
 ### Common mistake
@@ -404,11 +404,11 @@ A pack that says "loaded!" once, and then feeds you XP nonstop.
 
 ### Before you start
 - Prerequisites: mc-04.
-- Add four new files. Look closely: the two tag files go under `data/minecraft`, not `data/kidcode`.
+- Add four new files. Look closely: the two tag files go under `data/minecraft`, not `data/starter`.
 
 ```text
 datapacks/
-  kidcode_pack/
+  starter_pack/
     pack.mcmeta                         (no change)
     data/
       minecraft/
@@ -416,7 +416,7 @@ datapacks/
           function/
             load.json                   (new)
             tick.json                   (new)
-      kidcode/
+      starter/
         function/
           hello.mcfunction              (no change)
           load.mcfunction               (new)
@@ -425,34 +425,34 @@ datapacks/
 
 ### The code
 
-**File: `datapacks/kidcode_pack/data/minecraft/tags/function/load.json`**
+**File: `datapacks/starter_pack/data/minecraft/tags/function/load.json`**
 
 ```json
 {
   "values": [
-    "kidcode:load"
+    "starter:load"
   ]
 }
 ```
 
-**File: `datapacks/kidcode_pack/data/minecraft/tags/function/tick.json`**
+**File: `datapacks/starter_pack/data/minecraft/tags/function/tick.json`**
 
 ```json
 {
   "values": [
-    "kidcode:tick"
+    "starter:tick"
   ]
 }
 ```
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/load.mcfunction`**
+**File: `datapacks/starter_pack/data/starter/function/load.mcfunction`**
 
 ```mcfunction
 # Runs one time, when datapacks load.
-tellraw @a {text:"Kidcode pack loaded!",color:"green"}
+tellraw @a {text:"Starter pack loaded!",color:"green"}
 ```
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/tick.mcfunction`**
+**File: `datapacks/starter_pack/data/starter/function/tick.mcfunction`**
 
 ```mcfunction
 # Runs 20 times every second.
@@ -468,30 +468,30 @@ xp add @a 1 points
 ### How it works
 - A **tag** is a list. `load.json` is the list of functions to run once. `tick.json` is the list to run every tick.
 - A **tick** is one heartbeat of the game. There are 20 ticks in one second.
-- The two tag files live in the `minecraft` namespace because they are the game's own special lists. Your functions still live in `kidcode`.
+- The two tag files live in the `minecraft` namespace because they are the game's own special lists. Your functions still live in `starter`.
 - `tellraw` sends a fancy chat message. The part in curly brackets sets the words and the color.
 - `xp add @a 1 points` gives 1 XP point. At 20 times a second, that is 20 points every second.
 
 ### Ask Sprocket
 AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
-> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want one function to run once when the pack loads and one function to run every tick. Please give me the full paths of the two tag files and their JSON, using the folder names for version 26.4. I will test with /reload and watch chat and my XP bar. Please explain why the tag files go where they go.
+> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is starter_pack with namespace starter. I want one function to run once when the pack loads and one function to run every tick. Please give me the full paths of the two tag files and their JSON, using the folder names for version 26.4. I will test with /reload and watch chat and my XP bar. Please explain why the tag files go where they go.
 
 ### Sprocket Slip
-Sprocket says: "Put the tick tag at `kidcode_pack/data/kidcode/tags/function/tick.json`."
+Sprocket says: "Put the tick tag at `starter_pack/data/starter/tags/function/tick.json`."
 
-How to notice: the path says `data/kidcode/tags`. That makes a new tag called `#kidcode:tick`. The game only runs the special tag `#minecraft:tick` by itself. So nothing happens, and there is no error message to help you.
+How to notice: the path says `data/starter/tags`. That makes a new tag called `#starter:tick`. The game only runs the special tag `#minecraft:tick` by itself. So nothing happens, and there is no error message to help you.
 
 The correct path for 26.4:
 
 ```text
-kidcode_pack/data/minecraft/tags/function/tick.json
+starter_pack/data/minecraft/tags/function/tick.json
 ```
 
 ### Test it
 1. Save all four files.
 2. Type `/reload`.
-3. Expected: green text "Kidcode pack loaded!" shows one time.
+3. Expected: green text "Starter pack loaded!" shows one time.
 4. Expected: your XP bar keeps filling and your level number keeps climbing.
 5. To stop the XP, put a `#` at the start of the `xp` line, save, and `/reload`.
 
@@ -527,7 +527,7 @@ A gold "Coins" counter on the side of the screen, and a `coin` function that pay
 
 ```text
 datapacks/
-  kidcode_pack/
+  starter_pack/
     pack.mcmeta                         (no change)
     data/
       minecraft/
@@ -535,7 +535,7 @@ datapacks/
           function/
             load.json                   (no change)
             tick.json                   (no change)
-      kidcode/
+      starter/
         function/
           hello.mcfunction              (no change)
           load.mcfunction               (changed)
@@ -545,16 +545,16 @@ datapacks/
 
 ### The code
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/load.mcfunction`** (whole file, replace the old one)
+**File: `datapacks/starter_pack/data/starter/function/load.mcfunction`** (whole file, replace the old one)
 
 ```mcfunction
 # Runs one time, when datapacks load.
 scoreboard objectives add coins dummy {text:"Coins",color:"gold"}
 scoreboard objectives setdisplay sidebar coins
-tellraw @a {text:"Kidcode pack loaded!",color:"green"}
+tellraw @a {text:"Starter pack loaded!",color:"green"}
 ```
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/coin.mcfunction`**
+**File: `datapacks/starter_pack/data/starter/function/coin.mcfunction`**
 
 ```mcfunction
 # Pay one coin to whoever runs this.
@@ -570,7 +570,7 @@ tellraw @s {text:"Ka-ching! +1 coin",color:"gold"}
 /scoreboard players add @s coins 5
 /scoreboard players remove @s coins 3
 /scoreboard players get @s coins
-/function kidcode:coin
+/function starter:coin
 ```
 
 ### How it works
@@ -583,7 +583,7 @@ tellraw @s {text:"Ka-ching! +1 coin",color:"gold"}
 ### Ask Sprocket
 AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
-> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has a scoreboard objective called coins (type dummy), created in my load function. I want a command that says "You are rich!" only when my coins score is 10 or more. I will test it by setting my score to 9 and then to 10. Please use current Java syntax and explain each part.
+> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack starter_pack has a scoreboard objective called coins (type dummy), created in my load function. I want a command that says "You are rich!" only when my coins score is 10 or more. I will test it by setting my score to 9 and then to 10. Please use current Java syntax and explain each part.
 
 ### Sprocket Slip
 Sprocket writes:
@@ -607,7 +607,7 @@ The correct version for 26.4:
 2. Type the `set` line. Expected: a gold "Coins" box on the right side of the screen with your name and 10.
 3. Type the `add` line. Expected: 15. Type the `remove` line. Expected: 12.
 4. Type the `get` line. Expected: chat tells you that you have 12.
-5. Type `/function kidcode:coin`. Expected: "Ka-ching!" and the number goes to 13.
+5. Type `/function starter:coin`. Expected: "Ka-ching!" and the number goes to 13.
 
 ### Common mistake
 Using a score before the objective exists. You get "Unknown scoreboard objective". Fix: make sure the `scoreboard objectives add` line is in `load.mcfunction`, then `/reload`.
@@ -641,7 +641,7 @@ A gold launch pad: any gold block in the world becomes a super jump pad.
 
 ```text
 datapacks/
-  kidcode_pack/
+  starter_pack/
     pack.mcmeta                         (no change)
     data/
       minecraft/
@@ -649,7 +649,7 @@ datapacks/
           function/
             load.json                   (no change)
             tick.json                   (no change)
-      kidcode/
+      starter/
         function/
           hello.mcfunction              (no change)
           load.mcfunction               (no change)
@@ -659,7 +659,7 @@ datapacks/
 
 ### The code
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/tick.mcfunction`** (whole file, replace the old one)
+**File: `datapacks/starter_pack/data/starter/function/tick.mcfunction`** (whole file, replace the old one)
 
 ```mcfunction
 # Runs 20 times every second.
@@ -688,7 +688,7 @@ execute as @a at @s if block ~ ~-1 ~ minecraft:gold_block run effect give @s min
 ### Ask Sprocket
 AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
-> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has a tick function at data/kidcode/function/tick.mcfunction. I want one line for that file: any player standing on a minecraft:emerald_block gets the speed effect for 2 seconds. Please use the modern Java /execute syntax with as, at, if block, and run. I will test by placing an emerald block and walking onto it. Please explain each part of the line.
+> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack starter_pack has a tick function at data/starter/function/tick.mcfunction. I want one line for that file: any player standing on a minecraft:emerald_block gets the speed effect for 2 seconds. Please use the modern Java /execute syntax with as, at, if block, and run. I will test by placing an emerald block and walking onto it. Please explain each part of the line.
 
 ### Sprocket Slip
 Sprocket writes:
@@ -744,11 +744,11 @@ A "dirt to diamond" crafting recipe.
 
 ```text
 datapacks/
-  kidcode_pack/
+  starter_pack/
     pack.mcmeta                         (no change)
     data/
       minecraft/                        (no change)
-      kidcode/
+      starter/
         function/                       (no change)
         recipe/
           dirt_to_diamond.json          (new)
@@ -756,7 +756,7 @@ datapacks/
 
 ### The code
 
-**File: `datapacks/kidcode_pack/data/kidcode/recipe/dirt_to_diamond.json`**
+**File: `datapacks/starter_pack/data/starter/recipe/dirt_to_diamond.json`**
 
 ```json
 {
@@ -793,7 +793,7 @@ datapacks/
 ### Ask Sprocket
 AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
-> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a shaped crafting recipe: a plus shape made of 5 cobblestone gives 1 iron ingot. Please give me the full file path and the JSON, using the recipe format for version 26.4 (plain item ID strings in the key, and "id" in the result). I will test with /reload and a crafting table. Please explain pattern, key, and result.
+> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is starter_pack with namespace starter. I want a shaped crafting recipe: a plus shape made of 5 cobblestone gives 1 iron ingot. Please give me the full file path and the JSON, using the recipe format for version 26.4 (plain item ID strings in the key, and "id" in the result). I will test with /reload and a crafting table. Please explain pattern, key, and result.
 
 ### Sprocket Slip
 Sprocket writes this, and says to save it in a folder called `recipes`:
@@ -878,11 +878,11 @@ A `treasure` loot table: mostly cookies, sometimes gold, rarely a diamond.
 
 ```text
 datapacks/
-  kidcode_pack/
+  starter_pack/
     pack.mcmeta                         (no change)
     data/
       minecraft/                        (no change)
-      kidcode/
+      starter/
         function/                       (no change)
         recipe/                         (no change)
         loot_table/
@@ -891,7 +891,7 @@ datapacks/
 
 ### The code
 
-**File: `datapacks/kidcode_pack/data/kidcode/loot_table/treasure.json`**
+**File: `datapacks/starter_pack/data/starter/loot_table/treasure.json`**
 
 ```json
 {
@@ -944,7 +944,7 @@ datapacks/
 
 ```mcfunction
 /reload
-/loot give @s loot kidcode:treasure
+/loot give @s loot starter:treasure
 ```
 
 ### How it works
@@ -957,7 +957,7 @@ datapacks/
 ### Ask Sprocket
 AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
-> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a loot table called pet_snacks that gives 1 roll: usually 1 to 4 carrots, sometimes 1 golden carrot. Loot table JSON changed in version 26.3, so please use the 26.3 and later names ("modifier" on entries, "type" inside each modifier, and a "type" on the count). Give me the full file path too. I will test with /reload and /loot give @s loot kidcode:pet_snacks about 10 times. Please explain weight and rolls.
+> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is starter_pack with namespace starter. I want a loot table called pet_snacks that gives 1 roll: usually 1 to 4 carrots, sometimes 1 golden carrot. Loot table JSON changed in version 26.3, so please use the 26.3 and later names ("modifier" on entries, "type" inside each modifier, and a "type" on the count). Give me the full file path too. I will test with /reload and /loot give @s loot starter:pet_snacks about 10 times. Please explain weight and rolls.
 
 ### Sprocket Slip
 Sprocket writes this entry for the carrots:
@@ -1004,7 +1004,7 @@ The correct entry for 26.4:
 ### Test it
 1. Save the file and type `/reload`.
 2. Empty your inventory so it is easy to see new items.
-3. Type `/loot give @s loot kidcode:treasure`. Press Up arrow and Enter to run it 10 times.
+3. Type `/loot give @s loot starter:treasure`. Press Up arrow and Enter to run it 10 times.
 4. Expected: each run gives 2 picks. Lots of cookies (2 to 5 at a time), some gold ingots (1 to 3), and a diamond only once in a while.
 5. If you get nothing at all, the JSON has a mistake. Check commas and brackets.
 
@@ -1040,11 +1040,11 @@ Cookie Power: every time you eat a cookie, you get a speed boost.
 
 ```text
 datapacks/
-  kidcode_pack/
+  starter_pack/
     pack.mcmeta                         (no change)
     data/
       minecraft/                        (no change)
-      kidcode/
+      starter/
         recipe/                         (no change)
         loot_table/                     (no change)
         advancement/
@@ -1056,7 +1056,7 @@ datapacks/
 
 ### The code
 
-**File: `datapacks/kidcode_pack/data/kidcode/advancement/eat_cookie.json`**
+**File: `datapacks/starter_pack/data/starter/advancement/eat_cookie.json`**
 
 ```json
 {
@@ -1071,17 +1071,17 @@ datapacks/
     }
   },
   "rewards": {
-    "function": "kidcode:cookie_power"
+    "function": "starter:cookie_power"
   }
 }
 ```
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/cookie_power.mcfunction`**
+**File: `datapacks/starter_pack/data/starter/function/cookie_power.mcfunction`**
 
 ```mcfunction
 # Runs when a player eats a cookie. @s is that player.
 # Take the advancement away again, so it can fire next time too.
-advancement revoke @s only kidcode:eat_cookie
+advancement revoke @s only starter:eat_cookie
 effect give @s minecraft:speed 10 2
 tellraw @s {text:"Cookie power!",color:"gold"}
 ```
@@ -1104,7 +1104,7 @@ tellraw @s {text:"Cookie power!",color:"gold"}
 ### Ask Sprocket
 AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
-> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is kidcode_pack with namespace kidcode. I want a hidden advancement (no display) that runs a function every time a player eats a golden carrot. The function should give night vision for 30 seconds. It must work every time, not just the first time. Please give full file paths for version 26.4. I will test by eating 3 golden carrots in a row. Please explain how it repeats.
+> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack is starter_pack with namespace starter. I want a hidden advancement (no display) that runs a function every time a player eats a golden carrot. The function should give night vision for 30 seconds. It must work every time, not just the first time. Please give full file paths for version 26.4. I will test by eating 3 golden carrots in a row. Please explain how it repeats.
 
 ### Sprocket Slip
 Sprocket writes this reward function:
@@ -1116,10 +1116,10 @@ tellraw @s {text:"Carrot eyes!",color:"yellow"}
 
 How to notice: test it the way the prompt said, 3 carrots in a row. The first carrot works. The second and third do nothing. Sprocket forgot that an advancement only happens once per player.
 
-The correct version (the advancement is called `kidcode:eat_golden_carrot` here):
+The correct version (the advancement is called `starter:eat_golden_carrot` here):
 
 ```mcfunction
-advancement revoke @s only kidcode:eat_golden_carrot
+advancement revoke @s only starter:eat_golden_carrot
 effect give @s minecraft:night_vision 30 0
 tellraw @s {text:"Carrot eyes!",color:"yellow"}
 ```
@@ -1132,7 +1132,7 @@ tellraw @s {text:"Carrot eyes!",color:"yellow"}
 5. If you cannot eat, type `/gamemode survival`, sprint and jump until your food bar drops a little, then eat.
 
 ### Common mistake
-The name in `advancement revoke` does not match the file. The file `advancement/eat_cookie.json` in namespace `kidcode` is called `kidcode:eat_cookie`. Spell it exactly the same, with no `.json`.
+The name in `advancement revoke` does not match the file. The file `advancement/eat_cookie.json` in namespace `starter` is called `starter:eat_cookie`. Spell it exactly the same, with no `.json`.
 
 ### Safety and kindness note
 Secret triggers should be nice surprises. Tell friends what your pack does before they play in your world.
@@ -1163,7 +1163,7 @@ A Zap Wand: right-click to float up, then wait 5 seconds before it works again.
 
 ```text
 datapacks/
-  kidcode_pack/
+  starter_pack/
     pack.mcmeta                         (no change)
     data/
       minecraft/
@@ -1171,7 +1171,7 @@ datapacks/
           function/
             load.json                   (no change)
             tick.json                   (no change)
-      kidcode/
+      starter/
         recipe/                         (no change)
         loot_table/                     (no change)
         advancement/                    (no change)
@@ -1187,7 +1187,7 @@ datapacks/
 
 ### The code
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/load.mcfunction`** (whole file, replace the old one)
+**File: `datapacks/starter_pack/data/starter/function/load.mcfunction`** (whole file, replace the old one)
 
 ```mcfunction
 # Runs one time, when datapacks load.
@@ -1195,10 +1195,10 @@ scoreboard objectives add coins dummy {text:"Coins",color:"gold"}
 scoreboard objectives setdisplay sidebar coins
 scoreboard objectives add wand_use minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add cooldown dummy
-tellraw @a {text:"Kidcode pack loaded!",color:"green"}
+tellraw @a {text:"Starter pack loaded!",color:"green"}
 ```
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/tick.mcfunction`** (whole file, replace the old one)
+**File: `datapacks/starter_pack/data/starter/function/tick.mcfunction`** (whole file, replace the old one)
 
 ```mcfunction
 # Runs 20 times every second.
@@ -1207,19 +1207,19 @@ execute as @a at @s if block ~ ~-1 ~ minecraft:gold_block run effect give @s min
 # Cooldown: count down by 1 each tick, but only while it is above 0.
 scoreboard players remove @a[scores={cooldown=1..}] cooldown 1
 # Wand: anyone who just used the wand runs the wand function.
-execute as @a[scores={wand_use=1..}] run function kidcode:wand
+execute as @a[scores={wand_use=1..}] run function starter:wand
 ```
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/wand.mcfunction`**
+**File: `datapacks/starter_pack/data/starter/function/wand.mcfunction`**
 
 ```mcfunction
 # @s just right-clicked with the wand.
 scoreboard players set @s wand_use 0
 execute if score @s cooldown matches 1.. run tellraw @s {text:"Wand is recharging...",color:"gray"}
-execute unless score @s cooldown matches 1.. run function kidcode:wand_zap
+execute unless score @s cooldown matches 1.. run function starter:wand_zap
 ```
 
-**File: `datapacks/kidcode_pack/data/kidcode/function/wand_zap.mcfunction`**
+**File: `datapacks/starter_pack/data/starter/function/wand_zap.mcfunction`**
 
 ```mcfunction
 # The wand works! Float up, then start a 5 second cooldown.
@@ -1238,7 +1238,7 @@ scoreboard players set @s cooldown 100
 
 ### How it works
 - `wand_use` is a special objective. The game adds 1 to it by itself each time you right-click with a carrot on a stick.
-- Tick sees `wand_use` is 1 or more and runs `kidcode:wand` as that player.
+- Tick sees `wand_use` is 1 or more and runs `starter:wand` as that player.
 - `wand` first sets `wand_use` back to 0, so one click counts only once.
 - If `cooldown` is 1 or more, you get the "recharging" message. Otherwise `wand_zap` runs.
 - `wand_zap` sets `cooldown` to 100. Tick takes away 1 each tick. 100 ticks is 5 seconds.
@@ -1247,7 +1247,7 @@ scoreboard players set @s cooldown 100
 ### Ask Sprocket
 AI tools have age limits. If you are under the limit, use one with a parent or guardian, on their account. Then type this:
 
-> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack kidcode_pack has load and tick functions in the kidcode namespace. I want to detect a right-click with a carrot on a stick using a scoreboard objective, and add an 8 second cooldown using a second scoreboard objective that counts down each tick. Please use the current Java criterion name for "used carrot on a stick" and tell me how many ticks 8 seconds is. I will test by clicking twice fast, then waiting 8 seconds. Please explain each line.
+> I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack starter_pack has load and tick functions in the starter namespace. I want to detect a right-click with a carrot on a stick using a scoreboard objective, and add an 8 second cooldown using a second scoreboard objective that counts down each tick. Please use the current Java criterion name for "used carrot on a stick" and tell me how many ticks 8 seconds is. I will test by clicking twice fast, then waiting 8 seconds. Please explain each line.
 
 ### Sprocket Slip
 Sprocket writes:
@@ -1300,11 +1300,11 @@ Coin Rush: a one-minute minigame datapack with a countdown, coins that appear ar
 ### Before you start
 - Prerequisites: mc-03 to mc-07 and mc-11.
 - Use a flat, open place (Superflat is perfect). Coins can get stuck inside hills.
-- This is a NEW datapack next to `kidcode_pack`. Both packs can be on at the same time. The game joins the load and tick lists from both packs.
+- This is a NEW datapack next to `starter_pack`. Both packs can be on at the same time. The game joins the load and tick lists from both packs.
 
 ```text
 datapacks/
-  kidcode_pack/                         (from earlier lessons, no change)
+  starter_pack/                         (from earlier lessons, no change)
   coin_rush/
     pack.mcmeta                         (new)
     data/

@@ -328,8 +328,7 @@ numbers. First prompt:
 > commas (1,250). Keep it event-driven: no loop running when nothing is changing. If the
 > value changes again while it is counting, continue from the number currently shown.
 
-Next episode: a round-based mini-game with a lobby, a countdown and a winner, which
-will put a timer on this same HUD.
+Next episode: a round-based mini-game with a lobby, a round timer and a winner.
 
 ## Description, chapters, tags
 

@@ -1,5 +1,24 @@
 # LessonCatalogue
 
+## Start here: `lesson-plans/`
+
+Shooting plans for an educational channel about **using AI for everyday things and for
+making games**, filmed by the owner with his own narration and screen recordings.
+47 episodes in six series: working with AI, everyday AI, browser games, Roblox,
+Minecraft datapacks, and new tools to level up. Each episode folder has a `plan.md`
+(what to build, the exact prompts, what to show and say, how to prove it works on
+camera) and an `example/` with a working reference solution.
+
+See [`lesson-plans/README.md`](lesson-plans/README.md) for the syllabus and how to use
+a plan. Check the plans with `python tools/check_plans.py`.
+
+## Older material: the kids' class catalogue and the auto-video pipeline
+
+Everything below describes the original 58-lesson catalogue and the pipeline that turns
+its lessons into narrated slide videos. It is kept as source material (the Roblox and
+Minecraft plans are built from it) and as tooling: the uploader, captions and checks can
+be reused for filmed episodes.
+
 A 58-lesson curriculum that teaches beginners of any age (from about 8 up through
 teens and young adults; younger learners with a parent or guardian) to
 code in Roblox and Minecraft and to use AI assistants well, plus a pipeline that

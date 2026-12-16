@@ -262,8 +262,9 @@ Inside the function, after the short-password block and before `return`:
 - It reuses `Math.min` and `warning`, which you now understand because you had them
   explained. That is why this change is small.
 - Where it goes matters: after `score` exists, before `return`. Put it above
-  `let score` and the page stops working with an error in the console. If that
-  happens on camera, keep it; reading that error is next episode's subject.
+  `let score` and typing a password containing one of the pieces stops with
+  `ReferenceError: Cannot access 'score' before initialization` in the console. If
+  that happens on camera, keep it; reading error messages is next episode's subject.
 
 ## The catch
 
@@ -343,8 +344,8 @@ review your change rather than write it:
 > not count. Do not rewrite it. Tell me whether my change does what I intended, and
 > give me three console lines with the results you predict so I can check.
 
-Next episode: you put a line in the wrong place and the page went blank with a red
-error. The debug loop: how to get from an error message to a fix without guessing.
+Next episode: a Python word counter that crashes with a red error. The debug loop: how
+to get from an error message to a fix you have checked, without guessing.
 
 ## Description, chapters, tags
 
@@ -387,10 +388,10 @@ error. The debug loop: how to get from an error message to a fix without guessin
   - The console lines were not typed into a real developer-tools window by a person,
     and the shortcut for opening the console was not checked in any particular
     browser. Confirm both in the browser you film in.
-  - Putting the new rule above `let score` was not run; the plan's statement that it
-    stops the page with a console error follows from how `let` works (a variable
-    cannot be used before its `let` line) and should be confirmed before you rely on
-    it on camera.
+  - Putting the new rule above `let score` was run only as a cut-down copy of the
+    function in Node 22, where it raised
+    `ReferenceError: Cannot access 'score' before initialization`. It was not tried
+    in the page itself.
   - The viewer challenge was not built.
 - **Depends on the AI's answer:** the exact regular expressions in P1's answer (so
   whether a space counts as a symbol in your version; test it, do not assume), whether

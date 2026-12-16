@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the round-loop scripts against a small fake Roblox, on the Luau command-line tool.
+"""Run the message-board scripts against a small fake Roblox, on the Luau command-line tool.
 
     python tests/run_tests.py            (from the example/ folder)
 
@@ -7,8 +7,9 @@ Needs the `luau` program from the official Luau releases (the Roblox language, a
 standalone tool). It is looked for in the LUAU environment variable, then in this
 repository's tools/bin/, then on PATH.
 
-This checks the LOGIC of the loop (states, leavers, joiners, reset). It cannot check
-anything visual or physical: teleports, tiles and falling still need a Studio test.
+This checks the LOGIC of the server checks (type, length, cooldown, what happens when
+the filter fails). The fake filter only swaps the word "rudeword" for hashes. What
+Roblox's real filter does can only be seen in Studio and in a published game.
 """
 import os
 import re
@@ -48,10 +49,31 @@ def build(scenario: Path) -> str:
     return "\n".join(parts)
 
 
+def code_only(path: Path) -> str:
+    """The file without its comments."""
+    return "\n".join(line.split("--")[0] for line in path.read_text().splitlines())
+
+
+def reading_checks() -> int:
+    """The plan's 'notice it by reading' step: search each script for the filter call."""
+    print("== reading checks (search the code, comments ignored)")
+    checks = [
+        ("reference server calls FilterStringAsync", "FilterStringAsync" in code_only(EXAMPLE / "BoardServer.server.luau")),
+        ("reference server calls GetNonChatStringForBroadcastAsync", "GetNonChatStringForBroadcastAsync" in code_only(EXAMPLE / "BoardServer.server.luau")),
+        ("reference server wraps it in pcall", "pcall(" in code_only(EXAMPLE / "BoardServer.server.luau")),
+        ("reference client does not filter", "Filter" not in code_only(EXAMPLE / "BoardClient.client.luau")),
+        ("staged server: searching for TextService finds no code", "TextService" not in code_only(EXAMPLE / "catch" / "BoardServer_staged_unfiltered.server.luau")),
+        ("staged server: no pcall, no type check", "pcall" not in code_only(EXAMPLE / "catch" / "BoardServer_staged_unfiltered.server.luau")),
+    ]
+    for label, ok in checks:
+        print(("  ok    " if ok else "  FAIL  ") + label)
+    return sum(1 for _, ok in checks if not ok)
+
+
 def main():
     luau = find_luau()
     wanted = sys.argv[1:]
-    failures = 0
+    failures = reading_checks()
     scenarios = sorted((TESTS / "scenarios").glob("*.luau"))
     for scenario in scenarios:
         if wanted and not any(w in scenario.name for w in wanted):

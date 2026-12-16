@@ -71,7 +71,7 @@ boardEvent.OnServerEvent:Connect(function(player, text)
 	local filtered = filterForEveryone(tidied, player) -- this line can take a moment
 	if not filtered then
 		-- Fail closed: the board keeps what it had. Never fall back to the raw text.
-		boardEvent:FireClient(player, "Could not check that message. Nothing was posted. Try again.")
+		boardEvent:FireClient(player, "Could not check that message. Nothing was posted. Try again in a few seconds.")
 		return
 	end
 	if player.Parent ~= Players then

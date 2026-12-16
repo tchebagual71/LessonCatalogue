@@ -315,3 +315,71 @@ test('staged "quick fix" IS caught: stops at walls, then never reaches the playe
   console.log('    staged, stops at walls: ' + JSON.stringify(r));
   await page.close();
 });
+
+test('the level can be won: a scripted player gets all 7 lanterns and the exit', async () => {
+  const { page } = await open(GAME);
+  // The robot only presses direction keys (through state.input). It plans a
+  // route to the nearest lantern that keeps away from enemies: 1 tile from a
+  // patrolling one, 4 tiles from a chasing one. It is not clever; it shows that
+  // the level is fair, not how a person would play.
+  const r = await page.evaluate(() => {
+    const g = window.__game, s = g.state, T = g.TILE, S = g.PLAYER_SIZE;
+    g.reset();
+    const N = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const walk = (c, r) => { const t = (s.level[r] || [])[c]; return t !== undefined && t !== 1 && (t !== 3 || s.exitOpen); };
+    let frames = 0, chases = 0, wasChased = false;
+    while (frames < 60 * 300 && !s.won && !s.caught) {
+      const pc = Math.floor((s.player.x + S / 2) / T), pr = Math.floor((s.player.y + S / 2) / T);
+      const here = pc + ',' + pr;
+      const danger = new Set();
+      for (const e of s.enemies) {
+        const d = g.distanceMap(Math.floor(e.x / T), Math.floor(e.y / T));
+        const limit = e.state === 'chase' ? 4 : 1;
+        for (let r = 0; r < d.length; r++) for (let c = 0; c < d[0].length; c++) {
+          if (d[r][c] >= 0 && d[r][c] <= limit) danger.add(c + ',' + r);
+        }
+      }
+      const want = s.exitOpen ? 3 : 2;
+      const from = new Map([[here, null]]);
+      const queue = [[pc, pr]];
+      let goal = null;
+      while (queue.length) {
+        const [c, r] = queue.shift();
+        if (s.level[r][c] === want) { goal = c + ',' + r; break; }
+        for (const [dc, dr] of N) {
+          const nc = c + dc, nr = r + dr, k = nc + ',' + nr;
+          if (!walk(nc, nr) || from.has(k) || danger.has(k)) continue;
+          from.set(k, c + ',' + r);
+          queue.push([nc, nr]);
+        }
+      }
+      let next = null;
+      if (goal) {
+        let k = goal;
+        while (from.get(k) && from.get(k) !== here) k = from.get(k);
+        if (k !== here) next = k.split(',').map(Number);
+      } else if (danger.has(here)) {            // no safe route: step away from the enemies
+        let best = -1;
+        for (const [dc, dr] of N) {
+          const nc = pc + dc, nr = pr + dr;
+          if (!walk(nc, nr)) continue;
+          const score = Math.min(...s.enemies.map(e => Math.abs(e.x / T - nc - 0.5) + Math.abs(e.y / T - nr - 0.5))) +
+                        (danger.has(nc + ',' + nr) ? 0 : 100);
+          if (score > best) { best = score; next = [nc, nr]; }
+        }
+      }
+      const [tc, tr] = next || [pc, pr];
+      const dx = tc * T + (T - S) / 2 - s.player.x, dy = tr * T + (T - S) / 2 - s.player.y;
+      s.input.right = dx >= 2; s.input.left = dx <= -2; s.input.down = dy >= 2; s.input.up = dy <= -2;
+      g.step(1 / 60); frames++;
+      const chased = s.enemies.some(e => e.state === 'chase');
+      if (chased && !wasChased) chases++;
+      wasChased = chased;
+    }
+    return { won: s.won, caught: s.caught, lanterns: s.lanterns, seconds: frames / 60, chases };
+  });
+  assert.strictEqual(r.won, true, JSON.stringify(r));
+  assert.strictEqual(r.lanterns, 7);
+  console.log('    won in ' + r.seconds.toFixed(1) + ' game seconds, chased ' + r.chases + ' times');
+  await page.close();
+});

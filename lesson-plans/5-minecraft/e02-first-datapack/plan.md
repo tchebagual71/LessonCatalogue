@@ -323,8 +323,8 @@ change you ask the game what it actually found.
 
 ## Viewer challenge and next episode
 
-Challenge: a function called `kit` that gives a full set of starting gear, in a
-subfolder so its name is `starter:kits/basic`. First prompt to give the AI:
+Challenge: a function that gives a set of starting gear, in a subfolder so its name
+is `starter:kits/basic`. First prompt to give the AI:
 
 > I am using Minecraft Java Edition 26.4 (not Bedrock). My datapack starter_pack has
 > the namespace starter and functions in starter_pack/data/starter/function. I want a

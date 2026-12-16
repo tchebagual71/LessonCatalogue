@@ -77,4 +77,16 @@ do
 		and brick.Color == Color3.fromRGB(255, 0, 0))
 end
 
+Mock.section("Test step 6: one wrong capital in the brick's name")
+do
+	local brick, serverScripts = world()
+	Mock.runScript(function(script)
+		local wrong = workspace.Magicbrick -- small b
+		wrong.Anchored = false
+	end, "BrickScript", serverScripts)
+	Mock.check("error straight away, before any wait",
+		Mock.sawError('Magicbrick is not a valid member of Workspace "Workspace"'))
+	Mock.check("the brick is untouched", brick.Anchored == true)
+end
+
 Mock.finish()

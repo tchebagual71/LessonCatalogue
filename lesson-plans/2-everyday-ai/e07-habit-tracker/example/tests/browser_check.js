@@ -32,7 +32,7 @@ function check(name, actual, expected) {
 
   // Give the browser a moment to write localStorage to disk before leaving the page.
   // Without this the next page load can, now and then, start before the write lands.
-  const go = async (url) => { await page.waitForTimeout(300); await page.goto(url); };
+  const go = async (url) => { await page.waitForTimeout(500); await page.goto(url); };
   const streak = () => page.locator(".habit .current b").first().textContent();
   const best = () => page.locator(".habit .best b").first().textContent();
   const pressed = () => page.locator(".habit .tick").first().getAttribute("aria-pressed");
@@ -108,7 +108,7 @@ function check(name, actual, expected) {
   check("one click on Remove does not remove", await page.locator(".habit").count(), 3);
   await page.click(".habit .remove");
   check("second click removes", await page.locator(".habit").count(), 2);
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(500);
   await page.reload();
   check("still 2 habits after reload", await page.locator(".habit").count(), 2);
 

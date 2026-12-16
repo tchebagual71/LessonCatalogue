@@ -49,7 +49,7 @@ You have taught this, so most of it is familiar. The parts worth refreshing beca
 
 On screen: the test is already running. A grey brick floats in front of your character. It turns glowing red, swells into a cube, goes half see-through, then drops and thuds on the floor. Cut to the Output window with the four lines the script printed.
 
-Say: nobody touched that brick. Eleven lines of code did. In this video you write them, and you see the first thing an AI gets wrong when it writes Roblox code for you.
+Say: nobody touched that brick. About twenty lines of code did. In this video you write them, and you see the first thing an AI gets wrong when it writes Roblox code for you.
 
 ## Segments
 
@@ -206,7 +206,7 @@ Next episode: the brick did its show whether or not anyone was watching. Next ti
 
 - **Run here:**
   - Syntax: `tools/bin/luau-compile --null <file>` on all four `.luau` files in `example/`. All compiled with no errors.
-  - Logic: `python example/tests/run_tests.py` (from this episode folder), 20 checks, all passed. This joins the unchanged example scripts to `example/tests/mock_roblox.luau`, a hand-written stand-in for the Roblox API with a virtual clock, and runs them with the standalone `luau` program (in this repository at `tools/bin/luau`). It confirmed: the three `HelloScript` lines and their order; for both brick scripts, that nothing changes before 5 seconds and that each property changes at 5, 7, 9 (and 11) seconds; the four printed lines of `BrickScript.luau`; that the staged catch raises exactly one error after 5 seconds and leaves the brick unchanged; and that the same catch code runs clean when the script is inside the brick.
+  - Logic: `python example/tests/run_tests.py` (from this episode folder), 22 checks, all passed. This joins the unchanged example scripts to `example/tests/mock_roblox.luau`, a hand-written stand-in for the Roblox API with a virtual clock, and runs them with the standalone `luau` program (in this repository at `tools/bin/luau`). It confirmed: the three `HelloScript` lines and their order; for both brick scripts, that nothing changes before 5 seconds and that each property changes at 5, 7, 9 (and 11) seconds; the four printed lines of `BrickScript.luau`; that the staged catch raises exactly one error after 5 seconds and leaves the brick unchanged; that the same catch code runs clean when the script is inside the brick; and, for test step 6, only that the stand-in's own rule for a misspelled name raises an error at once (that says nothing about Studio).
   - The stand-in is the writer's model of Roblox, not Roblox. Error texts in it were written to match the format Roblox uses, from memory.
 - **Not run:** Roblox Studio. Nothing here was play-tested. **Confirm in Studio before filming:**
   1. Where the Part button, the Output window toggle, the **+** button in Explorer and Rename are in your Studio build. Adjust what you say in segments 1 and 2.

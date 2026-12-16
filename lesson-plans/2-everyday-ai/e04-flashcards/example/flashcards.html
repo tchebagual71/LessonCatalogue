@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards</title>
+<style>
+  :root { --bg:#f4f3ef; --card:#ffffff; --text:#1c1c1c; --muted:#666; --line:#d9d7d0;
+          --accent:#2456c9; --good:#1b7a3a; --bad:#b3261e; --warn-bg:#fff3d6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display:flex; align-items:center; gap:16px; padding:14px 24px;
+           border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { font-size:20px; margin:0; flex:1; }
+  main { max-width:1000px; margin:0 auto; padding:20px 24px 60px; }
+  button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line);
+           background:var(--card); color:var(--text); cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  button.tab[aria-selected="true"] { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  textarea { width:100%; font:14px/1.45 ui-monospace, Menlo, Consolas, monospace; padding:10px;
+             border:1px solid var(--line); border-radius:8px; resize:vertical; background:var(--card); color:var(--text); }
+  label { font-weight:600; display:block; margin:0 0 6px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+  .hint { color:var(--muted); font-size:14px; margin:4px 0 0; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line);
+          border-radius:8px; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { font-size:13px; color:var(--muted); }
+  tr.held { background:var(--warn-bg); }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:13px; white-space:nowrap; border:1px solid; }
+  .tag.ok { color:var(--good); } .tag.no { color:var(--bad); font-weight:600; } .tag.na { color:var(--muted); }
+  #problems { color:var(--bad); margin:10px 0; padding-left:20px; }
+  #problems:empty { display:none; }
+  .quizcard { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:32px;
+              min-height:260px; margin-top:12px; }
+  .quizcard .q { font-size:26px; font-weight:600; margin:0 0 20px; }
+  .quizcard .a { font-size:22px; margin:0 0 10px; }
+  .quizcard .s { color:var(--muted); font-size:15px; margin:0; }
+  .good { background:var(--good) !important; border-color:var(--good) !important; color:#fff !important; }
+  .bad { background:var(--bad) !important; border-color:var(--bad) !important; color:#fff !important; }
+  [hidden] { display:none !important; }
+  kbd { border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:13px; background:var(--bg); color:var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Flashcards</h1>
+  <button class="tab" id="tab-cards" aria-selected="true">Cards</button>
+  <button class="tab" id="tab-quiz" aria-selected="false">Quiz</button>
+</header>
+<main>
+
+<section id="view-cards">
+  <div class="cols">
+    <div>
+      <label for="cards-text">Cards</label>
+      <textarea id="cards-text" rows="12" spellcheck="false" placeholder="Q: a question&#10;A: its answer&#10;S: the sentence in your notes it came from (optional)&#10;&#10;Q: next question&#10;A: next answer"></textarea>
+      <p class="hint">One card is a <b>Q:</b> line and an <b>A:</b> line. <b>S:</b> is the sentence in your notes the answer came from. Leave a blank line between cards.</p>
+    </div>
+    <div>
+      <label for="notes-text">Your notes (only needed to check AI-made cards)</label>
+      <textarea id="notes-text" rows="12" spellcheck="false" placeholder="Paste the notes the cards were made from."></textarea>
+      <p class="hint">With notes pasted, a card goes into the quiz only if its <b>S:</b> sentence really is in the notes.</p>
+    </div>
+  </div>
+  <div class="row">
+    <button class="primary" id="load-btn">Load cards</button>
+    <button id="sample-btn">Use sample</button>
+    <label style="font-weight:400;margin:0">Cards file: <input type="file" id="cards-file" accept=".txt,text/plain"></label>
+    <label style="font-weight:400;margin:0">Notes file: <input type="file" id="notes-file" accept=".txt,text/plain"></label>
+  </div>
+  <ul id="problems"></ul>
+  <p id="summary" class="hint"></p>
+  <table id="review" hidden>
+    <thead><tr><th>#</th><th>Question</th><th>Answer</th><th>Source sentence</th><th>Check</th><th>Right / missed</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="row">
+    <button class="primary" id="start-btn" disabled>Start quiz</button>
+    <button id="reset-btn">Reset progress</button>
+  </div>
+</section>
+
+<section id="view-quiz" hidden>
+  <p id="progress" class="hint"></p>
+  <div class="quizcard" id="quiz-card">
+    <p class="q" id="q"></p>
+    <div id="answer-block" hidden>
+      <p class="a" id="a"></p>
+      <p class="s" id="s"></p>
+    </div>
+  </div>
+  <div class="row" id="quiz-buttons">
+    <button class="primary" id="show-btn">Show answer <kbd>Space</kbd></button>
+    <button class="good" id="right-btn" hidden>I got it <kbd>1</kbd></button>
+    <button class="bad" id="wrong-btn" hidden>I missed it <kbd>2</kbd></button>
+  </div>
+  <div id="done" hidden>
+    <div class="quizcard"><p class="q" id="done-title">Round done</p><p class="a" id="done-text"></p></div>
+    <div class="row"><button class="primary" id="again-btn">Another round</button><button id="back-btn">Back to cards</button></div>
+  </div>
+</section>
+
+</main>
+<script>
+"use strict";
+
+// ---------- Logic (no page access in this part, so it is easy to test) ----------
+
+const STORAGE_KEY = "flashcards.v1";
+const COME_BACK_AFTER = 3;   // a missed card returns after this many other cards
+
+const SAMPLE_NOTES = `HTTP normally uses port 80. HTTPS normally uses port 443.
+GET asks for something. POST sends data to the server.
+404 means the server could not find that page.
+500 means something went wrong on the server.`;
+
+const SAMPLE_CARDS = `Q: Which port does HTTPS normally use?
+A: 443
+S: HTTPS normally uses port 443.
+
+Q: Which request method sends data to the server?
+A: POST
+S: POST sends data to the server.
+
+Q: What does status code 404 mean?
+A: The server could not find that page.
+S: 404 means the server could not find that page.
+
+Q: What does status code 500 mean?
+A: Something went wrong on the server.
+S: 500 means something went wrong on the server.`;
+
+// Turn the text format into cards. Returns { cards, problems }.
+function parseCards(text) {
+  const cards = [], problems = [];
+  let current = null;
+  const finish = () => {
+    if (!current) return;
+    if (!current.a) problems.push(`Line ${current.line}: this question has no A: line, so it was skipped.`);
+    else if (cards.some(c => c.q === current.q)) problems.push(`Line ${current.line}: same question as an earlier card, so it was skipped.`);
+    else cards.push(current);
+    current = null;
+  };
+  text.split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.trim();
+    const n = i + 1;
+    if (line === "") return;
+    const m = line.match(/^([QAS])\s*:\s*(.*)$/i);
+    if (!m) {
+      problems.push(`Line ${n}: does not start with Q:, A: or S:, so it was ignored.`);
+      return;
+    }
+    const kind = m[1].toUpperCase(), value = m[2].trim();
+    if (kind === "Q") {
+      finish();
+      if (value === "") problems.push(`Line ${n}: empty question, skipped.`);
+      else current = { q: value, a: "", s: "", line: n };
+    } else if (!current) {
+      problems.push(`Line ${n}: ${kind}: with no Q: before it, so it was ignored.`);
+    } else if (kind === "A") {
+      if (current.a) problems.push(`Line ${n}: second A: for the same question, ignored.`);
+      else current.a = value;
+    } else {
+      current.s = value;
+    }
+  });
+  finish();
+  return { cards, problems };
+}
+
+// Make two pieces of text comparable: same case, plain quotes, single spaces.
+function normalise(text) {
+  return text.toLowerCase()
+    .replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+    .replace(/\s+/g, " ").trim();
+}
+
+// Is this card's source sentence really in the notes?
+// Returns "ok", "not-in-notes", "no-source" or "no-notes".
+function checkCard(card, notes) {
+  if (normalise(notes) === "") return "no-notes";
+  let quote = normalise(card.s).replace(/^["']+|["'.]+$/g, "");
+  if (quote === "") return "no-source";
+  return normalise(notes).includes(quote) ? "ok" : "not-in-notes";
+}
+
+// A card is held out of the quiz if notes were given and its source is missing from them.
+function isHeld(status) { return status === "not-in-notes" || status === "no-source"; }
+
+// Order for a new round: cards you have missed most recently come first.
+// streak = how many times in a row you got it right. Lowest streak first.
+function orderForRound(cards, stats) {
+  const streak = c => (stats[c.q] ? stats[c.q].streak : 0);
+  return cards.map((c, i) => ({ c, i }))
+    .sort((x, y) => streak(x.c) - streak(y.c) || x.i - y.i)
+    .map(x => x.c);
+}
+
+// Record an answer. Returns the new queue (the first card has been dealt with).
+function answer(queue, stats, gotIt) {
+  const [card, ...rest] = queue;
+  const s = stats[card.q] || (stats[card.q] = { right: 0, wrong: 0, streak: 0 });
+  if (gotIt) { s.right += 1; s.streak += 1; return rest; }
+  s.wrong += 1; s.streak = 0;
+  const at = Math.min(COME_BACK_AFTER, rest.length);
+  return [...rest.slice(0, at), card, ...rest.slice(at)];
+}
+
+// ---------- Saving ----------
+
+function loadSaved() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (data && typeof data === "object" && data.stats && typeof data.stats === "object") return data;
+  } catch (e) { /* damaged or missing: start fresh */ }
+  return { cardsText: "", notesText: "", stats: {} };
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved)); }
+  catch (e) { /* storage full or blocked: the app still works, it just will not remember */ }
+}
+
+// ---------- Page ----------
+
+const $ = id => document.getElementById(id);
+const state = { saved: loadSaved(), cards: [], playable: [], queue: [], roundSize: 0, misses: 0, showing: false };
+
+function showView(name) {
+  $("view-cards").hidden = name !== "cards";
+  $("view-quiz").hidden = name !== "quiz";
+  $("tab-cards").setAttribute("aria-selected", String(name === "cards"));
+  $("tab-quiz").setAttribute("aria-selected", String(name === "quiz"));
+}
+
+const CHECK_LABEL = {
+  "ok": ["ok", "found in notes"], "not-in-notes": ["no", "NOT in notes"],
+  "no-source": ["no", "no source given"], "no-notes": ["na", "no notes to check"],
+};
+
+function loadCards() {
+  const text = $("cards-text").value, notes = $("notes-text").value;
+  const { cards, problems } = parseCards(text);
+  state.cards = cards;
+  state.saved.cardsText = text;
+  state.saved.notesText = notes;
+  save();
+
+  const list = $("problems");
+  list.textContent = "";
+  problems.forEach(p => { const li = document.createElement("li"); li.textContent = p; list.append(li); });
+
+  const body = $("review").tBodies[0];
+  body.textContent = "";
+  state.playable = [];
+  let held = 0;
+  cards.forEach((card, i) => {
+    const status = checkCard(card, notes);
+    const tr = body.insertRow();
+    if (isHeld(status)) { tr.className = "held"; held += 1; } else state.playable.push(card);
+    const st = state.saved.stats[card.q];
+    const [cls, label] = CHECK_LABEL[status];
+    [String(i + 1), card.q, card.a, card.s || ""].forEach(t => { tr.insertCell().textContent = t; });
+    const tag = document.createElement("span");
+    tag.className = "tag " + cls; tag.textContent = label;
+    tr.insertCell().append(tag);
+    tr.insertCell().textContent = st ? `${st.right} / ${st.wrong}` : "new";
+  });
+  $("review").hidden = cards.length === 0;
+  $("summary").textContent = cards.length === 0 ? "" :
+    `${cards.length} cards read. ${state.playable.length} ready for the quiz` +
+    (held ? `, ${held} held back until the source is fixed or the card is removed.` : ".") +
+    " A found source only proves the sentence exists. Read each answer against it yourself.";
+  $("start-btn").disabled = state.playable.length === 0;
+  $("start-btn").textContent = state.playable.length ? `Start quiz (${state.playable.length} cards)` : "Start quiz";
+}
+
+function startRound() {
+  if (state.playable.length === 0) return;
+  state.queue = orderForRound(state.playable, state.saved.stats);
+  state.roundSize = state.queue.length;
+  state.misses = 0;
+  $("done").hidden = true;
+  $("quiz-card").hidden = false;
+  $("quiz-buttons").hidden = false;
+  showView("quiz");
+  showCard();
+}
+
+// After a mouse click the clicked button keeps keyboard focus, and Space would
+// press it again. Dropping focus keeps Space, 1 and 2 meaning the same thing every time.
+function dropFocus() { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); }
+
+function showCard() {
+  dropFocus();
+  if (state.queue.length === 0) return finishRound();
+  const card = state.queue[0];
+  state.showing = false;
+  $("q").textContent = card.q;
+  $("a").textContent = card.a;
+  $("s").textContent = card.s ? "Source: " + card.s : "";
+  $("answer-block").hidden = true;
+  $("show-btn").hidden = false;
+  $("right-btn").hidden = true;
+  $("wrong-btn").hidden = true;
+  const doneCount = state.roundSize - new Set(state.queue.map(c => c.q)).size;
+  $("progress").textContent = `${doneCount} of ${state.roundSize} done this round. Missed so far: ${state.misses}. Cards left in the pile: ${state.queue.length}.`;
+}
+
+function reveal() {
+  if (state.queue.length === 0 || state.showing) return;
+  state.showing = true;
+  dropFocus();
+  $("answer-block").hidden = false;
+  $("show-btn").hidden = true;
+  $("right-btn").hidden = false;
+  $("wrong-btn").hidden = false;
+}
+
+function mark(gotIt) {
+  if (!state.showing) return;
+  if (!gotIt) state.misses += 1;
+  state.queue = answer(state.queue, state.saved.stats, gotIt);
+  save();
+  showCard();
+}
+
+function finishRound() {
+  $("quiz-card").hidden = true;
+  $("quiz-buttons").hidden = true;
+  $("done").hidden = false;
+  $("progress").textContent = "";
+  $("done-text").textContent = state.misses === 0
+    ? `All ${state.roundSize} cards right first time.`
+    : `${state.roundSize} cards. You missed ${state.misses} time${state.misses === 1 ? "" : "s"}; those cards came back until you got them. They will be first next round.`;
+}
+
+function readFileInto(inputId, textId) {
+  $(inputId).addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { $(textId).value = String(reader.result); loadCards(); };
+    reader.readAsText(file);
+  });
+}
+
+$("tab-cards").addEventListener("click", () => { loadCards(); showView("cards"); });
+$("tab-quiz").addEventListener("click", () => {
+  if (state.queue.length > 0) return showView("quiz");   // a round is in progress: go back to it
+  loadCards(); startRound();
+});
+$("load-btn").addEventListener("click", loadCards);
+$("sample-btn").addEventListener("click", () => {
+  $("cards-text").value = SAMPLE_CARDS; $("notes-text").value = SAMPLE_NOTES; loadCards();
+});
+$("start-btn").addEventListener("click", startRound);
+$("again-btn").addEventListener("click", startRound);
+$("back-btn").addEventListener("click", () => { loadCards(); showView("cards"); });
+$("show-btn").addEventListener("click", reveal);
+$("right-btn").addEventListener("click", () => mark(true));
+$("wrong-btn").addEventListener("click", () => mark(false));
+$("reset-btn").addEventListener("click", () => {
+  if (!confirm("Forget every right and missed count? Your cards stay.")) return;
+  state.saved.stats = {}; save(); loadCards();
+});
+readFileInto("cards-file", "cards-text");
+readFileInto("notes-file", "notes-text");
+
+document.addEventListener("keydown", e => {
+  if ($("view-quiz").hidden || !$("done").hidden) return;
+  if (e.code === "Space") { e.preventDefault(); reveal(); }
+  else if (e.key === "1") mark(true);
+  else if (e.key === "2") mark(false);
+});
+
+// Restore what was there last time.
+$("cards-text").value = state.saved.cardsText || "";
+$("notes-text").value = state.saved.notesText || "";
+if (state.saved.cardsText) loadCards();
+
+// For the tests in tests/: the logic functions, nothing else.
+window.FC = { parseCards, normalise, checkCard, isHeld, orderForRound, answer, STORAGE_KEY, COME_BACK_AFTER };
+</script>
+</body>
+</html>

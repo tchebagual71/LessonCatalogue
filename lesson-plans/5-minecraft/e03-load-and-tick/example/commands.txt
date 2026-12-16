@@ -1,0 +1,19 @@
+# S5E03 chat commands. Minecraft Java Edition 26.4 (not Bedrock).
+# Type one line at a time in chat (press T). Lines that start with # are notes: do not type them.
+
+# After saving the four new files (segment 4):
+/reload
+
+# Prove the functions exist even when the tags are wrong (segment 5). These run them by hand:
+/function starter:load
+/function starter:tick
+
+# The emergency stop: switch the whole pack off. Nothing is deleted.
+/datapack disable "file/starter_pack"
+# And on again:
+/datapack enable "file/starter_pack"
+/datapack list
+
+# Reset your XP after the demo:
+/xp set @s 0 levels
+/xp set @s 0 points

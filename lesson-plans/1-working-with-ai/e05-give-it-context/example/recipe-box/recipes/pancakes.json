@@ -1,0 +1,13 @@
+{
+  "name": "Pancakes",
+  "serves": 3,
+  "ingredients": [
+    {"qty": "1 1/2", "unit": "cup", "item": "flour"},
+    {"qty": "1", "unit": "tbsp", "item": "sugar"},
+    {"qty": "2", "unit": "tsp", "item": "baking powder"},
+    {"qty": "1/4", "unit": "tsp", "item": "salt"},
+    {"qty": "1 1/4", "unit": "cup", "item": "milk"},
+    {"qty": "2", "unit": "", "item": "eggs"},
+    {"qty": null, "unit": "", "item": "butter, for the pan"}
+  ]
+}

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Maze</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #0b0d14; color: #c9cfdd;
+    font-family: system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  canvas { background: #11141d; border: 2px solid #2a3042; }
+  p { margin: 10px 0 0; font-size: 14px; }
+</style>
+</head>
+<body>
+<canvas id="game" width="800" height="600"></canvas>
+<p>Arrow keys or WASD to move. Collect every lantern to open the exit. R restarts.</p>
+
+<script>
+// ---------------------------------------------------------------
+// 1. THE WORLD IS DATA
+// One number per tile. Change the numbers and the level changes.
+//   0 = floor   1 = wall   2 = lantern   3 = exit   4 = player start
+// Read it as MAP[row][col]: row (down) first, then column (across).
+// ---------------------------------------------------------------
+const TILE = 40;            // size of one tile in pixels
+
+const MAP = [
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  [1, 4, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1],
+  [1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+  [1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+  [1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1],
+  [1, 0, 0, 0, 1, 0, 0, 1, 2, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1],
+  [1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1],
+  [1, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1],
+  [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1],
+  [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
+  [1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1],
+  [1, 0, 1, 2, 0, 0, 1, 0, 1, 2, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1],
+  [1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 3, 1],
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+];
+
+const FLOOR = 0, WALL = 1, LANTERN = 2, EXIT = 3, START = 4;
+const ROWS = MAP.length;
+const COLS = MAP[0].length;
+
+const PLAYER_SIZE = 24;     // smaller than a tile, so turning into corridors is forgiving
+const PLAYER_SPEED = 170;   // pixels per second
+
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+// ---------------------------------------------------------------
+// 2. STATE: everything that changes while you play
+// ---------------------------------------------------------------
+const state = {
+  level: [],                // a working copy of MAP (lanterns get removed from it)
+  player: { x: 0, y: 0 },   // top-left corner of the player's square, in pixels
+  input: { up: false, down: false, left: false, right: false },
+  lanterns: 0,              // collected so far
+  total: 0,                 // lanterns in the level
+  exitOpen: false,
+  won: false,
+  time: 0,                  // seconds played
+};
+
+function reset() {
+  // Copy the map row by row, so collecting lanterns never changes MAP itself.
+  state.level = MAP.map(row => row.slice());
+  state.lanterns = 0;
+  state.total = 0;
+  state.exitOpen = false;
+  state.won = false;
+  state.time = 0;
+  state.input.up = state.input.down = state.input.left = state.input.right = false;
+
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const tile = state.level[row][col];
+      if (tile === LANTERN) state.total++;
+      if (tile === START) {
+        // Centre the player in the start tile, then turn the tile into floor.
+        state.player.x = col * TILE + (TILE - PLAYER_SIZE) / 2;
+        state.player.y = row * TILE + (TILE - PLAYER_SIZE) / 2;
+        state.level[row][col] = FLOOR;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------
+// 3. FROM PIXELS TO TILES
+// ---------------------------------------------------------------
+// Which tile is under this pixel? Anything outside the map counts as wall.
+function tileAt(px, py) {
+  const col = Math.floor(px / TILE);
+  const row = Math.floor(py / TILE);
+  if (row < 0 || row >= ROWS || col < 0 || col >= COLS) return WALL;
+  return state.level[row][col];           // row first, then column
+}
+
+function isSolid(tile) {
+  return tile === WALL || (tile === EXIT && !state.exitOpen);
+}
+
+// Would the player's square, with its top-left corner at (x, y), overlap
+// anything solid? Check ALL FOUR corners of the square, not just one.
+function hitsWall(x, y) {
+  const right = x + PLAYER_SIZE - 1;
+  const bottom = y + PLAYER_SIZE - 1;
+  return isSolid(tileAt(x, y)) ||          // top-left
+         isSolid(tileAt(right, y)) ||      // top-right
+         isSolid(tileAt(x, bottom)) ||     // bottom-left
+         isSolid(tileAt(right, bottom));   // bottom-right
+}
+
+// ---------------------------------------------------------------
+// 4. UPDATE: move the game forward by dt seconds
+// ---------------------------------------------------------------
+function step(dt) {
+  if (state.won) return;
+  state.time += dt;
+
+  let dx = (state.input.right ? 1 : 0) - (state.input.left ? 1 : 0);
+  let dy = (state.input.down ? 1 : 0) - (state.input.up ? 1 : 0);
+  if (dx !== 0 && dy !== 0) {              // diagonal: keep the same overall speed
+    dx *= Math.SQRT1_2;
+    dy *= Math.SQRT1_2;
+  }
+
+  // Move one axis at a time. If you are pushing into a wall diagonally,
+  // the blocked axis is cancelled and the other one still slides you along.
+  const p = state.player;
+  const newX = p.x + dx * PLAYER_SPEED * dt;
+  if (!hitsWall(newX, p.y)) p.x = newX;
+  const newY = p.y + dy * PLAYER_SPEED * dt;
+  if (!hitsWall(p.x, newY)) p.y = newY;
+
+  // What is under the middle of the player?
+  const centreX = p.x + PLAYER_SIZE / 2;
+  const centreY = p.y + PLAYER_SIZE / 2;
+  const col = Math.floor(centreX / TILE);
+  const row = Math.floor(centreY / TILE);
+  const tile = state.level[row][col];
+
+  if (tile === LANTERN) {
+    state.level[row][col] = FLOOR;         // remove it from the working copy
+    state.lanterns++;
+    if (state.lanterns === state.total) state.exitOpen = true;
+  }
+  if (tile === EXIT && state.exitOpen) state.won = true;
+}
+
+// ---------------------------------------------------------------
+// 5. DRAW: paint the state. Drawing never changes the state.
+// ---------------------------------------------------------------
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const tile = state.level[row][col];
+      const x = col * TILE;
+      const y = row * TILE;
+
+      if (tile === WALL) {
+        ctx.fillStyle = '#4b5578';
+        ctx.fillRect(x, y, TILE, TILE);
+        ctx.fillStyle = '#6673a3';           // lighter top edge, so walls read as blocks
+        ctx.fillRect(x, y, TILE, 6);
+      } else {
+        ctx.fillStyle = (row + col) % 2 === 0 ? '#1b2030' : '#1e2436';
+        ctx.fillRect(x, y, TILE, TILE);
+      }
+
+      if (tile === LANTERN) {
+        const bob = Math.sin(state.time * 3 + col) * 2;
+        ctx.fillStyle = 'rgba(255, 200, 80, 0.25)';
+        ctx.beginPath();
+        ctx.arc(x + TILE / 2, y + TILE / 2 + bob, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffc850';
+        ctx.fillRect(x + TILE / 2 - 5, y + TILE / 2 - 7 + bob, 10, 14);
+        ctx.fillStyle = '#7a5a1c';
+        ctx.fillRect(x + TILE / 2 - 6, y + TILE / 2 - 10 + bob, 12, 3);
+      }
+
+      if (tile === EXIT) {
+        ctx.fillStyle = state.exitOpen ? '#3fd68a' : '#6b3a3a';
+        ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8);
+        ctx.fillStyle = '#0b0d14';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(state.exitOpen ? 'EXIT' : 'SHUT', x + TILE / 2, y + TILE / 2);
+      }
+    }
+  }
+
+  // Player
+  const p = state.player;
+  ctx.fillStyle = '#7fd4ff';
+  ctx.fillRect(p.x, p.y, PLAYER_SIZE, PLAYER_SIZE);
+  ctx.fillStyle = '#0b0d14';
+  ctx.fillRect(p.x + 6, p.y + 8, 4, 4);
+  ctx.fillRect(p.x + 14, p.y + 8, 4, 4);
+
+  // Darkness with a circle of light around the player.
+  // Each lantern you collect makes the circle bigger.
+  const cx = p.x + PLAYER_SIZE / 2;
+  const cy = p.y + PLAYER_SIZE / 2;
+  const radius = 170 + state.lanterns * 45;
+  const dark = ctx.createRadialGradient(cx, cy, radius * 0.35, cx, cy, radius);
+  dark.addColorStop(0, 'rgba(5, 6, 12, 0)');
+  dark.addColorStop(1, 'rgba(5, 6, 12, 0.8)');
+  ctx.fillStyle = dark;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Heads-up display
+  ctx.fillStyle = '#ffe9b0';
+  ctx.font = 'bold 18px system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('Lanterns ' + state.lanterns + ' / ' + state.total, 12, TILE / 2);
+  ctx.textAlign = 'right';
+  ctx.fillText(state.exitOpen ? 'Exit is open' : 'Exit is shut', canvas.width - 12, TILE / 2);
+
+  if (state.won) {
+    ctx.fillStyle = 'rgba(5, 6, 12, 0.75)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#ffe9b0';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 44px system-ui, sans-serif';
+    ctx.fillText('You made it out', canvas.width / 2, canvas.height / 2 - 20);
+    ctx.font = '20px system-ui, sans-serif';
+    ctx.fillText(state.time.toFixed(1) + ' seconds. Press R to play again.',
+                 canvas.width / 2, canvas.height / 2 + 28);
+  }
+}
+
+// ---------------------------------------------------------------
+// 6. INPUT
+// ---------------------------------------------------------------
+const KEYS = {
+  ArrowUp: 'up', KeyW: 'up',
+  ArrowDown: 'down', KeyS: 'down',
+  ArrowLeft: 'left', KeyA: 'left',
+  ArrowRight: 'right', KeyD: 'right',
+};
+
+window.addEventListener('keydown', event => {
+  if (event.code === 'KeyR') reset();
+  const direction = KEYS[event.code];
+  if (direction) {
+    state.input[direction] = true;
+    event.preventDefault();                // stop the arrow keys scrolling the page
+  }
+});
+
+window.addEventListener('keyup', event => {
+  const direction = KEYS[event.code];
+  if (direction) state.input[direction] = false;
+});
+
+// ---------------------------------------------------------------
+// 7. THE LOOP
+// ---------------------------------------------------------------
+// Test hook. The game does not need this to run. It is here so an automated
+// test (or you, in the browser console) can read the state and move time
+// forward by hand: set __game.auto = false, then call __game.step(1 / 60).
+const game = { state, step, reset, draw, hitsWall, tileAt, MAP, TILE, PLAYER_SIZE, auto: true };
+window.__game = game;
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 1 / 30);   // never take a huge step
+  last = now;
+  if (game.auto) step(dt);
+  draw();
+  requestAnimationFrame(frame);
+}
+
+reset();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

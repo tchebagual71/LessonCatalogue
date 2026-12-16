@@ -1,0 +1,8 @@
+# Files that must never be committed.
+.env
+*.pem
+*.key
+
+# Clutter that does not belong in a repository.
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,16 @@
+# STAGED: answers an AI assistant commonly gives for prompts P1 and P2.
+# Every line here is wrong for Minecraft Java Edition 26.4. Say on camera that these are staged.
+# The fixed versions are in ../commands.txt.
+
+# Slip 1 (P1): item NBT in curly brackets. This was Java syntax before 1.20.5.
+/give @p diamond_sword{display:{Name:'{"text":"Dragon Blade","color":"gold"}'}} 1
+
+# Slip 2 (P1): square brackets, but the name is a JSON string in quotes.
+# That was the style between 1.20.5 and 1.21.5. Half updated is still wrong.
+/give @p minecraft:diamond_sword[minecraft:custom_name='{"text":"Dragon Blade","color":"gold","italic":false}'] 1
+
+# Slip 3 (P2): Bedrock Edition selector words (r, c) and Bedrock's /effect with no "give".
+/effect @e[type=cow,r=15,c=3] glowing 10
+
+# Slip 4: the classic. distance=10 means exactly 10 blocks away, which matches almost nothing.
+/effect give @e[type=minecraft:cow,distance=10,limit=3,sort=nearest] minecraft:glowing 10

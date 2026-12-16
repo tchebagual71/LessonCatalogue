@@ -1,0 +1,12 @@
+{
+  "name": "Tomato Soup",
+  "serves": 2,
+  "ingredients": [
+    {"qty": "1", "unit": "tbsp", "item": "olive oil"},
+    {"qty": "1", "unit": "", "item": "onion, chopped"},
+    {"qty": "400", "unit": "g", "item": "chopped tomatoes"},
+    {"qty": "300", "unit": "ml", "item": "vegetable stock"},
+    {"qty": "1/2", "unit": "tsp", "item": "sugar"},
+    {"qty": null, "unit": "", "item": "salt and pepper, to taste"}
+  ]
+}

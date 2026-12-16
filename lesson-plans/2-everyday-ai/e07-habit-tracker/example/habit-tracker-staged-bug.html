@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habit Tracker (STAGED BUG)</title>
+<style>
+  :root {
+    --bg: #f4f1ea; --card: #ffffff; --ink: #1f2430; --muted: #6b7280;
+    --line: #ddd8cc; --accent: #2f7d5b; --accent-soft: #d9efe4; --warn: #b4442f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 28px; }
+  #today-label { color: var(--muted); }
+  #clock-note {
+    margin: 10px 0 0; padding: 6px 10px; border-radius: 6px;
+    background: #fff4d6; border: 1px solid #e6cf8a; font-size: 14px;
+  }
+  form#add-form { display: flex; gap: 8px; margin: 20px 0; }
+  input[type=text] {
+    flex: 1; padding: 10px 12px; font: inherit; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--card); color: var(--ink);
+  }
+  button {
+    font: inherit; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .habit {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .habit-top { display: flex; align-items: center; gap: 12px; }
+  .habit-name { font-size: 18px; font-weight: 600; flex: 1; overflow-wrap: anywhere; }
+  .tick { min-width: 132px; }
+  .tick[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .remove { color: var(--muted); font-size: 14px; padding: 6px 10px; }
+  .remove.armed { color: #fff; background: var(--warn); border-color: var(--warn); }
+  .stats { display: flex; gap: 22px; margin: 12px 0 10px; color: var(--muted); font-size: 14px; }
+  .stats b { color: var(--ink); font-size: 20px; margin-right: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; }
+  .cell {
+    aspect-ratio: 1; padding: 0; border-radius: 3px; border: 1px solid var(--line);
+    background: #efece4; min-width: 0;
+  }
+  .cell.done { background: var(--accent); border-color: var(--accent); }
+  .cell.today { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .grid-caption { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  #empty { color: var(--muted); padding: 24px 0; text-align: center; }
+  footer { margin-top: 26px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #status { color: var(--muted); font-size: 14px; flex-basis: 100%; min-height: 1.4em; }
+  #status.error { color: var(--warn); }
+  #import-confirm {
+    flex-basis: 100%; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--card);
+  }
+  #import-confirm button { margin-left: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Habit Tracker</h1>
+    <div id="today-label"></div>
+  </header>
+  <p id="clock-note" hidden></p>
+
+  <form id="add-form">
+    <input id="new-name" type="text" maxlength="60" placeholder="New habit, for example: Read 10 pages" aria-label="New habit name">
+    <button class="primary" type="submit">Add habit</button>
+  </form>
+
+  <div id="habits"></div>
+  <p id="empty" hidden>No habits yet. Add one above.</p>
+
+  <footer>
+    <button id="export-btn" type="button">Export backup</button>
+    <button id="import-btn" type="button">Import backup</button>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+    <div id="import-confirm" hidden>
+      <span id="import-text"></span>
+      <button id="import-yes" class="primary" type="button">Replace</button>
+      <button id="import-no" type="button">Cancel</button>
+    </div>
+    <div id="status" role="status"></div>
+  </footer>
+</main>
+
+<!-- ============ LOGIC: no page, no storage, no clock. Tests load this block. ============ -->
+<!-- STAGED FOR THE EPISODE: this copy has two deliberate date bugs.
+     1. dayKey() and addDays() use UTC, so "today" flips at the wrong hour.
+     2. currentStreak() counts back from the last ticked day, however long ago it was.
+     The working file is habit-tracker.html. -->
+<script id="logic">
+const HabitLogic = (function () {
+  function pad(n) { return String(n).padStart(2, "0"); }
+
+  // Today's date as "YYYY-MM-DD".
+  function dayKey(date) {
+    return date.toISOString().slice(0, 10);
+  }
+
+  // Move a day key by n days.
+  function addDays(key, n) {
+    return dayKey(new Date(new Date(key).getTime() + n * 24 * 60 * 60 * 1000));
+  }
+
+  function isDayKey(s) {
+    if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const p = s.split("-").map(Number);
+    const d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    return dayKey(d) === s;
+  }
+
+  // The last `count` days ending today, oldest first.
+  function lastDays(todayKey, count) {
+    const days = [];
+    for (let i = count - 1; i >= 0; i--) days.push(addDays(todayKey, -i));
+    return days;
+  }
+
+  // Days in a row up to the most recent ticked day.
+  function currentStreak(done, todayKey) {
+    const set = new Set(done);
+    if (done.length === 0) return 0;
+    let day = Array.from(set).sort().pop();
+    let n = 0;
+    while (set.has(day)) { n++; day = addDays(day, -1); }
+    return n;
+  }
+
+  // Longest run of days in a row, anywhere in the history.
+  function bestStreak(done) {
+    const days = Array.from(new Set(done)).sort();
+    let best = 0, run = 0, prev = null;
+    for (const d of days) {
+      run = (prev !== null && addDays(prev, 1) === d) ? run + 1 : 1;
+      if (run > best) best = run;
+      prev = d;
+    }
+    return best;
+  }
+
+  // Returns a new sorted list with `key` added, or removed if it was there.
+  function toggleDay(done, key) {
+    const set = new Set(done);
+    if (set.has(key)) set.delete(key); else set.add(key);
+    return Array.from(set).sort();
+  }
+
+  // Check a backup file before it is allowed to replace anything.
+  // Returns { ok: true, data } or { ok: false, error }.
+  function parseBackup(text) {
+    let raw;
+    try { raw = JSON.parse(text); }
+    catch (e) { return { ok: false, error: "That file is not valid JSON." }; }
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.habits)) {
+      return { ok: false, error: "That file has no list of habits in it." };
+    }
+    const habits = [];
+    for (let i = 0; i < raw.habits.length; i++) {
+      const h = raw.habits[i];
+      const where = "Habit " + (i + 1);
+      if (!h || typeof h !== "object") return { ok: false, error: where + " is not an object." };
+      if (typeof h.name !== "string" || h.name.trim() === "") {
+        return { ok: false, error: where + " has no name." };
+      }
+      if (!Array.isArray(h.done)) return { ok: false, error: where + " has no list of days." };
+      for (const d of h.done) {
+        if (!isDayKey(d)) return { ok: false, error: where + " has a bad date: " + JSON.stringify(d) };
+      }
+      habits.push({
+        id: typeof h.id === "string" && h.id ? h.id : "h" + (i + 1),
+        name: h.name.trim().slice(0, 60),
+        done: Array.from(new Set(h.done)).sort()
+      });
+    }
+    return { ok: true, data: { version: 1, habits: habits } };
+  }
+
+  return { dayKey, addDays, isDayKey, lastDays, currentStreak, bestStreak, toggleDay, parseBackup };
+})();
+</script>
+
+<!-- ============ PAGE: storage, clock and drawing. ============ -->
+<script id="app">
+(function () {
+  const STORAGE_KEY = "habit-tracker-v1";
+  const L = HabitLogic;
+
+  // ---- The clock. Everything asks now() for the time, nothing calls new Date() directly.
+  // Open the page with ?now=2026-03-10T20:30 to pretend it is that local time.
+  let now = function () { return new Date(); };
+  const fakeNow = new URLSearchParams(location.search).get("now");
+  if (fakeNow) {
+    const fixed = new Date(fakeNow);
+    if (!isNaN(fixed)) {
+      now = function () { return new Date(fixed.getTime()); };
+      const note = document.getElementById("clock-note");
+      note.textContent = "Test clock: this page thinks it is " + fixed.toLocaleString() + ". Remove ?now= from the address to use the real time.";
+      note.hidden = false;
+    }
+  }
+
+  // ---- Storage
+  let state = { version: 1, habits: [] };
+  function load() {
+    const text = localStorage.getItem(STORAGE_KEY);
+    if (text === null) return;
+    const result = L.parseBackup(text);
+    if (result.ok) { state = result.data; return; }
+    // Do not overwrite data we could not read. Keep a copy and say so.
+    localStorage.setItem(STORAGE_KEY + "-unreadable", text);
+    setStatus("Saved data could not be read, so the list starts empty. A copy was kept.", true);
+  }
+  function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+  // ---- Drawing
+  const listEl = document.getElementById("habits");
+  const emptyEl = document.getElementById("empty");
+  const statusEl = document.getElementById("status");
+  let drawnDay = "";
+
+  function setStatus(text, isError) {
+    statusEl.textContent = text;
+    statusEl.className = isError ? "error" : "";
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text; // textContent: names can never become HTML
+    return node;
+  }
+
+  function render() {
+    const today = L.dayKey(now());
+    drawnDay = today;
+    document.getElementById("today-label").textContent =
+      "Today: " + now().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+    listEl.textContent = "";
+    emptyEl.hidden = state.habits.length > 0;
+
+    for (const habit of state.habits) {
+      const card = el("section", "habit");
+      card.dataset.id = habit.id;
+
+      const top = el("div", "habit-top");
+      top.appendChild(el("div", "habit-name", habit.name));
+      const doneToday = habit.done.includes(today);
+      const tick = el("button", "tick", doneToday ? "Done today ✓" : "Mark done today");
+      tick.type = "button";
+      tick.setAttribute("aria-pressed", String(doneToday));
+      tick.addEventListener("click", function () { toggle(habit.id, today); });
+      top.appendChild(tick);
+      const remove = el("button", "remove", "Remove");
+      remove.type = "button";
+      remove.addEventListener("click", function () {
+        if (remove.classList.contains("armed")) { removeHabit(habit.id); return; }
+        remove.classList.add("armed");
+        remove.textContent = "Really remove?";
+        setTimeout(function () { remove.classList.remove("armed"); remove.textContent = "Remove"; }, 3000);
+      });
+      top.appendChild(remove);
+      card.appendChild(top);
+
+      const stats = el("div", "stats");
+      const cur = el("span", "current");
+      cur.appendChild(el("b", "", String(L.currentStreak(habit.done, today))));
+      cur.appendChild(document.createTextNode("day streak"));
+      const best = el("span", "best");
+      best.appendChild(el("b", "", String(L.bestStreak(habit.done))));
+      best.appendChild(document.createTextNode("best"));
+      stats.appendChild(cur);
+      stats.appendChild(best);
+      card.appendChild(stats);
+
+      const grid = el("div", "grid");
+      for (const day of L.lastDays(today, 30)) {
+        const cell = el("button", "cell");
+        cell.type = "button";
+        cell.dataset.day = day;
+        if (habit.done.includes(day)) cell.classList.add("done");
+        if (day === today) cell.classList.add("today");
+        cell.title = day + (habit.done.includes(day) ? " (done)" : "");
+        cell.setAttribute("aria-label", cell.title);
+        cell.addEventListener("click", function () { toggle(habit.id, day); });
+        grid.appendChild(cell);
+      }
+      card.appendChild(grid);
+      const caption = el("div", "grid-caption");
+      caption.appendChild(el("span", "", "30 days ago"));
+      caption.appendChild(el("span", "", "today"));
+      card.appendChild(caption);
+
+      listEl.appendChild(card);
+    }
+  }
+
+  // ---- Actions
+  function toggle(id, day) {
+    const habit = state.habits.find(function (h) { return h.id === id; });
+    if (!habit) return;
+    habit.done = L.toggleDay(habit.done, day);
+    save();
+    render();
+  }
+
+  function removeHabit(id) {
+    state.habits = state.habits.filter(function (h) { return h.id !== id; });
+    save();
+    render();
+  }
+
+  document.getElementById("add-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const input = document.getElementById("new-name");
+    const name = input.value.trim();
+    if (name === "") return;
+    state.habits.push({ id: "h" + Date.now().toString(36) + Math.floor(Math.random() * 1000), name: name, done: [] });
+    input.value = "";
+    save();
+    render();
+    setStatus("");
+  });
+
+  document.getElementById("export-btn").addEventListener("click", function () {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "habits-" + L.dayKey(now()) + ".json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+    setStatus("Backup saved as " + link.download + ".");
+  });
+
+  const fileInput = document.getElementById("import-file");
+  const confirmBox = document.getElementById("import-confirm");
+  let pendingImport = null;
+  document.getElementById("import-btn").addEventListener("click", function () { fileInput.click(); });
+  fileInput.addEventListener("change", function () {
+    const file = fileInput.files[0];
+    if (!file) return;
+    file.text().then(function (text) {
+      fileInput.value = "";
+      const result = L.parseBackup(text);
+      if (!result.ok) { setStatus("Nothing was changed. " + result.error, true); return; }
+      pendingImport = result.data;
+      document.getElementById("import-text").textContent =
+        "Replace your " + state.habits.length + " habit(s) with the " + pendingImport.habits.length + " in " + file.name + "?";
+      confirmBox.hidden = false;
+      setStatus("");
+    });
+  });
+  document.getElementById("import-yes").addEventListener("click", function () {
+    state = pendingImport;
+    pendingImport = null;
+    confirmBox.hidden = true;
+    save();
+    render();
+    setStatus("Backup imported.");
+  });
+  document.getElementById("import-no").addEventListener("click", function () {
+    pendingImport = null;
+    confirmBox.hidden = true;
+    setStatus("Nothing was changed.");
+  });
+
+  // A page left open overnight must notice the new day by itself.
+  function redrawIfDayChanged() { if (L.dayKey(now()) !== drawnDay) render(); }
+  setInterval(redrawIfDayChanged, 30000);
+  document.addEventListener("visibilitychange", redrawIfDayChanged);
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# S5E01 chat commands. Minecraft Java Edition 26.4 (not Bedrock).
+# Type one line at a time in chat (press T). Lines that start with # are notes: do not type them.
+# World: Creative, Allow Commands ON, Superflat. Stand in open space.
+
+# --- Part 1: the parts of a command ---
+/say Hello! I am learning to code.
+/give @s minecraft:cookie 5
+/tp @s ~ ~20 ~
+/tp @s 0 100 0
+
+# --- Part 2: item components (the square brackets) ---
+/give @s minecraft:stick[minecraft:custom_name={text:"Magic Wand",color:"light_purple",italic:false}]
+/give @p minecraft:diamond_sword[minecraft:custom_name={text:"Dragon Blade",color:"gold",italic:false}] 1
+
+# --- Part 3: target selectors ---
+# Run the summon line 6 times (Up arrow in chat repeats the last command).
+/summon minecraft:pig
+/effect give @e[type=minecraft:pig,distance=..10] minecraft:glowing 10
+/effect give @e[type=minecraft:pig,limit=2,sort=random] minecraft:levitation 3
+/tp @e[type=minecraft:pig,limit=1,sort=nearest] @s
+/give @p minecraft:carrot 3
+/say Hello @a
+
+# The answer to prompt P2. Summon 5 cows first (run the summon line 5 times).
+/summon minecraft:cow
+/effect give @e[type=minecraft:cow,distance=..15,limit=3,sort=nearest] minecraft:glowing 10
+
+# --- Part 4: why @e needs filters ---
+# Count before you act. These two only count; they change nothing.
+/execute if entity @e
+/execute if entity @e[type=minecraft:pig]
+# Harmless proof that bare @e means everything alive nearby, you included.
+/effect give @e minecraft:glowing 5
+# The filtered clean-up: pigs only, near you only. The cows stay.
+/kill @e[type=minecraft:pig,distance=..20]
+# Pigs drop items when they die. Same idea, different type.
+/kill @e[type=minecraft:item,distance=..20]

@@ -1,0 +1,56 @@
+diff --git a/speedtimes.py b/speedtimes.py
+index da12236..30b7171 100644
+--- a/speedtimes.py
++++ b/speedtimes.py
+@@ -2,27 +2,45 @@
+ 
+ 
+ def format_time(ms):
+-    """Milliseconds to text. 65230 becomes "1:05.230"."""
++    """Milliseconds to text. 65230 becomes "1:05.230".
++
++    An hour or more gets an hours part: 3665230 becomes "1:01:05.230".
++    """
+     if ms < 0:
+         raise ValueError("time cannot be negative")
+     minutes, rest = divmod(ms, 60_000)
+     seconds, millis = divmod(rest, 1000)
++    if minutes >= 60:
++        hours, minutes = divmod(minutes, 60)
++        return f"{hours}:{minutes:02d}:{seconds:02d}.{millis:03d}"
+     return f"{minutes}:{seconds:02d}.{millis:03d}"
+ 
+ 
+ def parse_time(text):
+-    """Text to milliseconds. "1:05.230" becomes 65230."""
++    """Text to milliseconds. "1:05.230" becomes 65230.
++
++    Also reads the hours form: "1:01:05.230" becomes 3665230.
++    """
+     try:
+-        minutes_text, seconds_text = text.strip().split(":")
++        *front, seconds_text = text.strip().split(":")
+         whole_text, millis_text = seconds_text.split(".")
+-        minutes = int(minutes_text)
++        if len(front) == 1:
++            hours = 0
++            minutes = int(front[0])
++        elif len(front) == 2:
++            hours = int(front[0])
++            minutes = int(front[1])
++        else:
++            raise ValueError
+         seconds = int(whole_text)
+         millis = int(millis_text)
+     except ValueError:
+         raise ValueError(f"not a time: {text!r}") from None
+-    if minutes < 0 or not 0 <= seconds < 60 or len(millis_text) != 3:
++    if hours < 0 or minutes < 0 or not 0 <= seconds < 60 or len(millis_text) != 3:
++        raise ValueError(f"not a time: {text!r}")
++    if len(front) == 2 and minutes >= 60:
+         raise ValueError(f"not a time: {text!r}")
+-    return minutes * 60_000 + seconds * 1000 + millis
++    return hours * 3_600_000 + minutes * 60_000 + seconds * 1000 + millis
+ 
+ 
+ def best_time(times):

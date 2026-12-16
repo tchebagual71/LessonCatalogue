@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip planner</title>
+<style>
+  :root { --bg:#f3f4f1; --card:#fff; --text:#1c1c1c; --muted:#666; --line:#d8d8d2;
+          --accent:#1f5fbf; --good:#1b7a3a; --bad:#b3261e; --warn:#8a5a00; --warn-bg:#fff1cc; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .layout { display:grid; grid-template-columns:400px 1fr; gap:20px; max-width:1240px; margin:0 auto; padding:16px 20px 60px; }
+  h1 { font-size:20px; margin:0 0 10px; } h2 { font-size:17px; margin:18px 0 8px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  label { display:block; font-size:14px; font-weight:600; margin:10px 0 4px; }
+  input[type=text], input[type=number], select, textarea { width:100%; font:inherit; padding:6px 8px;
+      border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--text); }
+  textarea { font:13px/1.45 ui-monospace, Menlo, Consolas, monospace; resize:vertical; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  button { font:inherit; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; margin-top:10px; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .hint { color:var(--muted); font-size:13px; margin:4px 0 0; }
+  #status { border-radius:10px; padding:12px 16px; font-weight:600; border:1px solid; }
+  #status.draft { background:var(--warn-bg); color:var(--warn); }
+  #status.ready { background:#e3f4e8; color:var(--good); }
+  #status small { display:block; font-weight:400; color:var(--text); }
+  ul.problems { margin:8px 0; padding:8px 12px 8px 30px; border-left:4px solid var(--bad); background:#fdeceb; border-radius:4px; }
+  ul.problems:empty { display:none; }
+  .stop { display:grid; grid-template-columns:110px 1fr; gap:6px 12px; padding:10px 0; border-top:1px solid var(--line); }
+  .stop .time { font-variant-numeric:tabular-nums; font-weight:600; }
+  .stop .place { font-weight:600; }
+  .facts { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .fact { display:inline-flex; align-items:center; gap:5px; font-size:13px; padding:2px 9px 2px 6px; border-radius:12px;
+          border:1px dashed var(--warn); background:var(--warn-bg); color:var(--warn); cursor:pointer; font-weight:400; margin:0; }
+  .fact.checked { border:1px solid var(--good); background:#e3f4e8; color:var(--good); }
+  .fact.unknown { border-color:var(--bad); color:var(--bad); background:#fdeceb; cursor:default; }
+  .fact input { margin:0; }
+  #packing { columns:2; padding-left:0; list-style:none; margin:0; }
+  #packing label { font-weight:400; font-size:15px; margin:2px 0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<div class="panel">
+  <h1>Your trip</h1>
+  <label for="town">Where</label>
+  <input type="text" id="town" value="Tidewick">
+  <div class="two">
+    <div><label for="days">Days</label><input type="number" id="days" min="1" max="14" value="2"></div>
+    <div><label for="budget">Budget for activities</label><input type="number" id="budget" min="0" value="40"></div>
+  </div>
+  <div class="two">
+    <div><label for="pace">Pace</label>
+      <select id="pace">
+        <option value="relaxed">Relaxed (up to 5 h a day)</option>
+        <option value="steady" selected>Steady (up to 7 h a day)</option>
+        <option value="packed">Packed (up to 9 h a day)</option>
+      </select></div>
+    <div><label for="weather">Weather</label>
+      <select id="weather">
+        <option value="hot">Hot</option><option value="mild" selected>Mild</option>
+        <option value="cold">Cold</option><option value="wet">Wet</option>
+      </select></div>
+  </div>
+  <label for="musts">Must-dos (one per line)</label>
+  <textarea id="musts" rows="3">Gull Rock Lighthouse
+Saltglass Museum</textarea>
+  <button id="prompt-btn">Write the prompt for the AI</button>
+  <textarea id="prompt-out" rows="7" readonly hidden></textarea>
+
+  <label for="plan-text">The plan (paste the AI's answer here)</label>
+  <textarea id="plan-text" rows="11" spellcheck="false" placeholder="Day 1&#10;09:30 | Place | 60 | 0 | 08:00-14:00 | 10"></textarea>
+  <p class="hint">Each stop: start | place | minutes there | price | opens-closes | minutes to get there from the stop before. Write ? for anything not known.</p>
+  <button class="primary" id="check-btn">Check the plan</button>
+  <button id="clear-btn">Untick everything</button>
+</div>
+
+<div>
+  <div id="status" class="draft" hidden></div>
+  <ul class="problems" id="trip-problems"></ul>
+  <div id="days-out"></div>
+  <div class="panel" id="packing-panel" style="margin-top:16px" hidden>
+    <h2 style="margin-top:0">Packing list</h2>
+    <ul id="packing"></ul>
+    <p class="hint">Built from your days and weather by fixed rules. No AI facts in it.</p>
+  </div>
+</div>
+
+</div>
+<script>
+"use strict";
+
+// ---------- Logic (no page access here, so it can be tested on its own) ----------
+
+const STORAGE_KEY = "trip-planner.v1";
+const PACE_HOURS = { relaxed: 5, steady: 7, packed: 9 };
+
+// "09:30" -> 570 (minutes after midnight). Returns null if it is not a real time.
+function toMinutes(text) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(text.trim());
+  if (!m) return null;
+  const h = Number(m[1]), min = Number(m[2]);
+  return h > 23 || min > 59 ? null : h * 60 + min;
+}
+function toClock(mins) {
+  return String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0");
+}
+function span(mins) {
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return (h ? h + " h" : "") + (h && m ? " " : "") + (m || !h ? m + " min" : "");
+}
+
+// A number field that may be "?" (unknown). Returns { value, known } or null if it is neither.
+function numberOrUnknown(text) {
+  const t = text.trim();
+  if (t === "?" || t === "") return { value: null, known: false };
+  if (/^free$/i.test(t)) return { value: 0, known: true };
+  return /^\d+(\.\d+)?$/.test(t) ? { value: Number(t), known: true } : null;
+}
+
+// Turn the pasted text into days of stops. Returns { days, problems }.
+function parsePlan(text) {
+  const days = [], problems = [];
+  let day = null;
+  text.split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.trim(), n = i + 1;
+    if (line === "") return;
+    const head = /^day\s+(\d+)\s*:?$/i.exec(line.replace(/^[#*\s]+|[*\s]+$/g, ""));
+    if (head) { day = { number: Number(head[1]), stops: [] }; days.push(day); return; }
+    const parts = line.split("|").map(p => p.trim());
+    if (parts.length !== 6) { problems.push(`Line ${n}: expected 6 parts separated by |, found ${parts.length}. Skipped.`); return; }
+    if (!day) { problems.push(`Line ${n}: a stop before any "Day 1" line. Skipped.`); return; }
+    const [startText, place, minsText, priceText, hoursText, travelText] = parts;
+    const start = toMinutes(startText);
+    const mins = /^\d+$/.test(minsText) ? Number(minsText) : null;
+    const price = numberOrUnknown(priceText), travel = numberOrUnknown(travelText);
+    let open = null, close = null, hoursKnown = false;
+    const h = /^(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$/.exec(hoursText);
+    if (h) { open = toMinutes(h[1]); close = toMinutes(h[2]); hoursKnown = open !== null && close !== null && close > open; }
+    if (start === null) { problems.push(`Line ${n}: "${startText}" is not a time like 09:30. Skipped.`); return; }
+    if (!place) { problems.push(`Line ${n}: no place name. Skipped.`); return; }
+    if (!mins) { problems.push(`Line ${n}: "${minsText}" is not a number of minutes above 0. Skipped.`); return; }
+    if (!price || !travel) { problems.push(`Line ${n}: price and travel must be a number or ?. Skipped.`); return; }
+    if (!hoursKnown && hoursText !== "?" && hoursText !== "") { problems.push(`Line ${n}: opening hours "${hoursText}" are not like 09:00-17:00. Skipped.`); return; }
+    day.stops.push({ line: n, start, end: start + mins, mins, place,
+      price: price.value, priceKnown: price.known, open, close, hoursKnown,
+      travel: travel.value, travelKnown: travel.known });
+  });
+  return { days, problems };
+}
+
+// The timing check for one day. Returns a list of sentences; empty means the day is possible.
+function checkDay(day, paceHours) {
+  const out = [], stops = day.stops;
+  stops.forEach((s, i) => {
+    if (s.hoursKnown && s.start < s.open)
+      out.push(`${s.place}: you arrive at ${toClock(s.start)} but it opens at ${toClock(s.open)}.`);
+    if (s.hoursKnown && s.end > s.close)
+      out.push(`${s.place}: you would leave at ${toClock(s.end)} but it closes at ${toClock(s.close)}.`);
+    if (i > 0) {
+      const prev = stops[i - 1], earliest = prev.end + (s.travel || 0);
+      if (s.start < earliest)
+        out.push(`${s.place}: ${prev.place} ends at ${toClock(prev.end)} and the trip takes ${s.travel || 0} min, ` +
+                 `so you cannot be there before ${toClock(earliest)}. The plan says ${toClock(s.start)}.`);
+    }
+  });
+  if (stops.length) {
+    const first = stops[0], last = stops.reduce((a, b) => (b.end > a.end ? b : a));
+    const length = last.end - (first.start - (first.travel || 0));
+    if (length > paceHours * 60)
+      out.push(`This day is ${span(length)} door to door. Your pace allows ${paceHours} h.`);
+  }
+  return out;
+}
+
+// Checks on the whole trip: day count, budget, must-dos, repeated places.
+function checkTrip(days, inputs) {
+  const out = [], stops = days.flatMap(d => d.stops);
+  if (days.length !== inputs.days) out.push(`You asked for ${inputs.days} day${inputs.days === 1 ? "" : "s"}; the plan has ${days.length}.`);
+  const cost = stops.reduce((sum, s) => sum + (s.price || 0), 0);
+  if (cost > inputs.budget) out.push(`Activities cost ${cost}; your budget is ${inputs.budget}.`);
+  inputs.musts.forEach(m => {
+    if (!stops.some(s => s.place.toLowerCase().includes(m.toLowerCase()))) out.push(`Must-do missing from the plan: ${m}.`);
+  });
+  return { problems: out, cost };
+}
+
+// Every AI-supplied fact for one stop. The key includes the value, so if the
+// value is edited the tick no longer matches and the fact is unverified again.
+function factsFor(stop) {
+  const p = stop.place.toLowerCase();
+  return [
+    { key: `${p}|exists`, label: "this place exists", known: true },
+    { key: `${p}|hours|${stop.open}-${stop.close}`, known: stop.hoursKnown,
+      label: stop.hoursKnown ? `open ${toClock(stop.open)}-${toClock(stop.close)}` : "opening hours unknown" },
+    { key: `${p}|price|${stop.price}`, known: stop.priceKnown,
+      label: stop.priceKnown ? (stop.price === 0 ? "free" : `costs ${stop.price}`) : "price unknown" },
+    { key: `${p}|travel|${stop.travel}`, known: stop.travelKnown,
+      label: stop.travelKnown ? `${stop.travel} min to get there` : "travel time unknown" },
+  ];
+}
+
+function packingList(days, weather) {
+  const n = Math.max(1, days);
+  const list = [`${n} tops`, `${n} sets of underwear`, `${n + 1} pairs of socks`, "Comfortable walking shoes",
+                "Phone charger", "Tickets and ID", "Water bottle", "Day bag"];
+  const byWeather = {
+    hot: ["Sun hat", "Sunscreen", "Sunglasses", "Light long-sleeved layer"],
+    mild: ["Light jacket", "One warm layer for the evening"],
+    cold: ["Warm coat", "Gloves", "Warm hat", "Thermal layer"],
+    wet: ["Rain jacket", "Small umbrella", `${n} extra pairs of socks`, "Waterproof bag for your phone"],
+  };
+  list.push(...(byWeather[weather] || []));
+  if (n >= 4) list.push("Laundry bag");
+  return list;
+}
+
+function buildPrompt(inputs) {
+  return `Plan a ${inputs.days}-day visit to ${inputs.town}.
+Pace: ${inputs.pace} (no more than ${PACE_HOURS[inputs.pace]} hours out per day, door to door).
+Budget for activities: ${inputs.budget} in total.
+Weather: ${inputs.weather}.
+Must include: ${inputs.musts.length ? inputs.musts.join("; ") : "nothing fixed"}.
+
+Reply with only the plan, in exactly this format, with no other text:
+
+Day 1
+HH:MM | place name | minutes there | price | opens-closes | minutes to get there from the stop before
+
+Use 24-hour times, for example 09:30 and 08:00-14:00. For the first stop of a day, the last number is the travel time from where I am staying. If you are not sure of a price, an opening time or a travel time, write ? in its place. Do not guess, and do not include a place unless you are sure it exists.`;
+}
+
+// ---------- Saving ----------
+
+function loadSaved() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (d && typeof d === "object" && d.ticks && typeof d.ticks === "object") return d;
+  } catch (e) { /* damaged or missing: start fresh */ }
+  return { ticks: {}, packed: {} };
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) { /* still works, just forgets */ }
+}
+
+// ---------- Page ----------
+
+const $ = id => document.getElementById(id);
+const saved = loadSaved();
+saved.packed = saved.packed || {};
+const FIELDS = ["town", "days", "budget", "pace", "weather", "musts", "plan-text"];
+
+function readInputs() {
+  return {
+    town: $("town").value.trim() || "the town",
+    days: Math.max(1, Math.round(Number($("days").value)) || 1),
+    budget: Math.max(0, Number($("budget").value) || 0),
+    pace: $("pace").value, weather: $("weather").value,
+    musts: $("musts").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
+  };
+}
+
+function el(tag, className, text) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function render() {
+  const inputs = readInputs();
+  saved.fields = Object.fromEntries(FIELDS.map(f => [f, $(f).value]));
+  const { days, problems } = parsePlan($("plan-text").value);
+  const trip = checkTrip(days, inputs);
+
+  let facts = 0, checked = 0, unknown = 0, timing = 0;
+  const out = $("days-out");
+  out.textContent = "";
+  days.forEach(day => {
+    const panel = el("div", "panel");
+    panel.style.marginTop = "16px";
+    panel.append(el("h2", "", `Day ${day.number}`));
+    panel.firstChild.style.marginTop = "0";
+    const dayProblems = checkDay(day, PACE_HOURS[inputs.pace]);
+    timing += dayProblems.length;
+    const ul = el("ul", "problems");
+    dayProblems.forEach(p => ul.append(el("li", "", p)));
+    panel.append(ul);
+    day.stops.forEach(stop => {
+      const row = el("div", "stop");
+      row.append(el("div", "time", `${toClock(stop.start)}-${toClock(stop.end)}`));
+      const right = el("div");
+      right.append(el("div", "place", stop.place));
+      const chips = el("div", "facts");
+      factsFor(stop).forEach(f => {
+        facts += 1;
+        const chip = el("label", "fact");
+        if (!f.known) {
+          unknown += 1; chip.classList.add("unknown");
+          chip.textContent = f.label + ": look it up, then type it into the plan";
+        } else {
+          const box = el("input"); box.type = "checkbox"; box.checked = Boolean(saved.ticks[f.key]);
+          if (box.checked) { checked += 1; chip.classList.add("checked"); }
+          box.addEventListener("change", () => {
+            if (box.checked) saved.ticks[f.key] = true; else delete saved.ticks[f.key];
+            render();
+          });
+          chip.append(box, document.createTextNode(f.label + (box.checked ? " (checked by you)" : " (unverified)")));
+        }
+        chips.append(chip);
+      });
+      right.append(chips);
+      row.append(right);
+      panel.append(row);
+    });
+    out.append(panel);
+  });
+
+  const list = $("trip-problems");
+  list.textContent = "";
+  [...problems, ...trip.problems].forEach(p => list.append(el("li", "", p)));
+
+  const status = $("status");
+  const hasPlan = days.some(d => d.stops.length);
+  status.hidden = !hasPlan && problems.length === 0;
+  const allProblems = timing + trip.problems.length + problems.length;
+  const ready = hasPlan && checked === facts && allProblems === 0;
+  status.className = ready ? "ready" : "draft";
+  status.textContent = ready ? "READY: every fact checked by you, and the timing works."
+                             : "DRAFT: do not book anything from this yet.";
+  status.append(el("small", "", `${checked} of ${facts} facts checked` + (unknown ? ` (${unknown} unknown)` : "") +
+    `. ${timing} timing problem${timing === 1 ? "" : "s"}. Activities cost ${trip.cost} of your ${inputs.budget} budget.`));
+
+  const pack = $("packing");
+  pack.textContent = "";
+  packingList(inputs.days, inputs.weather).forEach(item => {
+    const li = el("li"), label = el("label"), box = el("input");
+    box.type = "checkbox"; box.checked = Boolean(saved.packed[item]);
+    box.addEventListener("change", () => { if (box.checked) saved.packed[item] = true; else delete saved.packed[item]; save(); });
+    label.append(box, document.createTextNode(" " + item));
+    li.append(label); pack.append(li);
+  });
+  $("packing-panel").hidden = false;
+  save();
+}
+
+$("check-btn").addEventListener("click", render);
+$("clear-btn").addEventListener("click", () => {
+  if (!confirm("Untick every fact and every packed item?")) return;
+  saved.ticks = {}; saved.packed = {}; render();
+});
+$("prompt-btn").addEventListener("click", () => {
+  const box = $("prompt-out");
+  box.value = buildPrompt(readInputs());
+  box.hidden = false; box.focus(); box.select();
+});
+["days", "budget", "pace", "weather", "musts", "town"].forEach(id => $(id).addEventListener("change", render));
+
+// Restore last time's inputs, plan and ticks.
+if (saved.fields) FIELDS.forEach(f => { if (typeof saved.fields[f] === "string") $(f).value = saved.fields[f]; });
+render();
+
+// For the tests in tests/: the logic functions, nothing else.
+window.TRIP = { toMinutes, toClock, parsePlan, checkDay, checkTrip, factsFor, packingList, buildPrompt, PACE_HOURS, STORAGE_KEY };
+</script>
+</body>
+</html>

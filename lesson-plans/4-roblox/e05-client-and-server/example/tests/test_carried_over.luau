@@ -1,0 +1,32 @@
+-- The scripts carried over from S4E04 still work next to the new ones.
+local folder = mock.make("Folder", "Coins", workspace)
+local coin = mock.make("Part", "Coin", folder)
+local gold = mock.make("Part", "GoldCoin", folder)
+local baseplate = mock.make("Part", "Baseplate", workspace)
+mock.make("RemoteEvent", "BonusEvent", ReplicatedStorage)
+mock.run("Leaderboard")
+mock.run("CoinService")
+mock.run("BonusServer")
+local me = mock.addPlayer("Me", true)
+mock.touch(coin, me)
+mock.touch(gold, me)
+equal("coins still collect: 1 + 5", me.leaderstats.Coins.Value, 6)
+COMMANDS[1]() -- paint the baseplate
+equal("command 1 is valid and sets the colour", baseplate.Color.R, 1)
+COMMANDS[2]() -- set own coins (the mock has one world, so this only checks the line runs)
+equal("command 2 is valid", me.leaderstats.Coins.Value, 999999)
+
+-- The fallback LocalScript sends the same things as the command bar lines.
+local fallback = mock.make("LocalScript", "DishonestClientTest", me.PlayerGui)
+check("fallback script runs", mock.run("fallback/DishonestClientTest", fallback))
+me.leaderstats.Coins.Value = 0
+mock.advance(3)
+UserInputService.InputBegan:Fire({ KeyCode = Enum.KeyCode.G }, false)
+equal("fallback G: reference server pays 5", me.leaderstats.Coins.Value, 5)
+mock.advance(3)
+UserInputService.InputBegan:Fire({ KeyCode = Enum.KeyCode.H }, false)
+equal("fallback H: reference server pays 5", me.leaderstats.Coins.Value, 10)
+UserInputService.InputBegan:Fire({ KeyCode = Enum.KeyCode.J }, true)
+equal("fallback ignores keys typed into chat", me.leaderstats.Coins.Value, 10)
+UserInputService.InputBegan:Fire({ KeyCode = Enum.KeyCode.J }, false)
+equal("fallback J sets the local value", me.leaderstats.Coins.Value, 999999)

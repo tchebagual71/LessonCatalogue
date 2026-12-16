@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spark Yard</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #10131a; color: #e8ecf1;
+               font-family: system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #hud { display: flex; gap: 40px; font-size: 22px; margin-bottom: 12px; }
+  #lives { color: #ff6b6b; letter-spacing: 4px; min-width: 90px; }
+  canvas { background: #1a1f2b; border: 2px solid #39435a; border-radius: 6px; }
+  #help { margin-top: 10px; font-size: 15px; color: #9aa5b8; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <span>Score: <b id="score">0</b></span>
+  <span>Lives: <span id="lives"></span></span>
+  <span>Tick: <span id="tick">0</span></span>
+</div>
+<canvas id="board" width="630" height="490"></canvas>
+<div id="help">Arrow keys move the robot. Grab batteries, avoid sparks. R restarts.</div>
+
+<script>
+// ---------- Spark Yard: a small grid game built to be testable ----------
+const COLS = 9, ROWS = 7, CELL = 70;
+const TICK_MS = 140;          // one game step every 140 ms when playing live
+const START_LIVES = 3;
+
+const canvas = document.getElementById('board');
+const ctx = canvas.getContext('2d');
+
+// A seeded random number generator: same seed, same game, every time.
+function makeRng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+let rng, state, heldDir = null, queuedDir = null;
+
+function reset(seed) {
+  rng = makeRng(seed);
+  heldDir = null;
+  queuedDir = null;
+  state = {
+    seed: seed,
+    tick: 0,
+    score: 0,
+    lives: START_LIVES,
+    over: false,
+    player: { x: 4, y: 3 },
+    battery: { x: 0, y: 0 },
+    sparks: []                // each: { x, y, dx, dy }
+  };
+  placeBattery();
+  render();
+}
+
+function placeBattery() {
+  let x, y;
+  do {
+    x = Math.floor(rng() * COLS);
+    y = Math.floor(rng() * ROWS);
+  } while (x === state.player.x && y === state.player.y);
+  state.battery = { x: x, y: y };
+}
+
+function spawnSpark() {
+  // Sparks enter from an edge and cross the yard in a straight line.
+  const side = Math.floor(rng() * 4);
+  if (side === 0) state.sparks.push({ x: 0, y: Math.floor(rng() * ROWS), dx: 1, dy: 0 });
+  if (side === 1) state.sparks.push({ x: COLS - 1, y: Math.floor(rng() * ROWS), dx: -1, dy: 0 });
+  if (side === 2) state.sparks.push({ x: Math.floor(rng() * COLS), y: 0, dx: 0, dy: 1 });
+  if (side === 3) state.sparks.push({ x: Math.floor(rng() * COLS), y: ROWS - 1, dx: 0, dy: -1 });
+}
+
+function hitsOnPlayer() {
+  // Remove every spark on the player's cell; each one costs a life.
+  const p = state.player;
+  for (let i = state.sparks.length - 1; i >= 0; i--) {
+    const s = state.sparks[i];
+    if (s.x === p.x && s.y === p.y) {
+      state.sparks.splice(i, 1);
+      if (!state.over) {
+        state.lives -= 1;
+        if (state.lives <= 0) state.over = true;
+      }
+    }
+  }
+}
+
+const MOVES = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
+
+// One step of the game. Nothing in here reads the clock.
+function update() {
+  if (state.over) return;
+  state.tick += 1;
+
+  // 1. Move the robot one cell.
+  const dir = queuedDir || heldDir;
+  queuedDir = null;
+  if (dir && MOVES[dir]) {
+    const p = state.player;
+    p.x = Math.max(0, Math.min(COLS - 1, p.x + MOVES[dir][0]));
+    p.y = Math.max(0, Math.min(ROWS - 1, p.y + MOVES[dir][1]));
+  }
+  hitsOnPlayer();             // walked into a spark
+
+  // 2. Move the sparks, drop the ones that left the yard.
+  for (const s of state.sparks) { s.x += s.dx; s.y += s.dy; }
+  state.sparks = state.sparks.filter(
+    s => s.x >= 0 && s.x < COLS && s.y >= 0 && s.y < ROWS);
+  hitsOnPlayer();             // a spark ran into the robot
+
+  // 3. New sparks arrive more often as the game goes on.
+  const chance = Math.min(0.6, 0.15 + state.tick / 1500);
+  if (rng() < chance) spawnSpark();
+  hitsOnPlayer();             // a spark appeared on the robot's cell
+
+  // 4. Battery.
+  if (!state.over && state.player.x === state.battery.x && state.player.y === state.battery.y) {
+    state.score += 10;
+    placeBattery();
+  }
+}
+
+function render() {
+  document.getElementById('score').textContent = state.score;
+  document.getElementById('lives').textContent = '♥'.repeat(state.lives);
+  document.getElementById('tick').textContent = state.tick;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#262d3d';
+  for (let x = 0; x <= COLS; x++) { ctx.beginPath(); ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, ROWS * CELL); ctx.stroke(); }
+  for (let y = 0; y <= ROWS; y++) { ctx.beginPath(); ctx.moveTo(0, y * CELL); ctx.lineTo(COLS * CELL, y * CELL); ctx.stroke(); }
+
+  // battery
+  const b = state.battery;
+  ctx.fillStyle = '#5fd38d';
+  ctx.fillRect(b.x * CELL + 22, b.y * CELL + 16, 26, 40);
+  ctx.fillRect(b.x * CELL + 30, b.y * CELL + 10, 10, 6);
+
+  // sparks
+  ctx.fillStyle = '#ffd43b';
+  for (const s of state.sparks) {
+    const cx = s.x * CELL + CELL / 2, cy = s.y * CELL + CELL / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 22); ctx.lineTo(cx + 8, cy - 6); ctx.lineTo(cx + 22, cy);
+    ctx.lineTo(cx + 8, cy + 6); ctx.lineTo(cx, cy + 22); ctx.lineTo(cx - 8, cy + 6);
+    ctx.lineTo(cx - 22, cy); ctx.lineTo(cx - 8, cy - 6);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // robot
+  const p = state.player;
+  ctx.fillStyle = '#4dabf7';
+  ctx.fillRect(p.x * CELL + 12, p.y * CELL + 12, CELL - 24, CELL - 24);
+  ctx.fillStyle = '#10131a';
+  ctx.fillRect(p.x * CELL + 22, p.y * CELL + 26, 8, 8);
+  ctx.fillRect(p.x * CELL + 40, p.y * CELL + 26, 8, 8);
+
+  if (state.over) {
+    ctx.fillStyle = 'rgba(0,0,0,0.65)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 44px system-ui, sans-serif';
+    ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 10);
+    ctx.font = '22px system-ui, sans-serif';
+    ctx.fillText('Score ' + state.score + '. Press R to restart.', canvas.width / 2, canvas.height / 2 + 30);
+  }
+}
+
+// ---------- Live play: the only part that uses real time ----------
+let running = true, last = null, acc = 0;
+function frame(now) {
+  if (running) {
+    if (last === null) last = now;
+    acc += Math.min(1000, now - last);
+    last = now;
+    while (acc >= TICK_MS) { update(); acc -= TICK_MS; }
+    render();
+  }
+  requestAnimationFrame(frame);
+}
+
+const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+window.addEventListener('keydown', function (e) {
+  if (KEYS[e.key]) { heldDir = KEYS[e.key]; queuedDir = KEYS[e.key]; e.preventDefault(); }
+  if (e.key === 'r' || e.key === 'R') reset(Date.now());
+});
+window.addEventListener('keyup', function (e) {
+  if (KEYS[e.key] && heldDir === KEYS[e.key]) heldDir = null;
+});
+
+// ---------- The test hook: how a script sees and drives the game ----------
+window.__game = {
+  COLS: COLS, ROWS: ROWS, TICK_MS: TICK_MS,
+  getState: function () { return JSON.parse(JSON.stringify(state)); },
+  reset: function (seed) { reset(seed); },
+  pause: function () { running = false; },
+  resume: function () { last = null; acc = 0; running = true; },
+  input: function (dir) { queuedDir = dir; },      // move for the next step
+  step: function (n) {                             // advance n steps, no clock
+    for (let i = 0; i < (n || 1); i++) update();
+    render();
+    return window.__game.getState();
+  }
+};
+
+const seedParam = new URLSearchParams(location.search).get('seed');
+reset(seedParam !== null ? Number(seedParam) : Date.now());
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

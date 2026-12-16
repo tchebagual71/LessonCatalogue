@@ -1,0 +1,14 @@
+Web basics - my notes
+
+When you type an address, the browser first asks DNS to turn the name into an IP address.
+HTTP is the set of rules the browser and the server use to talk. HTTPS is HTTP with encryption.
+HTTP normally uses port 80. HTTPS normally uses port 443.
+A request has a method. GET asks for something. POST sends data to the server.
+Every response has a status code.
+200 means OK: the request worked.
+301 means the page moved permanently to a new address.
+404 means the server could not find that page.
+500 means something went wrong on the server.
+Codes that start with 4 mean the mistake is on the client side. Codes that start with 5 mean the problem is on the server side.
+A cookie is a small piece of data the server asks the browser to keep and send back on later requests.
+HTML is the structure of a page, CSS is how it looks, JavaScript is what it does.

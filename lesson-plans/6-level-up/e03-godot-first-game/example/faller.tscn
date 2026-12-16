@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://faller.gd" id="1_faller"]
+
+[sub_resource type="CircleShape2D" id="shape_faller"]
+radius = 14.0
+
+[node name="Faller" type="Area2D"]
+script = ExtResource("1_faller")
+
+[node name="Shape" type="Polygon2D" parent="."]
+color = Color(0.95, 0.3, 0.25, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape_faller")

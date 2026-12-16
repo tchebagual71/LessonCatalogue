@@ -1,0 +1,13 @@
+{
+  "name": "spark-yard-playtester",
+  "private": true,
+  "description": "A small web game and a robot that playtests it.",
+  "scripts": {
+    "test": "node --test",
+    "monkey": "node monkey.js game.html",
+    "monkey:buggy": "node monkey.js game-buggy.html"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

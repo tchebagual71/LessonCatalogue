@@ -1,0 +1,4 @@
+High score table: to do
+
+- show only the best few scores, not all of them
+- stop the same name being added twice

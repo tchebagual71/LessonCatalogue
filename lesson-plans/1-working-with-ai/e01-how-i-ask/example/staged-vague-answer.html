@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bill Splitter</title>
+<!--
+  STAGED FILE for the episode. This is the kind of answer a vague prompt
+  ("make me a bill splitter") gets. It runs, and it has the problems the
+  episode shows:
+    1. Each share is rounded on its own, so the shares do not always add up
+       to the total (100 between 3 gives 33.33 x 3 = 99.99).
+    2. Nothing checks the inputs: 0 people gives "Infinity", an empty bill
+       gives "NaN".
+    3. Nobody asked for a tip, so there is no tip.
+  Use bill-splitter.html for the working version.
+-->
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 40px; }
+  .card { background: white; max-width: 400px; margin: auto; padding: 24px; border-radius: 10px; }
+  input { width: 100%; font-size: 18px; padding: 8px; margin: 6px 0 14px; box-sizing: border-box; }
+  button { width: 100%; font-size: 18px; padding: 10px; background: #4caf50; color: white; border: none; border-radius: 6px; cursor: pointer; }
+  #result { font-size: 22px; margin-top: 18px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Bill Splitter</h1>
+  <label for="bill">Total bill</label>
+  <input id="bill" type="number" placeholder="0.00">
+  <label for="people">Number of people</label>
+  <input id="people" type="number" placeholder="2">
+  <button id="split">Split</button>
+  <div id="result"></div>
+</div>
+<script>
+document.getElementById("split").addEventListener("click", function () {
+  const bill = parseFloat(document.getElementById("bill").value);
+  const people = parseInt(document.getElementById("people").value);
+  const each = bill / people;
+  document.getElementById("result").textContent =
+    "Each person pays: " + each.toFixed(2);
+});
+</script>
+</body>
+</html>

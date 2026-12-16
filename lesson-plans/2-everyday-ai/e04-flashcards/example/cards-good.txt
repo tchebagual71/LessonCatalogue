@@ -1,0 +1,31 @@
+Q: What does DNS do when you type an address?
+A: It turns the name into an IP address.
+S: the browser first asks DNS to turn the name into an IP address
+
+Q: What is the difference between HTTP and HTTPS?
+A: HTTPS is HTTP with encryption.
+S: HTTPS is HTTP with encryption.
+
+Q: Which port does HTTPS normally use?
+A: 443
+S: HTTPS normally uses port 443.
+
+Q: Which request method sends data to the server?
+A: POST
+S: POST sends data to the server.
+
+Q: What does status code 301 mean?
+A: The page moved permanently to a new address.
+S: 301 means the page moved permanently to a new address.
+
+Q: What does status code 404 mean?
+A: The server could not find that page.
+S: 404 means the server could not find that page.
+
+Q: A status code starts with 5. Whose side is the problem on?
+A: The server side.
+S: Codes that start with 5 mean the problem is on the server side.
+
+Q: What is a cookie?
+A: A small piece of data the server asks the browser to keep and send back on later requests.
+S: A cookie is a small piece of data the server asks the browser to keep and send back on later requests.

@@ -1,0 +1,8 @@
+SAMPLE FILE FOR THE SCANNER. Everything below is fake.
+
+This is the kind of thing people paste into a chat to ask "why did this fail?"
+without noticing what is on line 7.
+
+2026-03-02 09:14:07 INFO  starting sync
+2026-03-02 09:14:08 DEBUG request headers: {"Authorization": "Bearer sk-FAKE-log-line-key-abcdef0123456789"}
+2026-03-02 09:14:09 ERROR sync failed: 401 Unauthorized

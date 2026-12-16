@@ -1,0 +1,21 @@
+# S5E02 chat commands. Minecraft Java Edition 26.4 (not Bedrock).
+# Type one line at a time in chat (press T). Lines that start with # are notes: do not type them.
+
+# After saving pack.mcmeta (segment 3):
+/reload
+/datapack list
+
+# Only if starter_pack is listed as available but not enabled:
+/datapack enable "file/starter_pack"
+
+# After saving hello.mcfunction (segment 5):
+/reload
+/function starter:hello
+
+# After saving party.mcfunction (segment 6):
+/reload
+/function starter:party
+
+# Switch the pack off and on again without deleting anything:
+/datapack disable "file/starter_pack"
+/datapack enable "file/starter_pack"

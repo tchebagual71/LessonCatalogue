@@ -1,0 +1,26 @@
+{
+  "recipes": [
+    {
+      "name": "Check A",
+      "vegetarian": true,
+      "main": "a",
+      "ingredients": [
+        {"item": "flour", "quantity": 200, "unit": "g"},
+        {"item": "eggs", "quantity": 2},
+        {"item": "milk", "quantity": 500, "unit": "ml"},
+        {"item": "rice", "quantity": 300, "unit": "g"}
+      ]
+    },
+    {
+      "name": "Check B",
+      "vegetarian": false,
+      "main": "b",
+      "ingredients": [
+        {"item": "flour", "quantity": 1, "unit": "cup"},
+        {"item": "Eggs", "quantity": 3},
+        {"item": "milk", "quantity": 1, "unit": "l"},
+        {"item": "rice", "quantity": 0.4, "unit": "kg"}
+      ]
+    }
+  ]
+}

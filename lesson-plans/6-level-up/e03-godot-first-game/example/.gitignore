@@ -1,0 +1,2 @@
+# Godot's import cache. The editor rebuilds it; never commit it.
+.godot/

@@ -1,0 +1,31 @@
+extends KinematicBody2D
+# STAGED: this is how an AI often answers when you do not say "Godot 4".
+# It is Godot 3 code. It does not run in Godot 4.
+# To stage the catch: copy all of this over the contents of player.gd, save,
+# and read the red errors. Then put the real player.gd back.
+
+export var speed = 320
+
+var velocity = Vector2.ZERO
+var alive = true
+
+
+func _physics_process(delta):
+	if not alive:
+		return
+
+	velocity = Vector2.ZERO
+	if Input.is_action_pressed("ui_right"):
+		velocity.x += 1
+	if Input.is_action_pressed("ui_left"):
+		velocity.x -= 1
+	if Input.is_action_pressed("ui_down"):
+		velocity.y += 1
+	if Input.is_action_pressed("ui_up"):
+		velocity.y -= 1
+
+	velocity = velocity.normalized() * speed
+	velocity = move_and_slide(velocity)
+
+	position.x = clamp(position.x, 18, 702)
+	position.y = clamp(position.y, 18, 522)

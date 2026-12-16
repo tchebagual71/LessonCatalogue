@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss Hopper</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e1b16; color: #cfe8d4;
+               font-family: system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center;
+         justify-content: center; gap: 10px; }
+  canvas { background: #173428; border-radius: 8px; max-width: 100%; }
+  p { margin: 0; font-size: 14px; opacity: 0.8; }
+</style>
+</head>
+<body>
+<canvas id="game" width="800" height="450"></canvas>
+<p>Move: arrow keys or A / D. Jump: Space. Restart: R.</p>
+<script>
+// ---- Feel. Change one number at a time, then play. ----
+const GRAVITY     = 1800;  // pixels per second, added to falling speed every second
+const MOVE_SPEED  = 220;   // pixels per second, left and right
+const JUMP_SPEED  = 620;   // upward speed at the moment you jump
+const JUMP_CUT    = 0.4;   // part of the upward speed you keep if you let go early
+const COYOTE_TIME = 0.10;  // seconds after walking off an edge when a jump still counts
+const JUMP_BUFFER = 0.12;  // seconds a jump press is remembered before you land
+const MAX_FALL    = 900;   // fastest falling speed, pixels per second
+
+// ---- Timing safety. Not feel: leave these alone. ----
+const SUBSTEP   = 1 / 120; // physics moves in slices no longer than this
+const MAX_FRAME = 0.05;    // a frame longer than this is treated as this long
+
+const WIDTH = 800, HEIGHT = 450;
+const SPAWN = { x: 40, y: 380 };
+
+const PLATFORMS = [
+  { x: 0,   y: 410, w: 330, h: 40 },   // ground, left
+  { x: 440, y: 410, w: 360, h: 40 },   // ground, right (the gap is a pit)
+  { x: 150, y: 330, w: 110, h: 14 },
+  { x: 300, y: 250, w: 120, h: 14 },
+  { x: 480, y: 180, w: 130, h: 8 },    // thin on purpose
+  { x: 640, y: 290, w: 30,  h: 120 },  // wall, too tall to jump from the ground
+];
+
+const state = {
+  player: { x: SPAWN.x, y: SPAWN.y, w: 24, h: 30, vx: 0, vy: 0,
+            onGround: false, coyote: 0, buffer: 0, jumpWasDown: false,
+            cutDone: false, facing: 1 },
+  input: { left: false, right: false, jump: false },
+  platforms: PLATFORMS,
+  falls: 0,
+  time: 0,
+};
+
+function respawn() {
+  const p = state.player;
+  p.x = SPAWN.x; p.y = SPAWN.y; p.vx = 0; p.vy = 0;
+  p.onGround = false; p.coyote = 0; p.buffer = 0; p.cutDone = false;
+}
+
+function overlaps(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+// One small slice of time. h is in seconds.
+function tick(h) {
+  const p = state.player, input = state.input;
+
+  // Coyote time: full while standing, counts down once you leave the ground.
+  p.coyote = p.onGround ? COYOTE_TIME : Math.max(0, p.coyote - h);
+
+  // Jump buffer: a fresh press is remembered for a moment.
+  if (input.jump && !p.jumpWasDown) p.buffer = JUMP_BUFFER;
+  else p.buffer = Math.max(0, p.buffer - h);
+  p.jumpWasDown = input.jump;
+
+  // Jump when a remembered press meets ground (or ground you just left).
+  if (p.buffer > 0 && p.coyote > 0) {
+    p.vy = -JUMP_SPEED;
+    p.buffer = 0; p.coyote = 0; p.cutDone = false;
+  }
+
+  // Variable height: not holding jump while rising cuts the rise short, once.
+  if (p.vy < 0 && !input.jump && !p.cutDone) {
+    p.vy *= JUMP_CUT;
+    p.cutDone = true;
+  }
+
+  p.vx = ((input.right ? 1 : 0) - (input.left ? 1 : 0)) * MOVE_SPEED;
+  if (p.vx !== 0) p.facing = Math.sign(p.vx);
+  p.vy = Math.min(p.vy + GRAVITY * h, MAX_FALL);
+
+  // Move sideways, then fix sideways overlaps only.
+  p.x += p.vx * h;
+  for (const s of state.platforms) {
+    if (!overlaps(p, s)) continue;
+    if (p.vx > 0) p.x = s.x - p.w;
+    else if (p.vx < 0) p.x = s.x + s.w;
+  }
+  p.x = Math.max(0, Math.min(WIDTH - p.w, p.x));
+
+  // Move up or down, then fix up-and-down overlaps only.
+  p.y += p.vy * h;
+  p.onGround = false;
+  for (const s of state.platforms) {
+    if (!overlaps(p, s)) continue;
+    if (p.vy > 0) { p.y = s.y - p.h; p.onGround = true; }
+    else if (p.vy < 0) p.y = s.y + s.h;
+    p.vy = 0;
+  }
+
+  if (p.y > HEIGHT + 100) { state.falls += 1; respawn(); }
+  state.time += h;
+}
+
+// Advance the game by dt seconds, in slices of at most SUBSTEP.
+function step(dt) {
+  while (dt > 1e-9) {
+    const h = Math.min(dt, SUBSTEP);
+    tick(h);
+    dt -= h;
+  }
+}
+
+// ---- Drawing ----
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+function draw() {
+  ctx.fillStyle = '#173428';
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.fillStyle = 'rgba(190, 230, 170, 0.12)';
+  for (let i = 0; i < 14; i++) {            // drifting spores, decoration only
+    const x = (i * 131 + state.time * (8 + i % 5)) % WIDTH;
+    const y = (i * 67 + Math.sin(state.time + i) * 12) % 380 + 20;
+    ctx.beginPath(); ctx.arc(x, y, 2 + i % 3, 0, Math.PI * 2); ctx.fill();
+  }
+  for (const s of state.platforms) {
+    ctx.fillStyle = '#4a3a2a';
+    ctx.fillRect(s.x, s.y, s.w, s.h);
+    ctx.fillStyle = '#6fbf5a';
+    ctx.fillRect(s.x, s.y, s.w, Math.min(5, s.h));
+  }
+  const p = state.player;
+  ctx.fillStyle = '#9be07a';
+  ctx.beginPath(); ctx.roundRect(p.x, p.y, p.w, p.h, 8); ctx.fill();
+  ctx.fillStyle = '#10201a';
+  const eye = p.x + p.w / 2 + p.facing * 4;
+  ctx.fillRect(eye - 5, p.y + 9, 3, 5);
+  ctx.fillRect(eye + 3, p.y + 9, 3, 5);
+  ctx.fillStyle = '#cfe8d4';
+  ctx.font = '14px system-ui, sans-serif';
+  ctx.fillText('Falls: ' + state.falls, 12, 22);
+}
+
+// ---- Keyboard ----
+const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
+               Space: 'jump', ArrowUp: 'jump', KeyW: 'jump' };
+addEventListener('keydown', (e) => {
+  if (e.code === 'KeyR') { state.falls = 0; respawn(); }
+  if (KEYS[e.code]) { state.input[KEYS[e.code]] = true; e.preventDefault(); }
+});
+addEventListener('keyup', (e) => {
+  if (KEYS[e.code]) { state.input[KEYS[e.code]] = false; e.preventDefault(); }
+});
+
+// ---- Test hook: lets a script (or you, in the console) drive the game. ----
+// Set __game.auto = false to stop the game moving by itself, then call step(dt).
+window.__game = {
+  state, step, respawn, auto: true,
+  constants: { GRAVITY, MOVE_SPEED, JUMP_SPEED, JUMP_CUT, COYOTE_TIME, JUMP_BUFFER,
+               MAX_FALL, SUBSTEP, MAX_FRAME },
+};
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, MAX_FRAME);
+  last = now;
+  if (window.__game.auto) step(dt);
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

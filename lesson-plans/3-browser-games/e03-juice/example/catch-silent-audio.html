@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Catcher (staged catch: sound set up before the first click)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #070b1c; }
+  body { display: flex; align-items: center; justify-content: center; }
+  /* The canvas is always 800 x 450 inside. CSS only stretches the picture. */
+  canvas {
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    display: block;
+    touch-action: none; /* a finger on the game moves the basket, not the page */
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="800" height="450"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+
+  // ---- Settings. Every speed is in pixels per SECOND, never per frame. ----
+  const BASKET_SPEED = 420;      // px per second
+  const STAR_RADIUS = 13;
+  const MAX_DT = 0.05;           // never simulate more than 1/20 s in one step
+  const START_LIVES = 3;
+
+  // Difficulty: each catch makes stars fall faster and arrive sooner, up to a limit.
+  const START_FALL_SPEED = 150;  // px per second
+  const MAX_FALL_SPEED = 460;
+  const FALL_SPEED_STEP = 8;     // added per catch
+  const START_SPAWN_EVERY = 1.0; // seconds between stars
+  const MIN_SPAWN_EVERY = 0.45;
+  const SPAWN_SHRINK = 0.97;     // multiplied in per catch
+
+  const RESTART_DELAY = 0.6;     // seconds the game over screen ignores input
+
+  // Juice: effects that change how the game feels and nothing about the rules.
+  const PARTICLES_PER_CATCH = 14;
+  const PARTICLE_LIFE = 0.55;    // seconds
+  const PARTICLE_GRAVITY = 520;  // px per second, per second
+  const SHAKE_TIME = 0.3;        // seconds
+  const SHAKE_SIZE = 10;         // px at the start of a shake
+  const PAUSE_BUTTON = { x: W / 2, y: 28, r: 18 };
+  const BEST_KEY = 'starCatcher.best';
+
+  // ---- State ----
+  // Everything that belongs to ONE round lives in this object, and newState() is the
+  // only place a round is created. Restarting replaces the whole object, so nothing
+  // from the last round can leak into the next one.
+  function newState(mode) {
+    return {
+      mode,                         // 'title', 'playing', 'paused' or 'gameover'
+      basket: { x: W / 2, y: H - 34, w: 96, h: 20 },
+      stars: [],                    // each star is { x, y }
+      score: 0,
+      lives: START_LIVES,
+      fallSpeed: START_FALL_SPEED,
+      spawnEvery: START_SPAWN_EVERY,
+      spawnTimer: 0,                // seconds since the last star appeared
+      lastSpawnX: W / 2,
+      overTimer: 0,                 // seconds since the round ended
+      newBest: false,
+      combo: 0,                     // catches in a row; raises the pitch of the catch sound
+      particles: [],                // each is { x, y, vx, vy, life }
+      shake: 0,                     // seconds of screen shake left
+    };
+  }
+
+  let state = newState('title');
+
+  // The one thing that is supposed to survive a restart, and a reload.
+  let best = loadBest();
+
+  function loadBest() {
+    try {
+      const n = Number(localStorage.getItem(BEST_KEY));
+      return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+    } catch (err) {
+      return 0;   // storage can be switched off; the game still works
+    }
+  }
+  function saveBest() {
+    try { localStorage.setItem(BEST_KEY, String(best)); } catch (err) { /* same */ }
+  }
+
+  // ---- Sound: made from scratch with the Web Audio API, so there are no files ----
+  // STAGED CATCH for the episode. This block is wrong on purpose.
+  // The AudioContext is created the moment the page loads, before any click or key.
+  // The browser creates it "suspended", and nothing here ever calls resume().
+  // The welcome jingle at the bottom of this file is asked for while it is suspended.
+  // The fixed version is star-catcher.html: create and resume inside unlockAudio(),
+  // called from the key and pointer handlers.
+  const audio = { ctx: null, master: null, muted: false, played: 0 };
+  audio.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  audio.master = audio.ctx.createGain();
+  audio.master.gain.value = 0.25;
+  audio.master.connect(audio.ctx.destination);
+
+  function unlockAudio() {
+    // Nothing to do: the context "already exists".
+  }
+
+  // One short note. An oscillator makes the pitch, a gain node shapes the volume.
+  // Every note gets a NEW oscillator: an oscillator can only be started once.
+  function tone(freq, duration, options = {}) {
+    if (!audio.ctx || audio.muted) return;
+    const { type = 'sine', delay = 0, slideTo = null, volume = 1 } = options;
+    try {
+      const t = audio.ctx.currentTime + delay;
+      const osc = audio.ctx.createOscillator();
+      const gain = audio.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + duration);
+      // Fade in over 10 ms and out by the end, or every note starts with a click.
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(volume, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+      osc.connect(gain);
+      gain.connect(audio.master);
+      osc.start(t);
+      osc.stop(t + duration + 0.02);
+      audio.played += 1;
+    } catch (err) {
+      console.warn('Sound is off:', err);
+    }
+  }
+
+  const sfx = {
+    start() {
+      tone(392, 0.12, { type: 'triangle' });
+      tone(523, 0.12, { type: 'triangle', delay: 0.1 });
+      tone(784, 0.2, { type: 'triangle', delay: 0.2 });
+    },
+    catchStar(combo) {
+      // Each catch in a row is one step higher, up to 12 steps.
+      const steps = Math.min(combo, 12);
+      tone(523 * Math.pow(2, steps / 12), 0.12, { type: 'triangle' });
+    },
+    miss() { tone(196, 0.28, { type: 'sawtooth', slideTo: 82, volume: 0.8 }); },
+    gameOver() {
+      tone(392, 0.18, { type: 'square', volume: 0.5 });
+      tone(311, 0.18, { type: 'square', volume: 0.5, delay: 0.18 });
+      tone(233, 0.4, { type: 'square', volume: 0.5, delay: 0.36 });
+    },
+    pause() { tone(440, 0.06, { type: 'sine', volume: 0.6 }); },
+  };
+
+  // ---- Moving between the modes ----
+  function startRound() {
+    state = newState('playing');
+    sfx.start();
+  }
+
+  function togglePause() {
+    if (state.mode === 'playing') { state.mode = 'paused'; sfx.pause(); }
+    else if (state.mode === 'paused') { state.mode = 'playing'; sfx.pause(); }
+  }
+
+  function endRound() {
+    state.mode = 'gameover';
+    state.overTimer = 0;
+    sfx.gameOver();
+    if (state.score > best) {
+      best = state.score;
+      state.newBest = true;
+      saveBest();
+    }
+  }
+
+  // One "go" action: Space, Enter, a click or a tap.
+  function pressGo() {
+    if (state.mode === 'title') startRound();
+    else if (state.mode === 'paused') togglePause();
+    else if (state.mode === 'gameover' && state.overTimer >= RESTART_DELAY) startRound();
+  }
+
+  const input = { left: false, right: false };
+
+  // ---- Input: keyboard ----
+  const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
+  window.addEventListener('keydown', (e) => {
+    unlockAudio();   // a key press is a user gesture, so sound is allowed from here on
+    if (KEYS[e.code]) { input[KEYS[e.code]] = true; e.preventDefault(); }
+    if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat) { pressGo(); e.preventDefault(); }
+    if ((e.code === 'KeyP' || e.code === 'Escape') && !e.repeat) togglePause();
+    if (e.code === 'KeyM' && !e.repeat) audio.muted = !audio.muted;
+    if (e.code === 'KeyI') debug.show = !debug.show;
+  });
+  window.addEventListener('keyup', (e) => {
+    if (KEYS[e.code]) input[KEYS[e.code]] = false;
+  });
+  // If the window loses focus while a key is down, keyup never arrives.
+  window.addEventListener('blur', () => { input.left = false; input.right = false; });
+  // Switching to another tab pauses the game instead of letting stars fall unseen.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.mode === 'playing') togglePause();
+  });
+
+  // ---- Input: mouse and touch (pointer events cover both) ----
+  function pointerToGameX(e) {
+    const box = canvas.getBoundingClientRect();
+    return (e.clientX - box.left) * (W / box.width);
+  }
+  function pointerToGameY(e) {
+    const box = canvas.getBoundingClientRect();
+    return (e.clientY - box.top) * (H / box.height);
+  }
+  function followPointer(e) {
+    if (state.mode === 'playing') state.basket.x = clampBasket(pointerToGameX(e));
+  }
+  function onPauseButton(e) {
+    const dx = pointerToGameX(e) - PAUSE_BUTTON.x;
+    const dy = pointerToGameY(e) - PAUSE_BUTTON.y;
+    return dx * dx + dy * dy <= (PAUSE_BUTTON.r + 8) * (PAUSE_BUTTON.r + 8);
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    unlockAudio();   // a click or tap is a user gesture too
+    if (state.mode === 'playing') {
+      if (onPauseButton(e)) togglePause();
+      else followPointer(e);
+    } else {
+      pressGo();
+    }
+  });
+  canvas.addEventListener('pointermove', followPointer);
+
+  function clampBasket(x) {
+    const half = state.basket.w / 2;
+    return Math.max(half, Math.min(W - half, x));
+  }
+
+  // ---- Update: move the world forward by dt seconds ----
+  function update(dt) {
+    if (state.mode === 'playing') {
+      updatePlaying(dt);
+      updateEffects(dt);
+    } else if (state.mode === 'gameover') {
+      state.overTimer += dt;
+      updateEffects(dt);   // let the last shake and sparks finish
+    }
+    // 'title' and 'paused' update nothing. That is all a pause is.
+  }
+
+  function updateEffects(dt) {
+    state.shake = Math.max(0, state.shake - dt);
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.life -= dt;
+      if (p.life <= 0) { state.particles.splice(i, 1); continue; }
+      p.vy += PARTICLE_GRAVITY * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+    }
+  }
+
+  function burst(x, y) {
+    for (let i = 0; i < PARTICLES_PER_CATCH; i++) {
+      const angle = -Math.PI * Math.random();          // anywhere in the upper half
+      const speed = 90 + Math.random() * 220;
+      state.particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: PARTICLE_LIFE * (0.6 + Math.random() * 0.4),
+      });
+    }
+  }
+
+  function updatePlaying(dt) {
+    const basket = state.basket;
+
+    let direction = 0;
+    if (input.left) direction -= 1;
+    if (input.right) direction += 1;
+    basket.x = clampBasket(basket.x + direction * BASKET_SPEED * dt);
+
+    state.spawnTimer += dt;
+    if (state.spawnTimer >= state.spawnEvery) {
+      state.spawnTimer -= state.spawnEvery;
+      spawnStar(nextSpawnX(), -STAR_RADIUS);
+    }
+
+    // Walk the list backwards so removing a star does not skip the next one.
+    for (let i = state.stars.length - 1; i >= 0; i--) {
+      const star = state.stars[i];
+      star.y += state.fallSpeed * dt;
+
+      if (touchesBasket(star)) {
+        state.stars.splice(i, 1);
+        state.score += 1;
+        burst(star.x, state.basket.y - state.basket.h / 2);
+        sfx.catchStar(state.combo);
+        state.combo += 1;
+        state.fallSpeed = Math.min(MAX_FALL_SPEED, state.fallSpeed + FALL_SPEED_STEP);
+        state.spawnEvery = Math.max(MIN_SPAWN_EVERY, state.spawnEvery * SPAWN_SHRINK);
+      } else if (star.y - STAR_RADIUS > H) {
+        state.stars.splice(i, 1);
+        state.lives -= 1;
+        state.combo = 0;
+        state.shake = SHAKE_TIME;
+        if (state.lives <= 0) { endRound(); return; }
+        sfx.miss();
+      }
+    }
+  }
+
+  // Keep it fair: the next star is never farther sideways from the last one than the
+  // basket can travel before it lands.
+  function nextSpawnX() {
+    const reach = BASKET_SPEED * state.spawnEvery * 0.8;
+    const lo = Math.max(STAR_RADIUS, state.lastSpawnX - reach);
+    const hi = Math.min(W - STAR_RADIUS, state.lastSpawnX + reach);
+    return lo + Math.random() * (hi - lo);
+  }
+
+  function spawnStar(x, y) {
+    state.stars.push({ x, y });
+    state.lastSpawnX = x;
+  }
+
+  function touchesBasket(star) {
+    const b = state.basket;
+    const closeSideways = Math.abs(star.x - b.x) <= b.w / 2 + STAR_RADIUS * 0.5;
+    const top = b.y - b.h / 2;
+    const reachedRim = star.y + STAR_RADIUS >= top;
+    const notPastIt = star.y - STAR_RADIUS <= b.y + b.h / 2;
+    return closeSideways && reachedRim && notPastIt;
+  }
+
+  // ---- Draw: paint one picture of the current state ----
+  function draw() {
+    // Screen shake: slide the whole world by a small random amount that fades out.
+    // The text on top is drawn after restore(), so it stays still and readable.
+    ctx.save();
+    if (state.shake > 0 && !effects.reducedMotion) {
+      const strength = SHAKE_SIZE * (state.shake / SHAKE_TIME);
+      ctx.translate((Math.random() * 2 - 1) * strength, (Math.random() * 2 - 1) * strength);
+    }
+    drawBackground();
+    for (const star of state.stars) drawStar(star.x, star.y, STAR_RADIUS, '#ffd84a');
+    drawBasket();
+    drawParticles();
+    ctx.restore();
+
+    if (state.mode !== 'title') drawHud();
+    if (state.mode === 'title') drawTitle();
+    if (state.mode === 'paused') drawPaused();
+    if (state.mode === 'gameover') drawGameOver();
+    if (debug.show) drawDebug();
+  }
+
+  // Some people get motion sick from shake and set "reduce motion" on their device.
+  const effects = {
+    reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  };
+
+  function drawParticles() {
+    for (const p of state.particles) {
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life / (PARTICLE_LIFE * 0.5)));
+      ctx.fillStyle = '#fff3b0';
+      ctx.fillRect(p.x - 2.5, p.y - 2.5, 5, 5);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawBackground() {
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#0b1030');
+    sky.addColorStop(1, '#27215a');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Tiny background dots. Positions come from a formula so they never move.
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    for (let i = 0; i < 60; i++) {
+      ctx.fillRect((i * 137) % W, (i * 89) % (H - 70), 2, 2);
+    }
+
+    // The ground. It is drawn wider than the screen so a shake shows no gap, and it
+    // flashes red for the length of a shake.
+    ctx.fillStyle = '#141236';
+    ctx.fillRect(-20, H - 14, W + 40, 40);
+    if (state.shake > 0) {
+      ctx.fillStyle = 'rgba(255, 70, 70, ' + (0.8 * state.shake / SHAKE_TIME).toFixed(3) + ')';
+      ctx.fillRect(-20, H - 14, W + 40, 40);
+    }
+  }
+
+  function drawStar(x, y, r, color) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const radius = i % 2 === 0 ? r : r * 0.45;
+      const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+      ctx.lineTo(x + Math.cos(angle) * radius, y + Math.sin(angle) * radius);
+    }
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function drawBasket() {
+    const b = state.basket;
+    const top = b.y - b.h / 2;
+    ctx.fillStyle = '#ff8a5c';
+    ctx.beginPath();
+    ctx.moveTo(b.x - b.w / 2, top);
+    ctx.lineTo(b.x + b.w / 2, top);
+    ctx.lineTo(b.x + b.w / 2 - 12, top + b.h);
+    ctx.lineTo(b.x - b.w / 2 + 12, top + b.h);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#ffd0b8';
+    ctx.fillRect(b.x - b.w / 2, top, b.w, 4);
+  }
+
+  function drawHud() {
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 24px system-ui, sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText('Score ' + state.score, 16, 14);
+
+    ctx.font = '16px system-ui, sans-serif';
+    ctx.fillStyle = '#c9c6f5';
+    ctx.fillText('Best ' + best, 16, 44);
+
+    // Lives: one small star each, top right. Lost lives are drawn dim.
+    for (let i = 0; i < START_LIVES; i++) {
+      const color = i < state.lives ? '#ff8a5c' : 'rgba(255,255,255,0.18)';
+      drawStar(W - 26 - i * 30, 28, 11, color);
+    }
+
+    // Pause button (for touch screens; the keyboard uses P or Escape).
+    if (state.mode === 'playing') {
+      const p = PAUSE_BUTTON;
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(p.x - 7, p.y - 8, 5, 16);
+      ctx.fillRect(p.x + 2, p.y - 8, 5, 16);
+    }
+
+    if (audio.muted) {
+      ctx.font = '16px system-ui, sans-serif';
+      ctx.fillStyle = '#c9c6f5';
+      ctx.textAlign = 'right';
+      ctx.fillText('Sound off (M)', W - 16, 48);
+    }
+  }
+
+  function drawPaused() {
+    dimScreen();
+    centerText('Paused', 190, 'bold 56px system-ui, sans-serif', '#ffffff');
+    centerText('Press P, Space or tap to carry on', 250,
+      'bold 22px system-ui, sans-serif', '#ffd84a');
+    centerText('M turns sound ' + (audio.muted ? 'on' : 'off'), 290,
+      '16px system-ui, sans-serif', '#c9c6f5');
+  }
+
+  function dimScreen() {
+    ctx.fillStyle = 'rgba(7, 11, 28, 0.72)';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function centerText(text, y, font, color) {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, W / 2, y);
+  }
+
+  function drawTitle() {
+    dimScreen();
+    drawStar(W / 2, 108, 30, '#ffd84a');
+    centerText('Star Catcher', 178, 'bold 56px system-ui, sans-serif', '#ffffff');
+    centerText('Catch the stars. Miss three and the night is over.', 232,
+      '20px system-ui, sans-serif', '#c9c6f5');
+    centerText('Press Space or tap to start', 300, 'bold 22px system-ui, sans-serif', '#ffd84a');
+    centerText('Move: arrow keys, A and D, mouse or finger.  Pause: P.  Sound: M', 340,
+      '16px system-ui, sans-serif', '#c9c6f5');
+    if (best > 0) centerText('Best ' + best, 388, '18px system-ui, sans-serif', '#ffffff');
+  }
+
+  function drawGameOver() {
+    dimScreen();
+    centerText('Game over', 140, 'bold 56px system-ui, sans-serif', '#ffffff');
+    centerText('You caught ' + state.score + (state.score === 1 ? ' star' : ' stars'), 204,
+      '26px system-ui, sans-serif', '#ffd84a');
+    centerText(state.newBest ? 'New best!' : 'Best ' + best, 246,
+      '20px system-ui, sans-serif', state.newBest ? '#9ef7c2' : '#c9c6f5');
+    if (state.overTimer >= RESTART_DELAY) {
+      centerText('Press Space or tap to play again', 318,
+        'bold 22px system-ui, sans-serif', '#ffffff');
+    }
+  }
+
+  // ---- Debug readout: press I ----
+  const debug = { show: false };
+
+  function drawDebug() {
+    ctx.fillStyle = '#9ef7c2';
+    ctx.font = '16px ui-monospace, Menlo, Consolas, monospace';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    const lines = [
+      'mode ' + state.mode,
+      'stars ' + state.stars.length,
+      'fall ' + Math.round(state.fallSpeed) + ' px/s',
+      'spawn every ' + state.spawnEvery.toFixed(2) + ' s',
+      'particles ' + state.particles.length,
+      'audio ' + (audio.ctx ? audio.ctx.state : 'not created yet'),
+    ];
+    lines.forEach((line, i) => ctx.fillText(line, W - 16, H - 22 - (lines.length - 1 - i) * 20));
+  }
+
+  // ---- The game loop ----
+  let last = performance.now();
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min((now - last) / 1000, MAX_DT);
+    last = now;
+    if (!hook.manual) update(dt);
+    draw();
+  }
+
+  // ---- Test hook. Only here so automated tests can drive the game. ----
+  // Set manual = true and the loop stops calling update; step(dt) calls it instead.
+  // state and best are getters because a restart replaces the state object.
+  const hook = {
+    get state() { return state; },
+    get best() { return best; },
+    input,
+    debug,
+    audio,
+    effects,
+    manual: false,
+    step(dt) { update(dt); },
+    spawnStar,
+    pressGo,
+    togglePause,
+    unlockAudio,
+    sfx,
+  };
+  window.__game = hook;
+
+  requestAnimationFrame(frame);
+
+  // Welcome jingle on the title screen. Asked for before any user gesture.
+  sfx.start();
+})();
+</script>
+</body>
+</html>

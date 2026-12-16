@@ -1,0 +1,6 @@
+SAMPLE FILE FOR THE SCANNER. Everything below is fake.
+
+Things to do this week
+- fix the login page
+- the staging token is rk-FAKE00000000000000000000 (FAKE), ask Sam for the new one
+- book the room for Thursday

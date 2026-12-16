@@ -1,0 +1,51 @@
+extends Node2D
+# STAGED: the Godot 3 version of main.gd, as an AI often writes it when the
+# prompt does not name the engine version. It does not run in Godot 4.
+# To stage: copy all of this over the contents of main.gd, save, read the errors,
+# then put the real main.gd back.
+
+const FALLER_SCENE = preload("res://faller.tscn")
+
+export var shard_chance = 0.35
+
+var score = 0
+var game_over = false
+
+onready var player = $Player
+onready var score_label = $HUD/ScoreLabel
+onready var message_label = $HUD/MessageLabel
+
+
+func _ready():
+	randomize()
+	message_label.hide()
+	$SpawnTimer.connect("timeout", self, "_on_spawn_timer_timeout")
+
+
+func _on_spawn_timer_timeout():
+	var faller = FALLER_SCENE.instance()
+	faller.is_shard = randf() < shard_chance
+	faller.position = Vector2(rand_range(24, 696), -24)
+	faller.connect("body_entered", self, "_on_faller_body_entered", [faller])
+	add_child(faller)
+
+
+func _on_faller_body_entered(body, faller):
+	if game_over or body != player:
+		return
+	if faller.is_shard:
+		score += 1
+		score_label.text = "Score: " + str(score)
+		faller.queue_free()
+	else:
+		end_game()
+
+
+func end_game():
+	game_over = true
+	player.alive = false
+	$SpawnTimer.stop()
+	message_label.text = "Hit!  Final score: " + str(score)
+	message_label.show()
+	yield(get_tree().create_timer(1.0), "timeout")
+	get_tree().reload_current_scene()

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Worlds from a seed</title>
+<style>
+  body { margin: 0; background: #14161c; color: #e6e3da; font: 16px/1.4 system-ui, sans-serif;
+         display: flex; flex-direction: column; align-items: center; }
+  h1 { font-size: 20px; margin: 14px 0 8px; font-weight: 600; }
+  .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; justify-content: center; }
+  input[type=text] { font: inherit; padding: 6px 10px; width: 220px; background: #0d0f13;
+         color: #ffd87a; border: 1px solid #4a4f5e; border-radius: 4px; }
+  button { font: inherit; padding: 6px 14px; background: #2f3442; color: #e6e3da;
+         border: 1px solid #4a4f5e; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #3b4254; }
+  canvas { background: #0d0f13; border: 1px solid #4a4f5e; image-rendering: pixelated; }
+  #status { margin: 8px 0 14px; min-height: 1.4em; }
+  #status.bad { color: #ff7a6b; font-weight: 600; }
+  #status.ok { color: #9ad08a; }
+</style>
+</head>
+<body>
+<h1>Worlds from a seed</h1>
+<div class="bar">
+  <label for="seed">Seed</label>
+  <input id="seed" type="text" value="lantern" autocomplete="off" spellcheck="false">
+  <button id="go">Generate</button>
+  <button id="new">New seed</button>
+  <label><input id="dist" type="checkbox"> Show distance from start</label>
+</div>
+<canvas id="view" width="896" height="560"></canvas>
+<div id="status"></div>
+
+<script>
+"use strict";
+
+// ---------------------------------------------------------------- settings
+const W = 64, H = 40, TILE = 14;          // grid size in tiles, tile size in pixels
+const WALL = 0, FLOOR = 1;
+const PLACE_TRIES = 80;
+
+// ------------------------------------------------- seeded random numbers
+// The browser's built-in random function cannot be given a seed, so we carry
+// our own tiny generator.
+// hashSeed turns any text into a 32-bit number (FNV-1a). makeRng (mulberry32)
+// returns a function that gives the same sequence of 0..1 numbers every time
+// it starts from the same number.
+function hashSeed(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function makeRng(seedNumber) {
+  let a = seedNumber >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ------------------------------------------------------------- generator
+// Everything random below comes from `rng`. One stray call to the built-in
+// random function and the same seed stops giving the same map.
+function generate(seedText) {
+  const rng = makeRng(hashSeed(String(seedText)));
+  const int = (lo, hi) => lo + Math.floor(rng() * (hi - lo + 1));   // lo..hi inclusive
+  const tiles = new Uint8Array(W * H);                              // all WALL
+  const rooms = [];
+
+  // 1. Drop rooms at random; skip any that would touch one already placed.
+  const wanted = int(6, 11);
+  for (let i = 0; i < PLACE_TRIES && rooms.length < wanted; i++) {
+    const w = int(5, 11), h = int(4, 8);
+    const x = int(1, W - w - 1), y = int(1, H - h - 1);
+    const touches = rooms.some(r =>
+      x - 1 <= r.x + r.w && x + w + 1 >= r.x && y - 1 <= r.y + r.h && y + h + 1 >= r.y);
+    if (touches) continue;
+    rooms.push({ x, y, w, h, cx: x + (w >> 1), cy: y + (h >> 1) });
+    for (let ty = y; ty < y + h; ty++)
+      for (let tx = x; tx < x + w; tx++) tiles[ty * W + tx] = FLOOR;
+  }
+
+  // 2. Corridors. Each new room joins the nearest room that is ALREADY joined,
+  //    so the joined group grows one room at a time and nothing is left out.
+  const joined = [0];
+  const waiting = rooms.map((_, i) => i).slice(1);
+  while (waiting.length) {
+    let best = null;
+    for (const a of waiting) for (const b of joined) {
+      const d = Math.abs(rooms[a].cx - rooms[b].cx) + Math.abs(rooms[a].cy - rooms[b].cy);
+      if (!best || d < best.d) best = { a, b, d };
+    }
+    carveCorridor(tiles, rooms[best.a], rooms[best.b], rng() < 0.5);
+    joined.push(best.a);
+    waiting.splice(waiting.indexOf(best.a), 1);
+  }
+
+  // 3. Start in the first room; exit in the room farthest away on foot.
+  const start = { x: rooms[0].cx, y: rooms[0].cy };
+  const dist = floodFill(tiles, start);
+  let exitRoom = rooms[0];
+  for (const r of rooms)
+    if (dist[r.cy * W + r.cx] > dist[exitRoom.cy * W + exitRoom.cx]) exitRoom = r;
+  const exit = { x: exitRoom.cx, y: exitRoom.cy };
+
+  return { seed: String(seedText), w: W, h: H, tiles, rooms, start, exit };
+}
+
+// An L-shaped corridor between two room centres. `acrossFirst` picks the bend.
+function carveCorridor(tiles, a, b, acrossFirst) {
+  const across = (y, x1, x2) => {
+    for (let x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) tiles[y * W + x] = FLOOR;
+  };
+  const down = (x, y1, y2) => {
+    for (let y = Math.min(y1, y2); y <= Math.max(y1, y2); y++) tiles[y * W + x] = FLOOR;
+  };
+  if (acrossFirst) { across(a.cy, a.cx, b.cx); down(b.cx, a.cy, b.cy); }
+  else             { down(a.cx, a.cy, b.cy); across(b.cy, a.cx, b.cx); }
+}
+
+// ------------------------------------------------------------ flood fill
+// Walk outward from `from`, one step at a time, like water spreading.
+// Returns, for every tile, how many steps away it is (-1 = never reached).
+function floodFill(tiles, from) {
+  const dist = new Int32Array(W * H).fill(-1);
+  const queue = [from.y * W + from.x];
+  dist[queue[0]] = 0;
+  for (let head = 0; head < queue.length; head++) {
+    const at = queue[head], x = at % W, y = (at - x) / W;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      const next = ny * W + nx;
+      if (tiles[next] !== FLOOR || dist[next] !== -1) continue;
+      dist[next] = dist[at] + 1;
+      queue.push(next);
+    }
+  }
+  return dist;
+}
+
+// The connectivity check: is every room, the exit and every floor tile reachable?
+function check(map) {
+  const dist = floodFill(map.tiles, map.start);
+  const unreachableRooms = [];
+  map.rooms.forEach((r, i) => { if (dist[r.cy * W + r.cx] === -1) unreachableRooms.push(i); });
+  let floor = 0, reached = 0, farthest = 0;
+  for (let i = 0; i < map.tiles.length; i++) {
+    if (map.tiles[i] !== FLOOR) continue;
+    floor++;
+    if (dist[i] !== -1) { reached++; if (dist[i] > farthest) farthest = dist[i]; }
+  }
+  const exitReachable = dist[map.exit.y * W + map.exit.x] !== -1;
+  return {
+    ok: unreachableRooms.length === 0 && exitReachable && reached === floor,
+    rooms: map.rooms.length, unreachableRooms, exitReachable,
+    floor, reached, farthest, exitSteps: dist[map.exit.y * W + map.exit.x], dist,
+  };
+}
+
+// The map as text: '#' wall, '.' floor, 'S' start, 'E' exit. Handy for comparing.
+function mapToText(map) {
+  let out = "";
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      if (x === map.start.x && y === map.start.y) out += "S";
+      else if (x === map.exit.x && y === map.exit.y) out += "E";
+      else out += map.tiles[y * W + x] === FLOOR ? "." : "#";
+    }
+    out += "\n";
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- drawing
+const canvas = document.getElementById("view");
+const ctx = canvas.getContext("2d");
+const seedBox = document.getElementById("seed");
+const statusLine = document.getElementById("status");
+const distBox = document.getElementById("dist");
+let current = null;
+
+function draw(map, result) {
+  ctx.fillStyle = "#0d0f13";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x;
+    if (map.tiles[i] !== FLOOR) continue;
+    if (result.dist[i] === -1) ctx.fillStyle = "#b5362b";                 // cut off: red
+    else if (distBox.checked) {
+      const t = result.farthest ? result.dist[i] / result.farthest : 0;   // near = light, far = dark
+      ctx.fillStyle = `hsl(${200 - 160 * t}, 55%, ${68 - 30 * t}%)`;
+    } else ctx.fillStyle = "#c9c2ae";
+    ctx.fillRect(x * TILE, y * TILE, TILE - 1, TILE - 1);
+  }
+  marker(map.start, "#3fa34d", "S");
+  marker(map.exit, "#e0a526", "E");
+}
+function marker(at, colour, letter) {
+  ctx.fillStyle = colour;
+  ctx.fillRect(at.x * TILE - 2, at.y * TILE - 2, TILE + 3, TILE + 3);
+  ctx.fillStyle = "#14161c";
+  ctx.font = "bold 12px system-ui, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(letter, at.x * TILE + TILE / 2 - 0.5, at.y * TILE + TILE / 2 + 0.5);
+}
+
+function show() {
+  const map = generate(seedBox.value);
+  const result = check(map);
+  current = { map, result };
+  draw(map, result);
+  if (result.ok) {
+    statusLine.className = "ok";
+    statusLine.textContent = `Seed "${map.seed}": ${result.rooms} rooms, all reachable. ` +
+      `Exit is ${result.exitSteps} steps from the start.`;
+  } else {
+    statusLine.className = "bad";
+    statusLine.textContent = `Seed "${map.seed}": BROKEN MAP. ` +
+      `${result.unreachableRooms.length} of ${result.rooms} rooms cut off` +
+      (result.exitReachable ? "." : ", exit unreachable.");
+  }
+}
+
+// Picking a NEW seed is the one place the clock may be used: it happens
+// before generate() and the seed it picks is shown, so the map can be remade.
+let seedCounter = 0;
+function newSeed() {
+  seedBox.value = String(hashSeed(String(Date.now()) + ":" + (seedCounter++)) % 1000000);
+  show();
+}
+
+document.getElementById("go").addEventListener("click", show);
+document.getElementById("new").addEventListener("click", newSeed);
+distBox.addEventListener("change", show);
+seedBox.addEventListener("keydown", e => { if (e.key === "Enter") show(); });
+
+window.Dungeon = { generate, check, mapToText, floodFill, hashSeed, makeRng, current: () => current };
+show();
+</script>
+</body>
+</html>

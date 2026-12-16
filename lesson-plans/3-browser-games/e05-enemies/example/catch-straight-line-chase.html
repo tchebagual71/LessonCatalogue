@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Maze (staged bug: straight-line chase)</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #0b0d14; color: #c9cfdd;
+    font-family: system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  canvas { background: #11141d; border: 2px solid #2a3042; }
+  p { margin: 10px 0 0; font-size: 14px; }
+</style>
+</head>
+<body>
+<canvas id="game" width="800" height="600"></canvas>
+<p><strong>Staged bug version: the chase ignores the map.</strong> Arrow keys or WASD to move. Collect every lantern to open the exit. Stay out of sight. R restarts. B shows the path numbers.</p>
+
+<script>
+// ---------------------------------------------------------------
+// 1. THE WORLD IS DATA
+// One number per tile. Change the numbers and the level changes.
+//   0 = floor   1 = wall   2 = lantern   3 = exit   4 = player start
+// Read it as MAP[row][col]: row (down) first, then column (across).
+// ---------------------------------------------------------------
+const TILE = 40;            // size of one tile in pixels
+
+const MAP = [
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  [1, 4, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1],
+  [1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+  [1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+  [1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1],
+  [1, 0, 0, 0, 1, 0, 0, 1, 2, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1],
+  [1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1],
+  [1, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1],
+  [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1],
+  [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
+  [1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1],
+  [1, 0, 1, 2, 0, 0, 1, 0, 1, 2, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1],
+  [1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1],
+  [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 3, 1],
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+];
+
+const FLOOR = 0, WALL = 1, LANTERN = 2, EXIT = 3, START = 4;
+const ROWS = MAP.length;
+const COLS = MAP[0].length;
+
+const PLAYER_SIZE = 24;     // smaller than a tile, so turning into corridors is forgiving
+const PLAYER_SPEED = 170;   // pixels per second
+
+// Enemies are data too. Each one has a route: a list of [col, row] tiles it
+// walks between, in order, then back to the first.
+const ENEMIES = [
+  { route: [[5, 7], [14, 7]] },
+  { route: [[18, 1], [18, 5], [14, 5]] },
+  { route: [[7, 9], [11, 9], [11, 13]] },
+];
+
+const ENEMY_SIZE = 26;
+const PATROL_SPEED = 70;    // pixels per second
+const CHASE_SPEED = 135;    // slower than the player, so you can get away
+const RETURN_SPEED = 90;
+const SIGHT_TILES = 6;      // how far an enemy sees along a corridor
+const GIVE_UP_AFTER = 2.5;  // seconds without seeing you before it gives up
+
+// STAGED BUG (this file exists to show the catch in the episode).
+// In this version a chasing enemy heads straight for the player and never
+// looks at the map. Change false to true to see the usual "quick fix":
+// the enemy now stops at walls, and grinds against them instead.
+const CHASE_STOPS_AT_WALLS = false;
+
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+// ---------------------------------------------------------------
+// 2. STATE: everything that changes while you play
+// ---------------------------------------------------------------
+const state = {
+  level: [],                // a working copy of MAP (lanterns get removed from it)
+  player: { x: 0, y: 0 },   // top-left corner of the player's square, in pixels
+  input: { up: false, down: false, left: false, right: false },
+  lanterns: 0,              // collected so far
+  total: 0,                 // lanterns in the level
+  exitOpen: false,
+  won: false,
+  caught: false,
+  enemies: [],              // filled in by reset() from ENEMIES
+  showPaths: false,         // B key: draw the path numbers
+  time: 0,                  // seconds played
+};
+
+function reset() {
+  // Copy the map row by row, so collecting lanterns never changes MAP itself.
+  state.level = MAP.map(row => row.slice());
+  state.lanterns = 0;
+  state.total = 0;
+  state.exitOpen = false;
+  state.won = false;
+  state.caught = false;
+  state.time = 0;
+  state.input.up = state.input.down = state.input.left = state.input.right = false;
+
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const tile = state.level[row][col];
+      if (tile === LANTERN) state.total++;
+      if (tile === START) {
+        // Centre the player in the start tile, then turn the tile into floor.
+        state.player.x = col * TILE + (TILE - PLAYER_SIZE) / 2;
+        state.player.y = row * TILE + (TILE - PLAYER_SIZE) / 2;
+        state.level[row][col] = FLOOR;
+      }
+    }
+  }
+
+  // Put every enemy on the first tile of its route, patrolling.
+  state.enemies = ENEMIES.map(data => {
+    const [col, row] = data.route[0];
+    return {
+      route: data.route,
+      waypoint: 0,                       // which route tile it is heading for
+      state: 'patrol',                   // 'patrol', 'chase' or 'return'
+      lostFor: 0,                        // seconds since it last saw the player
+      x: col * TILE + TILE / 2,          // CENTRE of the enemy, in pixels
+      y: row * TILE + TILE / 2,
+      col: col, row: row,                // the tile it is walking to right now
+    };
+  });
+}
+
+// ---------------------------------------------------------------
+// 3. FROM PIXELS TO TILES
+// ---------------------------------------------------------------
+// Which tile is under this pixel? Anything outside the map counts as wall.
+function tileAt(px, py) {
+  const col = Math.floor(px / TILE);
+  const row = Math.floor(py / TILE);
+  if (row < 0 || row >= ROWS || col < 0 || col >= COLS) return WALL;
+  return state.level[row][col];           // row first, then column
+}
+
+function isSolid(tile) {
+  return tile === WALL || (tile === EXIT && !state.exitOpen);
+}
+
+// Would the player's square, with its top-left corner at (x, y), overlap
+// anything solid? Check ALL FOUR corners of the square, not just one.
+function hitsWall(x, y) {
+  const right = x + PLAYER_SIZE - 1;
+  const bottom = y + PLAYER_SIZE - 1;
+  return isSolid(tileAt(x, y)) ||          // top-left
+         isSolid(tileAt(right, y)) ||      // top-right
+         isSolid(tileAt(x, bottom)) ||     // bottom-left
+         isSolid(tileAt(right, bottom));   // bottom-right
+}
+
+// ---------------------------------------------------------------
+// 4. ENEMIES
+// ---------------------------------------------------------------
+function playerCell() {
+  return {
+    col: Math.floor((state.player.x + PLAYER_SIZE / 2) / TILE),
+    row: Math.floor((state.player.y + PLAYER_SIZE / 2) / TILE),
+  };
+}
+
+// Enemies may stand on any tile that is not a wall and not the exit.
+function canWalk(col, row) {
+  if (row < 0 || row >= ROWS || col < 0 || col >= COLS) return false;
+  const tile = state.level[row][col];
+  return tile !== WALL && tile !== EXIT;
+}
+
+const NEIGHBOURS = [[1, 0], [-1, 0], [0, 1], [0, -1]];   // right, left, down, up
+
+// BREADTH-FIRST SEARCH.
+// Returns a grid the same shape as the map. Each walkable tile holds the
+// number of steps from that tile to the target tile. Walls hold -1.
+// It works like water spreading: the target is 0, the tiles next to it are 1,
+// the tiles next to those are 2, and so on until every tile is reached.
+function distanceMap(targetCol, targetRow) {
+  const dist = MAP.map(row => row.map(() => -1));
+  if (!canWalk(targetCol, targetRow)) return dist;
+  dist[targetRow][targetCol] = 0;
+  const queue = [[targetCol, targetRow]];      // tiles waiting to spread further
+  while (queue.length > 0) {
+    const [col, row] = queue.shift();          // take the OLDEST tile in the queue
+    for (const [dc, dr] of NEIGHBOURS) {
+      const nc = col + dc, nr = row + dr;
+      if (canWalk(nc, nr) && dist[nr][nc] === -1) {     // walkable and not numbered yet
+        dist[nr][nc] = dist[row][col] + 1;
+        queue.push([nc, nr]);
+      }
+    }
+  }
+  return dist;
+}
+
+// One step of the shortest path: the neighbour tile with a smaller number.
+// Returns null if you are already there, or there is no way through.
+function nextStep(col, row, dist) {
+  const here = dist[row][col];
+  if (here <= 0) return null;
+  for (const [dc, dr] of NEIGHBOURS) {
+    const nc = col + dc, nr = row + dr;
+    if (canWalk(nc, nr) && dist[nr][nc] === here - 1) return { col: nc, row: nr };
+  }
+  return null;
+}
+
+// Line of sight: same row or same column, close enough, and no wall between.
+function canSee(enemy) {
+  const ec = Math.floor(enemy.x / TILE), er = Math.floor(enemy.y / TILE);
+  const p = playerCell();
+  if (er === p.row && Math.abs(ec - p.col) <= SIGHT_TILES) {
+    for (let col = Math.min(ec, p.col); col <= Math.max(ec, p.col); col++) {
+      if (state.level[er][col] === WALL) return false;
+    }
+    return true;
+  }
+  if (ec === p.col && Math.abs(er - p.row) <= SIGHT_TILES) {
+    for (let row = Math.min(er, p.row); row <= Math.max(er, p.row); row++) {
+      if (state.level[row][ec] === WALL) return false;
+    }
+    return true;
+  }
+  return false;
+}
+
+// Is the enemy standing exactly on the route tile it is heading for?
+function atWaypoint(enemy) {
+  const [col, row] = enemy.route[enemy.waypoint];
+  return enemy.x === col * TILE + TILE / 2 && enemy.y === row * TILE + TILE / 2;
+}
+
+// THE STATE MACHINE: the only place an enemy changes state.
+//   patrol -> chase    when it sees the player
+//   chase  -> return   when it has not seen the player for GIVE_UP_AFTER seconds
+//   return -> chase    when it sees the player again
+//   return -> patrol   when it is back on its route
+function updateEnemyState(enemy, dt) {
+  const sees = canSee(enemy);
+  if (enemy.state === 'patrol') {
+    if (sees) { enemy.state = 'chase'; enemy.lostFor = 0; }
+  } else if (enemy.state === 'chase') {
+    if (sees) enemy.lostFor = 0;
+    else enemy.lostFor += dt;
+    if (enemy.lostFor >= GIVE_UP_AFTER) enemy.state = 'return';
+  } else if (enemy.state === 'return') {
+    if (sees) { enemy.state = 'chase'; enemy.lostFor = 0; }
+    else if (atWaypoint(enemy)) enemy.state = 'patrol';
+  }
+}
+
+// Called when the enemy is standing in the middle of a tile.
+// Picks the next tile to walk to, one tile away, and never a wall.
+function chooseNextTile(enemy) {
+  let target;
+  if (enemy.state === 'chase') {
+    target = playerCell();
+  } else {
+    if (atWaypoint(enemy)) {
+      if (enemy.state === 'return') return null;   // home: wait to be switched to patrol
+      enemy.waypoint = (enemy.waypoint + 1) % enemy.route.length;   // aim for the next one
+    }
+    const [col, row] = enemy.route[enemy.waypoint];
+    target = { col, row };
+  }
+  return nextStep(enemy.col, enemy.row, distanceMap(target.col, target.row));
+}
+
+// STAGED BUG: would the enemy's square, centred on (x, y), overlap a wall?
+function enemyHitsWall(x, y) {
+  const half = ENEMY_SIZE / 2;
+  return !canWalk(Math.floor((x - half) / TILE), Math.floor((y - half) / TILE)) ||
+         !canWalk(Math.floor((x + half - 1) / TILE), Math.floor((y - half) / TILE)) ||
+         !canWalk(Math.floor((x - half) / TILE), Math.floor((y + half - 1) / TILE)) ||
+         !canWalk(Math.floor((x + half - 1) / TILE), Math.floor((y + half - 1) / TILE));
+}
+
+// STAGED BUG: head straight for the player. No tiles, no path.
+function chaseInAStraightLine(enemy, dt) {
+  const dx = state.player.x + PLAYER_SIZE / 2 - enemy.x;
+  const dy = state.player.y + PLAYER_SIZE / 2 - enemy.y;
+  const length = Math.hypot(dx, dy);
+  if (length === 0) return;
+  const moveX = dx / length * CHASE_SPEED * dt;
+  const moveY = dy / length * CHASE_SPEED * dt;
+  if (!CHASE_STOPS_AT_WALLS) {
+    enemy.x += moveX;
+    enemy.y += moveY;
+  } else {
+    if (!enemyHitsWall(enemy.x + moveX, enemy.y)) enemy.x += moveX;
+    if (!enemyHitsWall(enemy.x, enemy.y + moveY)) enemy.y += moveY;
+  }
+  // Remember the tile it is on, so it can try to walk home afterwards.
+  enemy.col = Math.floor(enemy.x / TILE);
+  enemy.row = Math.floor(enemy.y / TILE);
+}
+
+function moveEnemy(enemy, dt) {
+  if (enemy.state === 'chase') { chaseInAStraightLine(enemy, dt); return; }
+  const speed = enemy.state === 'chase' ? CHASE_SPEED
+              : enemy.state === 'return' ? RETURN_SPEED : PATROL_SPEED;
+  let budget = speed * dt;                     // pixels it may move this step
+  while (budget > 0) {
+    const tx = enemy.col * TILE + TILE / 2;    // middle of the tile it is walking to
+    const ty = enemy.row * TILE + TILE / 2;
+    const gap = Math.hypot(tx - enemy.x, ty - enemy.y);
+    if (gap > budget) {                        // not there yet: move towards it
+      enemy.x += (tx - enemy.x) / gap * budget;
+      enemy.y += (ty - enemy.y) / gap * budget;
+      break;
+    }
+    enemy.x = tx;                              // arrived: land exactly on the middle
+    enemy.y = ty;
+    budget -= gap;
+    const next = chooseNextTile(enemy);
+    if (!next) break;                          // nowhere to go right now
+    enemy.col = next.col;
+    enemy.row = next.row;
+  }
+}
+
+function touchesPlayer(enemy) {
+  const half = ENEMY_SIZE / 2;
+  const p = state.player;
+  return enemy.x - half < p.x + PLAYER_SIZE && enemy.x + half > p.x &&
+         enemy.y - half < p.y + PLAYER_SIZE && enemy.y + half > p.y;
+}
+
+// ---------------------------------------------------------------
+// 5. UPDATE: move the game forward by dt seconds
+// ---------------------------------------------------------------
+function step(dt) {
+  if (state.won || state.caught) return;
+  state.time += dt;
+
+  let dx = (state.input.right ? 1 : 0) - (state.input.left ? 1 : 0);
+  let dy = (state.input.down ? 1 : 0) - (state.input.up ? 1 : 0);
+  if (dx !== 0 && dy !== 0) {              // diagonal: keep the same overall speed
+    dx *= Math.SQRT1_2;
+    dy *= Math.SQRT1_2;
+  }
+
+  // Move one axis at a time. If you are pushing into a wall diagonally,
+  // the blocked axis is cancelled and the other one still slides you along.
+  const p = state.player;
+  const newX = p.x + dx * PLAYER_SPEED * dt;
+  if (!hitsWall(newX, p.y)) p.x = newX;
+  const newY = p.y + dy * PLAYER_SPEED * dt;
+  if (!hitsWall(p.x, newY)) p.y = newY;
+
+  // What is under the middle of the player?
+  const centreX = p.x + PLAYER_SIZE / 2;
+  const centreY = p.y + PLAYER_SIZE / 2;
+  const col = Math.floor(centreX / TILE);
+  const row = Math.floor(centreY / TILE);
+  const tile = state.level[row][col];
+
+  if (tile === LANTERN) {
+    state.level[row][col] = FLOOR;         // remove it from the working copy
+    state.lanterns++;
+    if (state.lanterns === state.total) state.exitOpen = true;
+  }
+  if (tile === EXIT && state.exitOpen) state.won = true;
+
+  for (const enemy of state.enemies) {
+    updateEnemyState(enemy, dt);
+    moveEnemy(enemy, dt);
+    if (touchesPlayer(enemy) && !state.won) state.caught = true;
+  }
+}
+
+// ---------------------------------------------------------------
+// 6. DRAW: paint the state. Drawing never changes the state.
+// ---------------------------------------------------------------
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  for (let row = 0; row < ROWS; row++) {
+    for (let col = 0; col < COLS; col++) {
+      const tile = state.level[row][col];
+      const x = col * TILE;
+      const y = row * TILE;
+
+      if (tile === WALL) {
+        ctx.fillStyle = '#4b5578';
+        ctx.fillRect(x, y, TILE, TILE);
+        ctx.fillStyle = '#6673a3';           // lighter top edge, so walls read as blocks
+        ctx.fillRect(x, y, TILE, 6);
+      } else {
+        ctx.fillStyle = (row + col) % 2 === 0 ? '#1b2030' : '#1e2436';
+        ctx.fillRect(x, y, TILE, TILE);
+      }
+
+      if (tile === LANTERN) {
+        const bob = Math.sin(state.time * 3 + col) * 2;
+        ctx.fillStyle = 'rgba(255, 200, 80, 0.25)';
+        ctx.beginPath();
+        ctx.arc(x + TILE / 2, y + TILE / 2 + bob, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffc850';
+        ctx.fillRect(x + TILE / 2 - 5, y + TILE / 2 - 7 + bob, 10, 14);
+        ctx.fillStyle = '#7a5a1c';
+        ctx.fillRect(x + TILE / 2 - 6, y + TILE / 2 - 10 + bob, 12, 3);
+      }
+
+      if (tile === EXIT) {
+        ctx.fillStyle = state.exitOpen ? '#3fd68a' : '#6b3a3a';
+        ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8);
+        ctx.fillStyle = '#0b0d14';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(state.exitOpen ? 'EXIT' : 'SHUT', x + TILE / 2, y + TILE / 2);
+      }
+    }
+  }
+
+  // Player
+  const p = state.player;
+  ctx.fillStyle = '#7fd4ff';
+  ctx.fillRect(p.x, p.y, PLAYER_SIZE, PLAYER_SIZE);
+  ctx.fillStyle = '#0b0d14';
+  ctx.fillRect(p.x + 6, p.y + 8, 4, 4);
+  ctx.fillRect(p.x + 14, p.y + 8, 4, 4);
+
+  // Enemy bodies go under the darkness, so you only see them up close.
+  for (const enemy of state.enemies) {
+    ctx.fillStyle = enemy.state === 'chase' ? '#e0524d' : '#8d4f7a';
+    ctx.fillRect(enemy.x - ENEMY_SIZE / 2, enemy.y - ENEMY_SIZE / 2, ENEMY_SIZE, ENEMY_SIZE);
+  }
+
+  // Darkness with a circle of light around the player.
+  // Each lantern you collect makes the circle bigger.
+  const cx = p.x + PLAYER_SIZE / 2;
+  const cy = p.y + PLAYER_SIZE / 2;
+  const radius = 170 + state.lanterns * 45;
+  const dark = ctx.createRadialGradient(cx, cy, radius * 0.35, cx, cy, radius);
+  dark.addColorStop(0, 'rgba(5, 6, 12, 0)');
+  dark.addColorStop(1, 'rgba(5, 6, 12, 0.8)');
+  ctx.fillStyle = dark;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Enemy eyes glow through the dark. The mark above shows the state.
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = 'bold 18px system-ui, sans-serif';
+  for (const enemy of state.enemies) {
+    ctx.fillStyle = enemy.state === 'chase' ? '#ff6a5e' : '#f2d36b';
+    ctx.fillRect(enemy.x - 8, enemy.y - 5, 5, 5);
+    ctx.fillRect(enemy.x + 3, enemy.y - 5, 5, 5);
+    if (enemy.state === 'chase') ctx.fillText('!', enemy.x, enemy.y - 24);
+    if (enemy.state === 'return') ctx.fillText('?', enemy.x, enemy.y - 24);
+  }
+
+  // B key: show the numbers the enemies follow (steps to reach the player).
+  if (state.showPaths) {
+    const p = playerCell();
+    const dist = distanceMap(p.col, p.row);
+    ctx.font = '13px system-ui, sans-serif';
+    ctx.fillStyle = '#9fe8b0';
+    for (let row = 0; row < ROWS; row++) {
+      for (let col = 0; col < COLS; col++) {
+        if (dist[row][col] >= 0) {
+          ctx.fillText(dist[row][col], col * TILE + TILE / 2, row * TILE + TILE / 2);
+        }
+      }
+    }
+  }
+
+  // Heads-up display
+  ctx.fillStyle = '#ffe9b0';
+  ctx.font = 'bold 18px system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('Lanterns ' + state.lanterns + ' / ' + state.total, 12, TILE / 2);
+  ctx.textAlign = 'right';
+  ctx.fillText(state.exitOpen ? 'Exit is open' : 'Exit is shut', canvas.width - 12, TILE / 2);
+
+  if (state.caught) {
+    ctx.fillStyle = 'rgba(5, 6, 12, 0.75)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#ff8a80';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 44px system-ui, sans-serif';
+    ctx.fillText('Caught', canvas.width / 2, canvas.height / 2 - 20);
+    ctx.font = '20px system-ui, sans-serif';
+    ctx.fillText('Press R to try again.', canvas.width / 2, canvas.height / 2 + 28);
+  }
+
+  if (state.won) {
+    ctx.fillStyle = 'rgba(5, 6, 12, 0.75)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#ffe9b0';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 44px system-ui, sans-serif';
+    ctx.fillText('You made it out', canvas.width / 2, canvas.height / 2 - 20);
+    ctx.font = '20px system-ui, sans-serif';
+    ctx.fillText(state.time.toFixed(1) + ' seconds. Press R to play again.',
+                 canvas.width / 2, canvas.height / 2 + 28);
+  }
+}
+
+// ---------------------------------------------------------------
+// 7. INPUT
+// ---------------------------------------------------------------
+const KEYS = {
+  ArrowUp: 'up', KeyW: 'up',
+  ArrowDown: 'down', KeyS: 'down',
+  ArrowLeft: 'left', KeyA: 'left',
+  ArrowRight: 'right', KeyD: 'right',
+};
+
+window.addEventListener('keydown', event => {
+  if (event.code === 'KeyR') reset();
+  if (event.code === 'KeyB') state.showPaths = !state.showPaths;
+  const direction = KEYS[event.code];
+  if (direction) {
+    state.input[direction] = true;
+    event.preventDefault();                // stop the arrow keys scrolling the page
+  }
+});
+
+window.addEventListener('keyup', event => {
+  const direction = KEYS[event.code];
+  if (direction) state.input[direction] = false;
+});
+
+// ---------------------------------------------------------------
+// 8. THE LOOP
+// ---------------------------------------------------------------
+// Test hook. The game does not need this to run. It is here so an automated
+// test (or you, in the browser console) can read the state and move time
+// forward by hand: set __game.auto = false, then call __game.step(1 / 60).
+const game = {
+  state, step, reset, draw, hitsWall, tileAt, MAP, TILE, PLAYER_SIZE,
+  ENEMIES, distanceMap, nextStep, canSee,
+  auto: true,
+};
+window.__game = game;
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 1 / 30);   // never take a huge step
+  last = now;
+  if (game.auto) step(dt);
+  draw();
+  requestAnimationFrame(frame);
+}
+
+reset();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

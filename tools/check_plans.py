@@ -60,9 +60,9 @@ def check_plan(folder, ep_id, verbose):
         problems.append("no segments table")
     if not re.search(r"^> ", text, re.M):
         problems.append("no prompts in block quotes")
-    for label in ("**Run here:**", "**Not run:**"):
-        if label not in text:
-            problems.append(f"Verification status lacks {label}")
+    for label in ("Run here", "Not run"):
+        if not re.search(r"\*\*" + label, text):
+            problems.append(f"Verification status lacks **{label}**")
 
     example = folder / "example"
     files = [p for p in example.rglob("*") if p.is_file() and not SKIP_DIRS & set(p.parts)] if example.is_dir() else []

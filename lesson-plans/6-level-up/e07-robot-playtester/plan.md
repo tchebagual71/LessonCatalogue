@@ -353,8 +353,8 @@ hit in a test that then checks game state is suspect. To prove it, run the same 
 20 times and count.
 
 The fix: pause the game and call `step(5)`. Five steps is five steps on any machine,
-and the whole suite takes about 2 seconds instead of about 15 seconds of sleeping for
-this one check.
+and all eight tests take about 2 seconds, where 20 attempts of the sleeping test took
+about 15.
 
 If it does not happen on the day: `tests/flaky-example.js` is the staged version; say
 on camera that it is staged. Measured while writing this plan, on one machine:

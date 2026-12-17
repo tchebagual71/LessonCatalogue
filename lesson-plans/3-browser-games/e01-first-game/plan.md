@@ -352,9 +352,9 @@ over screen and a restart, and find out why the second game is often broken.
   30, 60 and 120 steps per second; the staged file covers twice the distance at 120
   steps per second as at 60; with the real loop and a real held key the measured speed
   is about 420 px/s with and without F in the fixed file and halves with F in the
-  staged file; the mouse moves the basket. Separately, every step of "Test it on
-  camera" was run once by script with real key and mouse input, with the results
-  quoted there. `screenshot.png` was taken from that run at 1280 by 720.
+  staged file; the mouse moves the basket. Separately, the steps of "Test it on
+  camera" were run once by script with real key and mouse input, with the results
+  quoted there, except the near-miss step, which is covered by the unit test only. `screenshot.png` was taken from that run at 1280 by 720.
 - **Not run:** a real 120 Hz or 144 Hz screen. The 120 case was simulated by stepping
   the game 120 times per second and by the F key at 60; confirm on a fast screen if
   you have one, and say on camera which you are showing. A real phone or tablet: touch

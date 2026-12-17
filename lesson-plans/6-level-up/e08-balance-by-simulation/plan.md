@@ -114,7 +114,7 @@ formula, simulation, exact. You point at the first row: the formula says 20 ches
 average, 10,000 fake players say 12.83, and exact arithmetic says 12.83. Then the last
 row: the formula says 7.7% of players get nothing; the real number is zero. You say:
 the formula was confident and tidy and wrong on every row. Here is how to check any
-game rule yourself in about forty lines of Python.
+game rule yourself with a short Python script.
 
 ## Segments
 
@@ -126,7 +126,7 @@ game rule yourself in about forty lines of Python.
 | 4 | 6:30-8:30 | AI chat, then `compare_claims.py` output | The catch. Ask the AI for the formula instead of a simulation. It answers fast and confidently. Put its numbers next to the simulation. When two answers disagree, do not pick the one that sounds smarter: find out | Send P2. Run `python compare_claims.py`. Send P3 with the two numbers |
 | 5 | 8:30-10:00 | `exact.py`, tests in the terminal | A third opinion with no randomness: exact arithmetic. Simulation and exact agree; the formula is the odd one out. The tests pin this down. Mention the simulation bug from writing the plan | Send P4. Run `python exact.py`, then `python -m unittest discover -s tests` |
 | 6 | 10:00-11:15 | Terminal: seeds and player counts | Same seed, same numbers. New seed, slightly different. With 100 players the numbers jump around; with 10,000 they settle. Noise shrinks with the square root of the players | Run `python loot.py --seed 7`, then `--players 100 --seed 1` and `--players 100 --seed 2`, showing only the top lines |
-| 7 | 11:15-12:45 | Terminal: the sweep table | Now do the designer's job. Suppose pity should be a rare safety net. Change one number, run again. The table shows the cost of each choice: pity at 20 gives away 44% more legendaries than no pity | Run `python loot.py --pity 30`, then `python loot.py --sweep`, then `python loot.py --pity 46` |
+| 7 | 11:15-12:45 | Terminal: the sweep table | Now do the designer's job. Suppose pity should be a rare safety net. Change one number, run again. The table shows the cost of each choice: pity at 20 hands out over 40% more legendaries than no pity (3.59 against 2.48) | Run `python loot.py --pity 30`, then `python loot.py --sweep`, then `python loot.py --pity 46` |
 | 8 | 12:45-13:30 | The sweep table | The one idea. Viewer challenge. Next episode | Say the closing lines |
 
 ## Prompts

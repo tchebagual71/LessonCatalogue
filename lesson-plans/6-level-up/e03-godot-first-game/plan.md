@@ -140,7 +140,7 @@ game window in this project is 720 by 540.
 4. Add a `Timer`, turn on Autostart, connect its `timeout` signal in the Node panel to
    your script, print something each time. That is signals.
 5. Import the reference project (`example/project.godot`), press F5, play it, then
-   read the three scripts. They are about 110 lines in total.
+   read the three scripts. They are about 120 lines in total.
 6. Stage the catch once (see "The catch") so the error panel is familiar.
 
 ## Before you film

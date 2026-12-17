@@ -1,0 +1,34 @@
+/* Moss Hopper: page layout and menu. The game itself is drawn by js/game.js. */
+html, body { margin: 0; height: 100%; background: #0e1b16; color: #cfe8d4;
+             font-family: system-ui, sans-serif; }
+body { display: flex; flex-direction: column; align-items: center;
+       justify-content: center; gap: 10px; }
+header { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+/* As big as fits: never wider than the screen, never taller than the space left. */
+#stage { position: relative; width: min(800px, 100vw, calc((100vh - 90px) * 16 / 9)); }
+canvas { display: block; width: 100%; height: auto; background: #173428; border-radius: 8px; }
+#menu { position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 10px;
+        background: rgba(10, 24, 18, 0.88); border-radius: 8px; overflow: auto; }
+#menu[hidden] { display: none; }
+#menu h1 { margin: 0 0 6px; font-size: 30px; }
+#menu button { font: inherit; font-size: 17px; min-width: 260px; padding: 9px 16px;
+               border: 0; border-radius: 6px; background: #6fbf5a; color: #0e1b16;
+               cursor: pointer; }
+#menu button:disabled { background: #44524a; color: #a9b8ad; cursor: not-allowed; }
+#menu .problems { margin: -4px 0 4px; padding: 0 24px; max-width: 560px;
+                  font-size: 13px; color: #ffb4a8; list-style: none; text-align: center; }
+p { margin: 0; font-size: 14px; opacity: 0.8; }
+
+/* Touch buttons: only on screens you touch (phones, tablets). */
+#touch { display: none; }
+@media (pointer: coarse) {
+  #touch { display: flex; justify-content: space-between; width: min(800px, 100vw);
+           padding: 0 10px; box-sizing: border-box; }
+  #touch button { font: inherit; font-size: 22px; min-width: 76px; height: 60px; margin: 0 4px;
+                  border: 0; border-radius: 12px; background: #2c5a44; color: #cfe8d4;
+                  touch-action: none; user-select: none; -webkit-user-select: none; }
+  #touch button.down { background: #6fbf5a; color: #0e1b16; }
+  #stage { width: min(800px, 100vw, calc((100vh - 150px) * 16 / 9)); }
+  .keys-help { display: none; }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- STAGED CATCH for the episode. Two paths in this file are wrong on purpose:
+     the game script starts with a slash, and the icon in the page header is spelled
+     Icon.svg while the file is icon.svg. The working site is moss-hopper-site. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss Hopper (staged catch)</title>
+<meta name="description" content="A small platformer that runs in your browser.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><img src="img/Icon.svg" alt="" width="28" height="28"> Moss Hopper</header>
+<div id="stage">
+  <canvas id="game" width="800" height="450"></canvas>
+  <div id="menu"></div>
+</div>
+<div id="touch">
+  <span><button data-key="left" aria-label="Left">&#9664;</button><button data-key="right" aria-label="Right">&#9654;</button></span>
+  <button data-key="jump">Jump</button>
+</div>
+<p class="keys-help">Move: arrow keys or A / D. Jump: Space. Restart: R. Level select: Esc.</p>
+
+<!-- ==== LEVELS. This block is data, not code. Add a level by adding an object. ====
+  The world is 800 wide and 450 tall. x grows to the right, y grows DOWNWARD.
+  platforms: rectangles. x, y is the top-left corner; w, h is the size.
+  spawn and goal: a point ON TOP of a platform (y equals that platform's y).
+-->
+<script type="application/json" id="levels">
+[
+  {
+    "name": "First Steps",
+    "spawn": { "x": 50, "y": 410 },
+    "goal":  { "x": 740, "y": 410 },
+    "platforms": [
+      { "x": 0,   "y": 410, "w": 300, "h": 40 },
+      { "x": 400, "y": 410, "w": 400, "h": 40 },
+      { "x": 540, "y": 370, "w": 60,  "h": 40 }
+    ]
+  },
+  {
+    "name": "The Climb",
+    "spawn": { "x": 50, "y": 410 },
+    "goal":  { "x": 730, "y": 120 },
+    "platforms": [
+      { "x": 0,   "y": 410, "w": 800, "h": 40 },
+      { "x": 140, "y": 330, "w": 110, "h": 14 },
+      { "x": 300, "y": 255, "w": 110, "h": 14 },
+      { "x": 470, "y": 185, "w": 110, "h": 14 },
+      { "x": 640, "y": 120, "w": 140, "h": 14 }
+    ]
+  },
+  {
+    "name": "Stepping Stones",
+    "spawn": { "x": 50, "y": 410 },
+    "goal":  { "x": 750, "y": 260 },
+    "platforms": [
+      { "x": 0,   "y": 410, "w": 140, "h": 40 },
+      { "x": 230, "y": 380, "w": 70,  "h": 14 },
+      { "x": 390, "y": 340, "w": 70,  "h": 14 },
+      { "x": 550, "y": 300, "w": 70,  "h": 14 },
+      { "x": 690, "y": 260, "w": 110, "h": 14 }
+    ]
+  }
+]
+</script>
+
+<script src="/js/game.js"></script>
+</body>
+</html>

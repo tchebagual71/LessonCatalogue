@@ -342,8 +342,8 @@ why the first thing that script must learn is to do nothing.
     (grand net 1,964.64; 45 genuine transactions), independent of the cleaner.
 - **Not run:** Windows and macOS; opening the CSV files in a spreadsheet app (check
   that yours shows `cleaned.csv` dates as dates and does not reformat them on screen);
-  a file with a byte-order mark (the script opens with `utf-8-sig`, not tested with
-  such a file); any real bank export. Real exports have other column names: the script
+  any real bank export. (A copy of the sample with a byte-order mark added in front
+  was run once by hand and gave the same counts; there is no test for it.) Real exports have other column names: the script
   needs columns called Date, Description, Category and Amount and stops with a clear
   message otherwise. No AI assistant was used to produce these files, so no prompt was
   tried against a live assistant.

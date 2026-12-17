@@ -370,7 +370,8 @@ to design levels and check whether they can be finished.
   leaves the player standing; a drop at `MAX_FALL` with 1/30 s steps lands on the 8 px
   platform; a simple driver climbs ground, low, middle and thin platforms; the pit
   respawns and counts a fall; (separately, by a one-off script) a jump pressed four
-  frames after walking off the ledge above the pit clears the pit, as in the cold open; real key presses move and jump; no console errors. On
+  frames after walking off the ledge above the pit clears the pit, as in the cold
+  open; real key presses move and jump; no console errors. On
   `catch-both-axes-at-once.html`: walks through the wall to x 776; a jump at the wall
   ends on top of it at y 260; `step(0.5)` and a real 0.6 s freeze each add a fall; no
   console errors. `screenshot.png` was taken from the reference at 1280 by 720.

@@ -91,6 +91,14 @@ def check_doc(text):
         elif len(loop.split()) > MAX_LOOP_WORDS:
             problems.append(f"core loop is {len(loop.split())} words: keep it to {MAX_LOOP_WORDS}")
 
+    for item in bullets(body.get("Win and lose", "")):
+        label, _, rest = item.partition(":")
+        if label in ("Win", "Lose") and not rest.strip():
+            problems.append(f"'{label}' condition is empty")
+    labels = [i.partition(":")[0] for i in bullets(body.get("Win and lose", ""))]
+    if "Win and lose" in body and not ("Win" in labels and "Lose" in labels):
+        problems.append("win and lose needs one 'Win:' line and one 'Lose:' line")
+
     verbs = bullets(body.get("Player verbs", ""))
     if "Player verbs" in body and not 1 <= len(verbs) <= MAX_VERBS:
         problems.append(f"{len(verbs)} player verbs: need 1 to {MAX_VERBS}")

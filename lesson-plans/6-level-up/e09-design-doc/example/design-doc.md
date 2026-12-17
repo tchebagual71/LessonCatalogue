@@ -32,23 +32,22 @@ directions.
 
 ## Not in this version
 
-- A narrow-beam mode with longer reach: a third verb, wait until two verbs are fun.
-- Storms, fog and waves: weather is content, and there is no game to put it in yet.
-- Different boat types: one boat with one speed range first.
-- Upgrades, score multipliers, a shop: nothing to spend on until the loop is proven.
-- Sound and art beyond simple shapes: last task, only if Sunday has time left.
-- Phone controls: keyboard only this weekend.
+- A narrow-beam mode with longer reach: that is a third verb; two must be fun first.
+- Storms and fog: weather is content, and there is no game to put it in yet.
+- Different boat types: one kind of boat first.
+- Upgrades and a shop: nothing to spend on until the loop is proven.
+- Art beyond simple shapes, and phone controls.
 
 ## Risks
 
 - Aiming one beam at slow boats may be a chore, not a game. Test: build only the beam
-  and three boats from a list, no scoring, and play for two minutes. If I do not want
-  a second go, change the idea before building anything else.
+  and three boats, no scoring, and play for two minutes. If I do not want a second go,
+  change the idea before building anything else.
 - "Is the boat inside the beam" is angle maths, which goes wrong at the edges. Test:
-  place boats straight up, far left and far right, and check each lights up only when
-  the cone covers it.
-- The night may be too easy or impossible. Test: the arrival list is data, so tune it
-  by editing numbers, and time one full night.
+  boats straight up, far left and far right each light up only when the cone covers
+  them.
+- The night may be too easy or impossible. Test: play one full night, then tune by
+  editing the arrival list.
 
 ## Build first
 

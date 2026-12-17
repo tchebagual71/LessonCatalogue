@@ -68,6 +68,7 @@ const read = name => fs.readFileSync(path.join(dir, name), "utf8");
   assert.strictEqual(await page.locator(".fact").count(), 28);
   assert.strictEqual(await page.locator(".fact.checked").count(), 0);
   ok("staged plan: 28 facts all unverified; the impossible 11:10 arrival is caught; day 1 looks fine");
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: path.join(dir, "screenshot.png") });
 
   // --- correcting a wrong fact uncovers a second timing problem ---

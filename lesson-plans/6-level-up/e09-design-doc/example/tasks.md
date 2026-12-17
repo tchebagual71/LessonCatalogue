@@ -60,5 +60,5 @@ Order: riskiest first, playable as early as possible.
 
 ## Parked (not this weekend)
 
-Narrow-beam mode, weather, boat types, upgrades, phone controls. See "Not in this
+Narrow-beam mode, weather, boat types, upgrades, better art, phone controls. See "Not in this
 version" in the design doc. A parked idea goes here, not into the task list.

@@ -1,0 +1,101 @@
+{
+  "title": "Space and Earth (the AI draft after fixing; set checked to true as you confirm each one)",
+  "questions": [
+    {
+      "category": "Space and Earth",
+      "question": "Which planet is closest to the Sun?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Earth"
+      ],
+      "answer": "Mercury",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "How many moons does Mars have?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "4"
+      ],
+      "answer": "2",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "What is the largest desert in the world?",
+      "options": [
+        "Sahara",
+        "Gobi",
+        "Antarctica",
+        "Arabian Desert"
+      ],
+      "answer": "Antarctica",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "Which country's flag is two horizontal stripes, white on top and red below?",
+      "options": [
+        "Poland",
+        "Indonesia",
+        "Brazil",
+        "India"
+      ],
+      "answer": "Poland",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "What is the chemical symbol for gold?",
+      "options": [
+        "Au",
+        "Ag",
+        "Gd",
+        "Go"
+      ],
+      "answer": "Au",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "Which is the largest ocean on Earth?",
+      "options": [
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean"
+      ],
+      "answer": "Pacific Ocean",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "How many bits are in one byte?",
+      "options": [
+        "8",
+        "16",
+        "32",
+        "4"
+      ],
+      "answer": "8",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "What is the capital of Canada?",
+      "options": [
+        "Ottawa",
+        "Toronto",
+        "Vancouver",
+        "Montreal"
+      ],
+      "answer": "Ottawa",
+      "checked": false
+    }
+  ]
+}

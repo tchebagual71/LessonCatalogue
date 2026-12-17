@@ -359,7 +359,11 @@ until you click.
 - **Not run:** a human playing it for feel; the difficulty numbers are reasoned and
   machine-checked, not playtested by a person, so play a few rounds and adjust the
   constants if it is too easy or too hard. Browsers other than Chromium. A real phone.
-  How your browser scopes localStorage for files opened from disk. The two-loops
+  How your browser scopes localStorage for files opened from disk. In
+  the S2E04 tests, headless Chromium lost saved data on about 1 reload in 15 for a
+  page opened as a file and on none when the page was served locally, so check that
+  your best score survives several reloads in your own browser before filming; if it
+  does not, run `python -m http.server` in the folder and open the page from there. The two-loops
   variant of the restart bug.
 - **Depends on the AI's answer:** all five prompts. Whether P3's restart is broken
   decides whether segment 5 uses your file or the staged one. If the AI works speed

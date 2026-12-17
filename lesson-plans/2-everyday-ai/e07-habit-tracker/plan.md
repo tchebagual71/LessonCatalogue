@@ -398,6 +398,9 @@ you let AI write the questions.
     and best 12/6/5, the two-click remove, a name containing HTML shown as plain text,
     and no console errors. On the staged page the same script fails 2 checks: "evening
     of the same day: still ticked" and "after a missed day: streak 0" (got 2).
+  - Steps 1-6 of "Test it on camera" and the cold open (12 to 13, reload, 23:59, then
+    00:01) were also run literally on the working page in headless Chromium, time zone
+    Chicago; the expected results in those steps are what the page showed.
   - A separate browser run of both pages in the Berlin, Los Angeles and Tokyo time
     zones confirmed what the plan says the staged bug looks like on each side of UTC:
     behind UTC the evening shows "Mark done today" after a morning tick; ahead of UTC

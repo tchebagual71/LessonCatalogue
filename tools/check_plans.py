@@ -47,7 +47,12 @@ def check_plan(folder, ep_id, verbose):
     if not plan.is_file():
         return ["plan.md is missing"]
     text = plan.read_text()
-    found = [l[3:].strip() for l in text.splitlines() if l.startswith("## ")]
+    found, fenced = [], False
+    for l in text.splitlines():
+        if l.lstrip().startswith("```"):
+            fenced = not fenced
+        elif not fenced and l.startswith("## "):
+            found.append(l[3:].strip())
     if found != HEADINGS:
         missing = [h for h in HEADINGS if h not in found]
         problems.append("headings differ from TEMPLATE.md" + (f" (missing: {', '.join(missing)})" if missing else " (order or extras)"))

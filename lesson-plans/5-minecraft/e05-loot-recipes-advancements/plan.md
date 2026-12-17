@@ -511,8 +511,9 @@ mini-game with a start, a timer, random coin drops, a stop and a score.
     checks in `check_pack.py` only compare against the names the track's notes record
     for 26.4.
   - `treasure.json`, `eat_cookie.json` and `cookie_power.mcfunction` are lessons mc-09
-    and mc-10 unchanged. `wand.mcfunction`, and the load and tick lines for the wand,
-    are lesson mc-11 unchanged. New here: `recipe/wand.json` (same format as mc-08,
+    and mc-10 unchanged. `wand.mcfunction` and the load and tick lines for the wand
+    are lesson mc-11, with one change: the function it calls is `wand_treasure`
+    instead of the lesson's `wand_zap`. New here: `recipe/wand.json` (same format as mc-08,
     different items) and `wand_treasure.mcfunction`.
 - **Not run:** Minecraft cannot be run here. Nothing in this plan has been loaded in
   the game. Confirm in a 26.4 world before filming:

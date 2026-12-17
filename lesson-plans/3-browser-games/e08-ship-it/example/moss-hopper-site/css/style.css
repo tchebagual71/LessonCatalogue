@@ -32,3 +32,8 @@ p { margin: 0; font-size: 14px; opacity: 0.8; }
   #stage { width: min(800px, 100vw, calc((100vh - 150px) * 16 / 9)); }
   .keys-help { display: none; }
 }
+/* A phone on its side has very little height: drop the title to give the game room. */
+@media (pointer: coarse) and (orientation: landscape) {
+  header { display: none; }
+  #stage { width: min(800px, 100vw, calc((100vh - 84px) * 16 / 9)); }
+}

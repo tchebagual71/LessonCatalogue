@@ -410,9 +410,13 @@ you let AI write the questions.
     18:00 on 10 March 2026.
   - One thing seen while writing: when the machine was busy, a page load that followed
     a save by a fraction of a second sometimes started with empty storage in the
-    automated browser. The script now waits half a second before each reload and then
-    passed 10 runs in a row. A person clicking cannot go that fast, but if a reload on
-    camera ever shows an empty list, reload once more before assuming a bug.
+    automated browser. The script now waits half a second before each reload. With
+    that wait one reference run still started empty; a later 10 runs in a row passed.
+    The cause is not established. The S2E04 tests saw the same thing: a page opened as
+    a file lost saved data on about 1 reload in 15 in headless Chromium, and a page
+    served locally lost none. Before filming, reload several times in your own browser
+    and check the habits stay; if they do not, run `python -m http.server` in the
+    `example` folder and open the page from there.
 - **Not run:**
   - No AI assistant was used here, so P1, P2 and P3 have not been sent to one. Send P1
     off camera first and run `check_dates.js` on what you get.

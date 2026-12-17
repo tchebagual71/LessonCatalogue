@@ -1,0 +1,125 @@
+{
+  "title": "AI draft: Space and Earth (NOT fact-checked, has planted problems)",
+  "questions": [
+    {
+      "category": "Space and Earth",
+      "question": "Which planet is closest to the Sun?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Earth"
+      ],
+      "answer": "Mercury",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "How many moons does Mars have?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "4"
+      ],
+      "answer": "1",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "What is the largest desert in the world?",
+      "options": [
+        "Sahara",
+        "Gobi",
+        "Antarctica",
+        "Arabian Desert"
+      ],
+      "answer": "Sahara",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "Which country has a red and white flag?",
+      "options": [
+        "Poland",
+        "Indonesia",
+        "Brazil",
+        "India"
+      ],
+      "answer": "Poland",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "What is the chemical symbol for gold?",
+      "options": [
+        "Au",
+        "Ag",
+        "Gd",
+        "Go"
+      ],
+      "answer": "Au",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "Which is the largest ocean on Earth?",
+      "options": [
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean"
+      ],
+      "answer": "The Pacific",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "Which chemical symbol stands for gold?",
+      "options": [
+        "Au",
+        "Fe",
+        "Pb",
+        "Cu"
+      ],
+      "answer": "Au",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "which planet is closest to the sun",
+      "options": [
+        "Mercury",
+        "Jupiter",
+        "Saturn",
+        "Neptune"
+      ],
+      "answer": "Mercury",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "How many bits are in one byte?",
+      "options": [
+        "8",
+        "16",
+        "8",
+        "4"
+      ],
+      "answer": "8",
+      "checked": false
+    },
+    {
+      "category": "Space and Earth",
+      "question": "What is the capital of Canada?",
+      "options": [
+        "Ottawa",
+        "Toronto",
+        "Vancouver",
+        "Montreal"
+      ],
+      "answer": "Ottawa",
+      "checked": false
+    }
+  ]
+}

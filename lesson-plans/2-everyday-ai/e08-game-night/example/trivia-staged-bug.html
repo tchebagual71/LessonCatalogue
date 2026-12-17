@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Night Trivia (STAGED BUG)</title>
+<style>
+  :root {
+    --bg: #14172b; --panel: #1f2440; --ink: #f3f4fa; --muted: #a3a8c7; --line: #353b63;
+    --accent: #ffc247; --good: #35b37a; --bad: #e2574c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+    font: 18px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 28px 24px 48px; }
+  h1 { margin: 0 0 4px; font-size: 30px; }
+  h2 { margin: 0 0 14px; font-size: 24px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  label { display: block; color: var(--muted); font-size: 15px; margin-bottom: 4px; }
+  input[type=text], input[type=number] {
+    font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; width: 100%;
+  }
+  button {
+    font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 16px; cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #1b1b1b; font-weight: 600; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 150px; }
+  #teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  #report h3 { margin: 12px 0 4px; font-size: 16px; }
+  #report ul { margin: 0; padding-left: 22px; font-size: 15px; }
+  #report .errors { color: #ff9b93; }
+  #report .warnings { color: #ffd98a; }
+  #pack-summary { margin: 10px 0 0; }
+  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 16px; margin-bottom: 8px; }
+  #turn { color: var(--accent); font-weight: 600; }
+  #question-text { font-size: 30px; line-height: 1.25; margin: 6px 0 18px; }
+  #timer-bar { height: 10px; background: var(--bg); border-radius: 6px; overflow: hidden; margin-bottom: 6px; }
+  #timer-fill { height: 100%; width: 100%; background: var(--accent); }
+  #timer-text { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+  #choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choice { text-align: left; font-size: 21px; padding: 16px 18px; display: flex; gap: 12px; }
+  .choice .letter { color: var(--accent); font-weight: 700; }
+  .choice.correct { background: var(--good); border-color: var(--good); opacity: 1; }
+  .choice.wrong { background: var(--bad); border-color: var(--bad); opacity: 1; }
+  .choice.correct .letter, .choice.wrong .letter { color: #fff; }
+  #verdict { min-height: 1.6em; margin: 16px 0 10px; font-size: 20px; }
+  .scores { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .chip { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 16px; }
+  .chip.active { border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 22px; }
+  td, th { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-size: 15px; font-weight: 500; }
+  td.num, th.num { text-align: right; }
+  tr.first td { color: var(--accent); font-weight: 700; }
+  #winner { font-size: 28px; color: var(--accent); margin: 0 0 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Screen 1: setup -->
+  <section id="screen-setup">
+    <h1>Game Night Trivia</h1>
+    <p class="sub">Load a question file, name the teams, pass the mouse to whoever is hosting.</p>
+
+    <div class="panel">
+      <h2>1. Questions</h2>
+      <button id="choose-file" type="button">Choose question file</button>
+      <input id="pack-file" type="file" accept=".json,application/json" hidden>
+      <p id="pack-summary" class="sub">No file loaded yet.</p>
+      <div id="report"></div>
+    </div>
+
+    <div class="panel">
+      <h2>2. Teams</h2>
+      <div id="teams"></div>
+      <button id="add-team" type="button">Add team</button>
+      <button id="remove-team" type="button">Remove last</button>
+    </div>
+
+    <div class="panel">
+      <h2>3. Rules</h2>
+      <div class="row">
+        <div><label for="rounds">Rounds (one question per team per round)</label><input id="rounds" type="number" min="1" value="3"></div>
+        <div><label for="seconds">Seconds per question</label><input id="seconds" type="number" min="5" max="120" value="20"></div>
+      </div>
+      <p id="rules-note" class="sub" style="margin:10px 0 0"></p>
+    </div>
+
+    <button id="start" class="primary" type="button" disabled>Start game</button>
+  </section>
+
+  <!-- Screen 2: a question -->
+  <section id="screen-question" hidden>
+    <div class="meta"><span id="progress"></span><span id="category"></span></div>
+    <div id="turn"></div>
+    <div id="question-text"></div>
+    <div id="timer-bar"><div id="timer-fill"></div></div>
+    <div id="timer-text"></div>
+    <div id="choices"></div>
+    <div id="verdict" role="status"></div>
+    <button id="next" class="primary" type="button" hidden>Next</button>
+    <div id="live-scores" class="scores"></div>
+  </section>
+
+  <!-- Screen 3: scoreboard (between rounds and at the end) -->
+  <section id="screen-scores" hidden>
+    <h1 id="scores-title"></h1>
+    <p id="winner" hidden></p>
+    <div class="panel">
+      <table>
+        <thead><tr><th>Place</th><th>Team</th><th class="num">Correct</th><th class="num">Points</th></tr></thead>
+        <tbody id="scores-body"></tbody>
+      </table>
+    </div>
+    <button id="continue" class="primary" type="button"></button>
+  </section>
+</main>
+
+<!-- ============ LOGIC: no page, no timers, no randomness of its own. Tests load this block. ============ -->
+<!-- STAGED FOR THE EPISODE: in this copy prepareQuestion() shuffles a copy of the
+     options and then puts the ORIGINAL list on screen, so the answers are never
+     really shuffled. The working file is trivia.html. -->
+<script id="logic">
+const TriviaLogic = (function () {
+  const POINTS = 10;
+
+  // "What is the capital of France?" and "what is the capital of france" are the same question.
+  function normalize(text) {
+    return String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  // Check a question pack. Errors mean the game must not start.
+  // Warnings are things a person should look at. Neither can tell if a fact is TRUE.
+  function validatePack(pack) {
+    const errors = [], warnings = [], questions = [];
+    if (!pack || typeof pack !== "object" || !Array.isArray(pack.questions)) {
+      return { errors: ['The file needs a "questions" list.'], warnings: warnings, questions: questions, title: "" };
+    }
+    if (pack.questions.length === 0) errors.push("The questions list is empty.");
+
+    const seenQuestion = new Map(); // normalized question text -> question number
+    const seenAnswer = new Map();   // normalized answer -> question number
+    let unchecked = 0;
+
+    pack.questions.forEach(function (q, i) {
+      const n = "Question " + (i + 1);
+      if (!q || typeof q !== "object") { errors.push(n + " is not an object."); return; }
+      const text = typeof q.question === "string" ? q.question.trim() : "";
+      if (text === "") { errors.push(n + ' has no "question" text.'); return; }
+      const label = n + ' ("' + (text.length > 48 ? text.slice(0, 45) + "..." : text) + '")';
+
+      const key = normalize(text);
+      const isRepeat = seenQuestion.has(key);
+      if (isRepeat) errors.push(label + " repeats question " + seenQuestion.get(key) + ".");
+      else seenQuestion.set(key, i + 1);
+
+      if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 6) {
+        errors.push(label + ' needs an "options" list with 2 to 6 entries.');
+        return;
+      }
+      const options = q.options.map(function (o) { return String(o).trim(); });
+      if (options.some(function (o) { return o === ""; })) errors.push(label + " has an empty option.");
+      const distinct = new Set(options.map(normalize));
+      if (distinct.size !== options.length) errors.push(label + " has the same option twice.");
+
+      const answer = q.answer === undefined || q.answer === null ? "" : String(q.answer).trim();
+      const matches = options.filter(function (o) { return o === answer; }).length;
+      if (answer === "") errors.push(label + ' has no "answer".');
+      else if (matches === 0) errors.push(label + ': the answer "' + answer + '" is not one of its options. It must match one option exactly.');
+
+      if (answer !== "") {
+        const answerKey = normalize(answer);
+        if (seenAnswer.has(answerKey) && !isRepeat) {
+          warnings.push(label + " has the same answer as question " + seenAnswer.get(answerKey) + '. Is it the same question in other words?');
+        } else if (!seenAnswer.has(answerKey)) { // remember the first question with this answer
+          seenAnswer.set(answerKey, i + 1);
+        }
+      }
+
+      let category = typeof q.category === "string" ? q.category.trim() : "";
+      if (category === "") { category = "General"; warnings.push(label + ' has no category, so it shows as "General".'); }
+      if (q.checked !== true) unchecked++;
+
+      questions.push({ category: category, question: text, options: options, answer: answer });
+    });
+
+    if (unchecked > 0) {
+      warnings.push(unchecked + " of " + pack.questions.length + ' questions are not marked "checked": true. Nobody has confirmed those answers yet.');
+    }
+    return {
+      errors: errors, warnings: warnings, questions: errors.length ? [] : questions,
+      title: typeof pack.title === "string" ? pack.title.trim() : ""
+    };
+  }
+
+  // A fair shuffle (Fisher-Yates). Returns a NEW list; the one passed in is untouched.
+  // rng is a function that returns a number from 0 up to (not including) 1.
+  function shuffle(list, rng) {
+    const out = list.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1)); // 0..i, including i itself
+      const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    return out;
+  }
+
+  // Turn a stored question into what goes on screen: choices in a fresh random
+  // order, and where the right one ended up.
+  function prepareQuestion(q, rng) {
+    const shuffled = shuffle(q.options, rng);
+    const correctIndex = q.options.indexOf(q.answer);
+    return { category: q.category, question: q.question, choices: q.options, correctIndex: correctIndex };
+  }
+
+  // Each team gets one question per round, and no question is used twice.
+  function maxRounds(questionCount, teamCount) {
+    return Math.floor(questionCount / teamCount);
+  }
+
+  function pickQuestions(questions, count, rng) {
+    return shuffle(questions, rng).slice(0, count);
+  }
+
+  // Highest score first. Teams with the same score share a place: 1, 1, 3.
+  function rankTeams(teams) {
+    const sorted = teams.slice().sort(function (a, b) { return b.score - a.score; });
+    return sorted.map(function (t) {
+      const place = 1 + sorted.filter(function (o) { return o.score > t.score; }).length;
+      return { name: t.name, score: t.score, correct: t.correct, place: place };
+    });
+  }
+
+  function winnerText(ranked) {
+    const top = ranked.filter(function (t) { return t.place === 1; }).map(function (t) { return t.name; });
+    if (top.length === 1) return top[0] + " wins!";
+    if (top.length === 2) return "It is a tie between " + top[0] + " and " + top[1] + ".";
+    return "It is a tie between " + top.slice(0, -1).join(", ") + " and " + top[top.length - 1] + ".";
+  }
+
+  // A repeatable random number generator: the same seed gives the same game.
+  function seededRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  return { POINTS, normalize, validatePack, shuffle, prepareQuestion, maxRounds, pickQuestions, rankTeams, winnerText, seededRng };
+})();
+</script>
+
+<!-- ============ PAGE: screens, clicks and the timer. ============ -->
+<script id="app">
+(function () {
+  const T = TriviaLogic;
+  const $ = function (id) { return document.getElementById(id); };
+
+  // Open the page with ?seed=7 to get the same question order every time (for testing).
+  const seedText = new URLSearchParams(location.search).get("seed");
+  const rng = seedText !== null && !isNaN(parseInt(seedText, 10)) ? T.seededRng(parseInt(seedText, 10)) : Math.random;
+
+  let questions = [];       // valid questions from the loaded file
+  let used = [];            // questions already asked in this sitting
+  let game = null;
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text; // textContent: file text can never become HTML
+    return node;
+  }
+  function show(id) {
+    ["screen-setup", "screen-question", "screen-scores"].forEach(function (s) { $(s).hidden = s !== id; });
+  }
+
+  // ---------- Setup screen ----------
+  function addTeamInput(name) {
+    const input = el("input");
+    input.type = "text";
+    input.maxLength = 24;
+    input.value = name;
+    input.setAttribute("aria-label", "Team name");
+    input.addEventListener("input", refreshSetup);
+    $("teams").appendChild(input);
+  }
+  function teamNames() {
+    return Array.from($("teams").querySelectorAll("input")).map(function (i, n) {
+      return i.value.trim() || "Team " + (n + 1);
+    });
+  }
+  $("add-team").addEventListener("click", function () {
+    const count = $("teams").children.length;
+    if (count < 6) addTeamInput("Team " + (count + 1));
+    refreshSetup();
+  });
+  $("remove-team").addEventListener("click", function () {
+    if ($("teams").children.length > 2) $("teams").lastChild.remove();
+    refreshSetup();
+  });
+
+  function refreshSetup() {
+    const teams = $("teams").children.length;
+    const left = questions.length - used.length;
+    const most = T.maxRounds(left, teams);
+    const rounds = parseInt($("rounds").value, 10);
+    const seconds = parseInt($("seconds").value, 10);
+    let note = "";
+    let ok = questions.length > 0;
+    if (ok && most < 1) { note = "Not enough unused questions for " + teams + " teams."; ok = false; }
+    else if (ok && !(rounds >= 1)) { note = "Rounds must be 1 or more."; ok = false; }
+    else if (ok && rounds > most) { note = "This file has enough unused questions for " + most + " round(s) with " + teams + " teams."; ok = false; }
+    else if (ok && !(seconds >= 5 && seconds <= 120)) { note = "Seconds must be between 5 and 120."; ok = false; }
+    else if (ok) { note = rounds * teams + " of " + left + " unused questions will be asked."; }
+    $("rules-note").textContent = note;
+    $("start").disabled = !ok;
+    $("add-team").disabled = teams >= 6;
+    $("remove-team").disabled = teams <= 2;
+  }
+  $("rounds").addEventListener("input", refreshSetup);
+  $("seconds").addEventListener("input", refreshSetup);
+
+  // A page opened by double-click is not allowed to read other files by itself,
+  // so the person picks the file and the browser hands us its text.
+  $("choose-file").addEventListener("click", function () { $("pack-file").click(); });
+  $("pack-file").addEventListener("change", function () {
+    const file = $("pack-file").files[0];
+    if (!file) return;
+    file.text().then(function (text) {
+      $("pack-file").value = "";
+      let pack, result;
+      try { pack = JSON.parse(text); }
+      catch (e) { result = { errors: ["This file is not valid JSON: " + e.message], warnings: [], questions: [], title: "" }; }
+      if (!result) result = T.validatePack(pack);
+      questions = result.questions;
+      used = [];
+      showReport(file.name, result);
+      refreshSetup();
+    });
+  });
+
+  function showReport(fileName, result) {
+    const report = $("report");
+    report.textContent = "";
+    $("pack-summary").textContent = result.errors.length
+      ? fileName + ": " + result.errors.length + " problem(s) to fix before you can play."
+      : fileName + (result.title ? ' ("' + result.title + '")' : "") + ": " + result.questions.length + " questions ready.";
+    [["errors", "Fix these", result.errors], ["warnings", "Have a look at these", result.warnings]].forEach(function (part) {
+      if (part[2].length === 0) return;
+      const box = el("div", part[0]);
+      box.appendChild(el("h3", "", part[1] + " (" + part[2].length + ")"));
+      const list = el("ul");
+      part[2].forEach(function (line) { list.appendChild(el("li", "", line)); });
+      box.appendChild(list);
+      report.appendChild(box);
+    });
+  }
+
+  // ---------- Playing ----------
+  $("start").addEventListener("click", function () {
+    const names = teamNames();
+    const rounds = parseInt($("rounds").value, 10);
+    const unused = questions.filter(function (q) { return used.indexOf(q) === -1; });
+    const picked = T.pickQuestions(unused, rounds * names.length, rng);
+    used = used.concat(picked);
+    game = {
+      teams: names.map(function (name) { return { name: name, score: 0, correct: 0 }; }),
+      rounds: rounds,
+      seconds: parseInt($("seconds").value, 10),
+      queue: picked,
+      index: 0,          // which question we are on, counting from 0
+      current: null,
+      deadline: 0,
+      ticker: null,
+      answered: false
+    };
+    askNext();
+  });
+
+  function askNext() {
+    const g = game;
+    const teamIndex = g.index % g.teams.length;
+    const round = Math.floor(g.index / g.teams.length) + 1;
+    g.current = T.prepareQuestion(g.queue[g.index], rng);
+    g.answered = false;
+
+    $("progress").textContent = "Round " + round + " of " + g.rounds + " · question " + (g.index + 1) + " of " + g.queue.length;
+    $("category").textContent = g.current.category;
+    $("turn").textContent = g.teams[teamIndex].name + ", this one is yours";
+    $("question-text").textContent = g.current.question;
+    $("verdict").textContent = "";
+    $("next").hidden = true;
+
+    const box = $("choices");
+    box.textContent = "";
+    g.current.choices.forEach(function (choice, i) {
+      const button = el("button", "choice");
+      button.type = "button";
+      button.appendChild(el("span", "letter", "ABCDEF"[i]));
+      button.appendChild(el("span", "text", choice));
+      button.addEventListener("click", function () { finish(i); });
+      box.appendChild(button);
+    });
+    drawLiveScores(teamIndex);
+    show("screen-question");
+
+    g.deadline = Date.now() + g.seconds * 1000;
+    clearInterval(g.ticker);
+    g.ticker = setInterval(tick, 100);
+    tick();
+  }
+
+  function tick() {
+    const g = game;
+    const left = Math.max(0, g.deadline - Date.now());
+    $("timer-fill").style.width = (100 * left / (g.seconds * 1000)) + "%";
+    $("timer-text").textContent = Math.ceil(left / 1000) + " s";
+    if (left <= 0) finish(-1); // -1 means nobody answered in time
+  }
+
+  function finish(chosen) {
+    const g = game;
+    if (g.answered) return; // a second click, or the timer firing after a click, changes nothing
+    g.answered = true;
+    clearInterval(g.ticker);
+
+    const team = g.teams[g.index % g.teams.length];
+    const right = chosen === g.current.correctIndex;
+    if (right) { team.score += T.POINTS; team.correct += 1; }
+
+    Array.from($("choices").children).forEach(function (button, i) {
+      button.disabled = true;
+      if (i === g.current.correctIndex) button.classList.add("correct");
+      else if (i === chosen) button.classList.add("wrong");
+    });
+    const answerText = "ABCDEF"[g.current.correctIndex] + ": " + g.current.choices[g.current.correctIndex];
+    $("verdict").textContent = right ? "Correct. +" + T.POINTS + " for " + team.name + "."
+      : chosen === -1 ? "Time is up. The answer was " + answerText + "."
+      : "Not this time. The answer was " + answerText + ".";
+    drawLiveScores(g.index % g.teams.length);
+
+    const lastOfRound = (g.index + 1) % g.teams.length === 0;
+    $("next").textContent = lastOfRound ? "Show scores" : "Next question";
+    $("next").hidden = false;
+    $("next").focus();
+  }
+
+  $("next").addEventListener("click", function () {
+    const g = game;
+    g.index++;
+    if (g.index % g.teams.length === 0) showScores(g.index >= g.queue.length);
+    else askNext();
+  });
+
+  function drawLiveScores(activeIndex) {
+    const box = $("live-scores");
+    box.textContent = "";
+    game.teams.forEach(function (team, i) {
+      box.appendChild(el("span", "chip" + (i === activeIndex ? " active" : ""), team.name + ": " + team.score));
+    });
+  }
+
+  // ---------- Scoreboard ----------
+  function showScores(isFinal) {
+    const g = game;
+    const ranked = T.rankTeams(g.teams);
+    const round = g.index / g.teams.length;
+    $("scores-title").textContent = isFinal ? "Final scores" : "After round " + round + " of " + g.rounds;
+    $("winner").hidden = !isFinal;
+    $("winner").textContent = isFinal ? T.winnerText(ranked) : "";
+    const body = $("scores-body");
+    body.textContent = "";
+    ranked.forEach(function (team) {
+      const row = el("tr", team.place === 1 ? "first" : "");
+      row.appendChild(el("td", "", String(team.place)));
+      row.appendChild(el("td", "", team.name));
+      row.appendChild(el("td", "num", String(team.correct)));
+      row.appendChild(el("td", "num", String(team.score)));
+      body.appendChild(row);
+    });
+    $("continue").textContent = isFinal ? "New game" : "Start round " + (round + 1);
+    $("continue").dataset.final = String(isFinal);
+    show("screen-scores");
+  }
+
+  $("continue").addEventListener("click", function () {
+    if ($("continue").dataset.final === "true") { game = null; refreshSetup(); show("screen-setup"); }
+    else askNext();
+  });
+
+  addTeamInput("Team 1");
+  addTeamInput("Team 2");
+  refreshSetup();
+})();
+</script>
+</body>
+</html>

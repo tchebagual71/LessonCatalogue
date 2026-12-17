@@ -1,0 +1,221 @@
+{
+  "title": "Starter pack",
+  "questions": [
+    {
+      "category": "Science",
+      "question": "What is the chemical symbol for gold?",
+      "options": [
+        "Au",
+        "Ag",
+        "Gd",
+        "Go"
+      ],
+      "answer": "Au",
+      "checked": false
+    },
+    {
+      "category": "Science",
+      "question": "Which planet is closest to the Sun?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Earth"
+      ],
+      "answer": "Mercury",
+      "checked": false
+    },
+    {
+      "category": "Science",
+      "question": "How many moons does Mars have?",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "4"
+      ],
+      "answer": "2",
+      "checked": false
+    },
+    {
+      "category": "Science",
+      "question": "Which gas do plants take in from the air to make sugar?",
+      "options": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "answer": "Carbon dioxide",
+      "checked": false
+    },
+    {
+      "category": "Science",
+      "question": "At sea level, water boils at how many degrees Celsius?",
+      "options": [
+        "100",
+        "90",
+        "110",
+        "212"
+      ],
+      "answer": "100",
+      "checked": false
+    },
+    {
+      "category": "Science",
+      "question": "Which part of a plant or animal cell holds most of its DNA?",
+      "options": [
+        "Nucleus",
+        "Ribosome",
+        "Cell membrane",
+        "Mitochondrion"
+      ],
+      "answer": "Nucleus",
+      "checked": false
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Australia?",
+      "options": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ],
+      "answer": "Canberra",
+      "checked": false
+    },
+    {
+      "category": "Geography",
+      "question": "Which is the largest ocean on Earth?",
+      "options": [
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean"
+      ],
+      "answer": "Pacific Ocean",
+      "checked": false
+    },
+    {
+      "category": "Geography",
+      "question": "Which country has the largest land area?",
+      "options": [
+        "Russia",
+        "Canada",
+        "China",
+        "United States"
+      ],
+      "answer": "Russia",
+      "checked": false
+    },
+    {
+      "category": "Geography",
+      "question": "On which continent is the Sahara?",
+      "options": [
+        "Africa",
+        "Asia",
+        "South America",
+        "Australia"
+      ],
+      "answer": "Africa",
+      "checked": false
+    },
+    {
+      "category": "Geography",
+      "question": "What is the capital of Canada?",
+      "options": [
+        "Ottawa",
+        "Toronto",
+        "Vancouver",
+        "Montreal"
+      ],
+      "answer": "Ottawa",
+      "checked": false
+    },
+    {
+      "category": "Geography",
+      "question": "Mount Everest stands on the border between Nepal and which country?",
+      "options": [
+        "China",
+        "India",
+        "Bhutan",
+        "Pakistan"
+      ],
+      "answer": "China",
+      "checked": false
+    },
+    {
+      "category": "Games and computers",
+      "question": "How many bits are in one byte?",
+      "options": [
+        "8",
+        "4",
+        "16",
+        "10"
+      ],
+      "answer": "8",
+      "checked": false
+    },
+    {
+      "category": "Games and computers",
+      "question": "What is the number five written in binary?",
+      "options": [
+        "101",
+        "110",
+        "100",
+        "111"
+      ],
+      "answer": "101",
+      "checked": false
+    },
+    {
+      "category": "Games and computers",
+      "question": "How many squares are on a standard chessboard?",
+      "options": [
+        "64",
+        "32",
+        "48",
+        "81"
+      ],
+      "answer": "64",
+      "checked": false
+    },
+    {
+      "category": "Games and computers",
+      "question": "How many cards are in a standard deck with the jokers removed?",
+      "options": [
+        "52",
+        "48",
+        "54",
+        "56"
+      ],
+      "answer": "52",
+      "checked": false
+    },
+    {
+      "category": "Games and computers",
+      "question": "What does HTML stand for?",
+      "options": [
+        "HyperText Markup Language",
+        "High Transfer Machine Language",
+        "HyperTool Making Language",
+        "Home Text Markup Layout"
+      ],
+      "answer": "HyperText Markup Language",
+      "checked": false
+    },
+    {
+      "category": "Games and computers",
+      "question": "On a standard six-sided die, what do two opposite faces add up to?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
+      "answer": "7",
+      "checked": false
+    }
+  ]
+}

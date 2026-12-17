@@ -7,10 +7,19 @@ const fs = require("fs");
 const assert = require("assert");
 
 const dir = path.resolve(__dirname, "..");
-const url = "file://" + path.join(dir, "flashcards.html");
+const http = require("http");
 const read = name => fs.readFileSync(path.join(dir, name), "utf8");
 
 (async () => {
+  // The page is served from this computer (127.0.0.1) instead of opened as a file.
+  // Opened as a file, headless Chromium lost the saved data on about 1 reload in 15
+  // when this was written; served like this it never did.
+  const server = http.createServer((req, res) => {
+    res.setHeader("content-type", "text/html; charset=utf-8");
+    res.end(read("flashcards.html"));
+  }).listen(0, "127.0.0.1");
+  await new Promise(r => server.on("listening", r));
+  const url = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch();
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   const page = await context.newPage();
@@ -26,9 +35,7 @@ const read = name => fs.readFileSync(path.join(dir, name), "utf8");
     await page.click(gotIt ? "#right-btn" : "#wrong-btn");
   };
 
-  // The browser writes saved data to disk a moment after the page asks. A person cannot
-  // reload that fast, but a script can, so give it a moment before every reload.
-  const reload = async () => { await page.waitForTimeout(300); await page.reload(); };
+  const reload = () => page.reload();
 
   await page.goto(url);
 
@@ -163,5 +170,6 @@ const read = name => fs.readFileSync(path.join(dir, name), "utf8");
   assert.deepStrictEqual(errors, []);
   ok("no console errors");
   await browser.close();
+  server.close();
   console.log(`\n${passed} checks passed`);
 })().catch(e => { console.error("FAILED:", e.message); process.exit(1); });

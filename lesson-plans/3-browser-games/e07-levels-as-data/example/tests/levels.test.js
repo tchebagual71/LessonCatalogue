@@ -217,6 +217,22 @@ test('broken JSON (a trailing comma) is reported on the menu instead of a blank 
   assert.deepStrictEqual(errors, []);
 });
 
+test('the repaired Sky Bridge (one platform added in the gap) passes and the robot finishes it', async ({ page }) => {
+  await manual(page);
+  const fixed = JSON.parse(JSON.stringify(BAD_LEVEL));
+  fixed.platforms.splice(2, 0, { x: 420, y: 350, w: 90, h: 14 });
+  const report = await page.evaluate((lvl) => {
+    const g = window.__game, r = g.validateLevel(lvl);
+    g.levels.push(lvl); g.reports.push(r);
+    return r;
+  }, fixed);
+  assert.deepStrictEqual(report.problems, []);
+  assert.deepStrictEqual(report.path, [0, 1, 2, 3, 4]);
+  const r = await robotPlays(page, 3, report.path);
+  console.log('    ' + JSON.stringify(r));
+  assert.strictEqual(r.won, true);
+});
+
 // ---- The staged catch must really show the problem ----
 test('catch file: Sky Bridge is offered and loads, with no warning', async ({ page, errors }) => {
   const buttons = await page.$$eval('#menu button', (bs) => bs.map((b) => [b.textContent, b.disabled]));

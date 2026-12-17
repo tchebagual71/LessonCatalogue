@@ -1,6 +1,7 @@
 """Draw pixel-art sprites from text grids and palettes. Standard library only.
 
     python sprites.py            build everything into out/
+    python sprites.py --scale 8  also write 8x copies into out/scaled/
     python sprites.py --check    only validate the art files, write nothing
 
 The style rules live in one place (the constants below). Every sprite must obey
@@ -213,8 +214,9 @@ width="{sheet_w * 3}" height="{sheet_h * 3}" alt="sprite sheet"></div></section>
     (out_dir / "preview.html").write_text(page)
 
 
-def build(art_dir, out_dir, preview_scale=6):
-    """Validate the art, then write every PNG, the sheet, its JSON and the preview."""
+def build(art_dir, out_dir, preview_scale=6, scale=None):
+    """Validate the art, then write every PNG, the sheet, its JSON and the preview.
+    With scale=8, also write an 8x copy of every sprite into out/scaled/."""
     art_dir, out_dir = Path(art_dir), Path(out_dir)
     palettes = load_palettes(art_dir / "palettes.json")
     sprites = load_sprites(art_dir)
@@ -234,6 +236,14 @@ def build(art_dir, out_dir, preview_scale=6):
     )
     build_preview(out_dir, sprites, palettes, preview_scale)
     written += [out_dir / "sheet.png", out_dir / "sheet.json", out_dir / "preview.html"]
+
+    if scale:
+        (out_dir / "scaled").mkdir(exist_ok=True)
+        for name, rows in sprites.items():
+            for palette_name, palette in palettes.items():
+                target = out_dir / "scaled" / f"{name}_{palette_name}_x{scale}.png"
+                write_png(target, scale_up(render(rows, palette), scale))
+                written.append(target)
     return written
 
 
@@ -241,6 +251,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Draw sprites from text grids.")
     parser.add_argument("--art", default=str(HERE / "art"), help="folder with .txt grids")
     parser.add_argument("--out", default=str(HERE / "out"), help="folder to write into")
+    parser.add_argument("--scale", type=int, help="also write enlarged copies, e.g. 8")
     parser.add_argument("--check", action="store_true", help="validate only, write nothing")
     args = parser.parse_args(argv)
     try:
@@ -249,7 +260,7 @@ def main(argv=None):
             sprites = load_sprites(args.art)
             print(f"OK: {len(sprites)} sprites, {len(palettes)} palettes, all rules kept")
             return 0
-        written = build(args.art, args.out)
+        written = build(args.art, args.out, scale=args.scale)
     except ArtError as error:
         print(f"ART ERROR: {error}")
         return 1
